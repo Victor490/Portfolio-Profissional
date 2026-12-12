@@ -1,0 +1,174 @@
+/*
+ * Hero — abertura cinematográfica em CSS puro (sem esperar JS, sem preloader).
+ *
+ * Regras:
+ * - Todo keyframe usa `animation-fill-mode: backwards`: depois de terminar, o
+ *   elemento volta ao estado declarado aqui (o final), e o GSAP pode assumir
+ *   `--wdth`/transform pelo scroll sem conflito.
+ * - Nada sobe de baixo para cima. A cena é "exposta": máscaras que abrem
+ *   lateralmente e luz que acende.
+ * - Com prefers-reduced-motion, globals.css zera durações e atrasos: estado final imediato.
+ */
+
+/* ---------- Nome ---------- */
+
+.hero-name {
+  /* Razão largura/corpo de "Victor" em 900/125 (medida no navegador). */
+  --k-first: 3.72;
+  font-size: calc(100cqw / var(--k-first));
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+
+.hero-name-word {
+  font-stretch: calc(var(--wdth) * 1%);
+  /* O recorte respira para não cortar acentos e descendentes */
+  clip-path: inset(-12% -2% -12% 0);
+  animation:
+    name-expose var(--dur-reveal) var(--ease-expo) backwards,
+    name-width 1300ms var(--ease-expo) backwards;
+}
+
+.hero-name-first {
+  --wdth: 125;
+  font-weight: 900;
+  animation-delay: 120ms, 120ms;
+}
+
+.hero-name-last {
+  --wdth: 62;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  padding-top: 0.04em;
+  animation-delay: 300ms, 300ms;
+}
+
+.hero-name-first {
+  --wdth-from: 62;
+}
+.hero-name-last {
+  --wdth-from: 125;
+}
+
+@keyframes name-expose {
+  from {
+    clip-path: inset(-12% 100% -12% 0);
+  }
+  to {
+    clip-path: inset(-12% -2% -12% 0);
+  }
+}
+
+/* O primeiro nome se expande; o sobrenome se condensa. */
+@keyframes name-width {
+  from {
+    --wdth: var(--wdth-from);
+  }
+}
+
+/* ---------- Retrato ---------- */
+
+.hero-portrait-frame {
+  animation: portrait-expose var(--dur-scene) var(--ease-expo) backwards;
+}
+
+/* Mobile: a cortina de luz abre de cima; desktop: do lado da luz (direita). */
+@keyframes portrait-expose {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (width >= 48rem) {
+  @keyframes portrait-expose {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
+
+.hero-portrait-media {
+  animation: portrait-settle 2600ms var(--ease-out-soft) backwards;
+}
+@keyframes portrait-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+.hero-portrait-exposure {
+  opacity: 0;
+  animation: exposure-up 1800ms var(--ease-out-soft) 200ms backwards;
+}
+@keyframes exposure-up {
+  from {
+    opacity: 1;
+  }
+}
+
+/* Luz tungstênio: um feixe lateral quente que acende depois da exposição */
+.hero-portrait-light {
+  background: radial-gradient(
+    120% 70% at 100% 30%,
+    color-mix(in oklab, var(--color-tungsten) 70%, transparent) 0%,
+    transparent 62%
+  );
+  opacity: var(--light);
+  animation: light-on 2000ms var(--ease-out-soft) 700ms backwards;
+}
+@keyframes light-on {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Vinhetas: integram a foto ao obsidiana e protegem a leitura */
+.hero-portrait-vignette {
+  background:
+    linear-gradient(to bottom, rgb(8 8 8 / 0.55) 0%, transparent 22%),
+    linear-gradient(to top, var(--color-obsidian) 0%, rgb(8 8 8 / 0.6) 22%, transparent 55%);
+}
+@media (width >= 48rem) {
+  .hero-portrait-vignette {
+    background:
+      linear-gradient(to right, var(--color-obsidian) 0%, rgb(8 8 8 / 0.35) 22%, transparent 48%),
+      linear-gradient(to top, rgb(8 8 8 / 0.7) 0%, transparent 35%),
+      linear-gradient(to bottom, rgb(8 8 8 / 0.4) 0%, transparent 18%);
+  }
+}
+
+/* ---------- Texto de apoio e indicador ---------- */
+
+.hero-fade {
+  animation: fade-in 900ms var(--ease-out-soft) 950ms backwards;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.scroll-cue-light {
+  animation: cue-travel 2200ms var(--ease-quart) 1800ms infinite;
+  transform: translateY(-100%);
+}
+@keyframes cue-travel {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(340%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-light {
+    transform: translateY(120%);
+  }
+}

@@ -1,0 +1,11 @@
+.chapter-title {
+  --wdth: 96;
+  font-stretch: calc(var(--wdth) * 1%);
+  /* Em repouso a máscara não corta nada; o GSAP a anima a partir de 100% à direita */
+  clip-path: inset(-20% -100% -20% 0);
+}
+@media (width >= 48rem) {
+  .chapter-title {
+    --wdth: 112;
+  }
+}

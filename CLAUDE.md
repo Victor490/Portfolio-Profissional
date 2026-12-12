@@ -1,0 +1,219 @@
+# Victor Gabriel — Portfólio
+
+Portfólio pessoal premium da marca **Victor Gabriel** (Software Engineer & Entrepreneur, Porto Alegre; senioridade a confirmar).
+O tráfego vem principalmente do **link na bio do Instagram**: a primeira visita quase sempre
+acontece num celular, pelo navegador interno do app, muitas vezes em 4G. Tudo deve partir daí.
+
+## Estado do projeto
+
+- Direção artística **aprovada**: A — Monólito (Archivo variável + acento Tungstênio `#F2B544`).
+  Referência: `docs/direcao-artistica.md` e https://claude.ai/artifact/F2EbaT3a6c6WNQQpcBE4HR
+- Etapa 1 (sistema visual, header, menu e Hero): aprovada tecnicamente. A aprovação visual
+  final virá depois da foto real.
+- Etapa 2 (capítulo 02, Apresentação): implementada e **aguardando aprovação**. Não crie os
+  capítulos 03 a 07 antes disso.
+- Pendências de conteúdo ficam em `site.pending`. `npm run check:publish` falha enquanto a
+  lista não estiver vazia: rode antes de qualquer deploy. A senioridade de
+  "Senior Software Engineer & Entrepreneur" ainda depende de confirmação.
+- Capturas de cada etapa: `docs/capturas/<etapa>/`.
+- Retrato: ainda é um placeholder neutro. As fotos reais entram em `public/portrait/` e são
+  configuradas em `site.portrait` (enquadramento `focus`, `zoom`, `treatment`, `light`).
+- Validação visual: `node scripts/shoot.mjs [url] [pasta]` (iPhone WebKit + desktop Chromium,
+  com e sem movimento reduzido; saída padrão em `docs/capturas/atual`). Desempenho: `node scripts/perf.mjs` sobre o `vite preview`.
+- Não invente fatos sobre a trajetória, os projetos ou a Rote Solution. Conteúdo não confirmado
+  fica como `[A CONFIRMAR]` em `content/site.ts`.
+- O projeto antigo em `~/Portfolio-Profissional` é só referência de conteúdo. Não copie
+  componentes nem estilos de lá.
+
+## Stack
+
+| Área      | Escolha                                                                        |
+| --------- | ------------------------------------------------------------------------------ |
+| Build     | Vite 8 + `@vitejs/plugin-react`                                                |
+| UI        | React 19, TypeScript 7 (`strict`, `noUncheckedIndexedAccess`)                  |
+| Estilo    | Tailwind CSS v4 (CSS-first, tokens em `@theme`)                                |
+| Animação  | GSAP 3 (scroll e timelines, sob demanda), Motion (layout/gestos, `LazyMotion`) |
+| Scroll    | Lenis, só com ponteiro preciso; sincronizado ao ticker do GSAP                 |
+| Qualidade | oxlint, Prettier + plugin Tailwind                                             |
+| Testes    | Playwright (E2E e regressão visual)                                            |
+| Deploy    | Vercel (`vercel.json`)                                                         |
+
+Para adicionar uma dependência é preciso justificativa (peso em kB gzip × benefício). Ficam fora,
+salvo aprovação: bibliotecas de componentes prontas (shadcn, MUI, Chakra), jQuery, moment, lodash
+inteiro e kits de ícones genéricos completos. Three.js / R3F só entram se o conceito aprovado
+pedir 3D, e sempre com lazy-load.
+
+## Comandos
+
+```bash
+npm run dev          # servidor local
+npm run build        # typecheck + build de produção
+npm run preview      # serve o build
+npm run check        # typecheck + lint + format:check (rode antes de concluir qualquer tarefa)
+npm run format       # Prettier
+npm run test:e2e     # Playwright (mobile iOS, mobile Android, desktop)
+npm run test:visual  # só os testes marcados com @visual
+```
+
+## Arquitetura
+
+```
+src/
+  app/            App raiz e providers globais (scroll, futuramente rotas)
+  sections/       Seções da página (Hero, Sobre, Projetos...). Uma pasta por seção.
+  components/
+    ui/           Primitivos visuais reutilizáveis (Button, Link, Tag...)
+    layout/       Estrutura (Header, Footer, Container, Grid)
+    motion/       Componentes de animação reutilizáveis (Reveal, SplitText, Marquee...)
+  content/        Todo o texto e os dados do site (site.ts). Fonte única de conteúdo.
+  hooks/          Hooks genéricos (useMediaQuery, usePrefersReducedMotion...)
+  lib/            Utilitários e libs sob demanda (loadGsap.ts, gsap.ts, motion.ts, cn.ts)
+  styles/         globals.css com os tokens do Tailwind (@theme)
+  types/          Tipos compartilhados
+  assets/         Fontes e imagens processadas pelo Vite
+public/           Arquivos servidos como estão (og, favicon, mídia de projetos)
+tests/e2e/        Specs do Playwright
+```
+
+Regras:
+
+- Importe sempre com o alias `@/` e nunca com caminhos relativos que sobem mais de um nível.
+- Uma seção fica em `sections/<Nome>/` e contém `index.tsx` e, se precisar,
+  `use<Nome>Animation.ts`. Ela consome conteúdo de `@/content` e nunca tem texto fixo no código.
+- Componentes são funções nomeadas com export nomeado. Export default não é usado.
+- Um componente tem uma responsabilidade. Acima de ~150 linhas, divida.
+- Props são tipadas com `type`, sem `any`. Use `satisfies` para dados estáticos.
+- O estado deve ficar o mais local possível. Não há store global até que surja um caso real.
+
+## Diretrizes visuais
+
+**Objetivo:** que pareça feito à mão por um estúdio, não gerado. Cada decisão precisa ter um
+motivo que se possa explicar.
+
+Proibido, por ser a assinatura de "site feito por IA":
+
+- Gradientes roxo/azul/rosa, blobs desfocados, glassmorphism genérico e fundo com "aurora".
+- Inter, Roboto, Poppins ou Montserrat como fonte de display.
+- Cards com borda arredondada + sombra suave repetidos em grade de 3 colunas.
+- Hero centralizado no padrão "Olá, eu sou X 👋" + subtítulo + dois botões.
+- Emojis como ícones e ícones decorativos sem função.
+- Textos de marketing vazios ("soluções inovadoras", "transformando o futuro"). Escreva texto
+  concreto, específico e curto.
+- Animação em tudo ao mesmo tempo, fade-up idêntico em todos os elementos e parallax sem propósito.
+
+Buscar:
+
+- Uma tipografia de display com personalidade, usada em escala grande (o tipo como imagem).
+- Grid editorial com assimetria intencional, alinhamentos rigorosos e muito espaço negativo.
+- Paleta restrita: uma base, um contraste e **um** acento usado com parcimônia.
+- Detalhes autorais com função: linhas finas, legendas factuais, micro-interações no cursor e no
+  toque. Numeração só onde o conteúdo é de fato uma sequência (capítulos, trajetória). Evite
+  rótulos em caixa alta, fonte mono para metadados e uma palavra colorida no título.
+- Hierarquia clara: cada tela tem um único ponto focal.
+
+Os tokens ficam em `src/styles/globals.css` (`@theme`). Nunca use valores mágicos nos
+componentes (`text-[#ff5500]`, `mt-[37px]`). Se um valor faltar, crie o token. Os tokens são os
+**definitivos** da direção Monólito (paleta obsidian/graphite/line/silver/paper/tungsten).
+A assinatura tipográfica é o eixo de largura da Archivo (`wdth-*`, `--wdth`): "Victor"
+900/125 e "Gabriel" 300/62.
+
+## Diretrizes de movimento
+
+- O movimento deve comunicar hierarquia, continuidade e resposta, e não servir só de enfeite.
+  Toda animação precisa responder à pergunta "o que ela comunica?".
+- Duração e easing vêm de tokens (`--ease-out-expo`, `--ease-in-out-quart`) e dos defaults do
+  GSAP em `lib/gsap.ts`.
+- Use **GSAP** para scroll (ScrollTrigger), timelines coreografadas e SplitText. Use **Motion**
+  para estados de UI, layout, gestos e presença (montar/desmontar). Não misture os dois no mesmo
+  elemento.
+- **Carregamento sob demanda (obrigatório).** O bundle inicial tem só React + app (~70 kB gzip).
+  - GSAP: nunca importe `gsap` ou `@/lib/gsap` estaticamente num componente. Use o hook
+    `useDeferredGsap(scopeRef, ({ gsap, ScrollTrigger }, el) => { … })`, que carrega o chunk,
+    cria um `gsap.context` limitado ao escopo, reverte no unmount e não roda com movimento
+    reduzido. Fora de componentes, use `loadGsap()`.
+  - Motion: só `LazyMotion` + `m.*` com `features={loadMotionFeatures}` (`@/lib/motion`). O
+    componente `motion.*` completo é proibido.
+  - Lenis: o provider já carrega apenas com `(pointer: fine)` e sem movimento reduzido.
+  - A animação de abertura do hero é feita em CSS (keyframes), para não depender de JS no LCP.
+  - SplitText e outros plugins GSAP são importados dinamicamente dentro do `setup`.
+- O conteúdo nunca nasce invisível esperando o JS. O estado inicial do CSS é o estado final; a
+  animação parte dele (`gsap.from`), e sem JS tudo continua legível.
+- No máximo **uma** seção fixada (pin) na página (a trajetória, só no desktop). SplitText só em
+  títulos curtos, sempre com `revert()`. Stagger ≤ 60 ms e ≤ 8 itens.
+- Anime apenas `transform` e `opacity`. Animar `top/left/width/height`, `filter: blur` grande ou
+  `box-shadow` em loop é proibido.
+- **`prefers-reduced-motion` é obrigatório.** Nesse modo o conteúdo aparece direto (sem
+  movimento de entrada), o Lenis fica desligado (já tratado no provider) e o parallax é removido.
+- No mobile, não use hover como único caminho para uma informação. O cursor customizado existe
+  apenas em `(pointer: fine)`.
+- O conteúdo principal precisa estar legível e clicável antes de qualquer animação terminar.
+  Preloaders longos não são permitidos; se houver intro, ela deve durar menos de 1,5 s e poder
+  ser pulada.
+
+## Performance (orçamento)
+
+Meça em um celular médio (Moto G Power) com 4G lento:
+
+- LCP < 2,0 s · CLS < 0,05 · INP < 200 ms · Lighthouse Performance ≥ 95.
+- JS inicial ≤ 150 kB gzip. Plugins pesados (Three.js, SplitText, ScrollTrigger extras) são
+  carregados com `import()` dinâmico.
+- Imagens em AVIF/WebP, com `width`/`height` explícitos, `loading="lazy"` fora da primeira dobra
+  e `fetchpriority="high"` só na imagem do LCP.
+- Vídeos curtos, sem áudio, em `muted playsinline`, com `poster`, ≤ 2 MB, e sem autoplay em
+  economia de dados.
+- Fontes auto-hospedadas em `public/fonts` (woff2, com subset latin), com
+  `font-display: swap` e preload apenas da fonte de display. Google Fonts via CDN não é usado.
+
+## Acessibilidade
+
+- WCAG 2.2 AA: contraste ≥ 4.5:1 para texto (3:1 para texto grande) e alvos de toque ≥ 44×44 px.
+- HTML semântico: um único `h1`, landmarks (`header`, `main`, `nav`, `footer`) e hierarquia de
+  headings sem saltos.
+- Tudo deve ser navegável por teclado, com `:focus-visible` visível (já definido no CSS base).
+  Há link "Pular para o conteúdo".
+- Texto animado com split deve manter o texto original acessível (`aria-label` no pai e
+  `aria-hidden` nos fragmentos).
+- Imagens têm `alt` descritivo, e as decorativas usam `alt=""`. Links externos indicam que abrem
+  em nova aba.
+- Idioma `pt-BR`.
+
+## SEO
+
+- Metadados, Open Graph e JSON-LD (`Person`) ficam no `index.html`. Ao definir o domínio,
+  atualize `canonical`, `og:url`, `og:image`, o `robots.txt` e `site.url` em `content/site.ts`.
+- A imagem OG fica em `public/og/` (1200×630, JPG ≤ 300 kB), criada no estilo do site.
+- Se surgirem páginas internas (estudos de caso), avalie pré-renderização (SSG) antes de lançar.
+
+## Skills instaladas (escopo do projeto, `.claude/skills/`)
+
+Instaladas em 12/12/2026 com `npx skills add … -a claude-code`. As versões ficam fixadas por
+commit em `skills-lock.json` (para restaurar: `npx skills install`). Todas passaram pela auditoria
+do skills.sh e por revisão manual: nenhum script acessa a rede.
+
+| Skill                                                                                    | Fonte                                             | Use quando                                                                                                                                                                                            |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| frontend-design                                                                          | anthropics/skills (Anthropic)                     | Antes de desenhar ou reestilizar qualquer seção: plano de tokens, revisão contra padrões genéricos e autocrítica.                                                                                     |
+| ui-ux-pro-max                                                                            | nextlevelbuilder/ui-ux-pro-max-skill (comunidade) | Para consultar paletas, pares de fontes, regras de UX e presets GSAP (`python -I scripts/search.py … --domain …`). É fonte de consulta, não de decisão: este arquivo e a direção aprovada prevalecem. |
+| gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-performance, gsap-react | greensock/gsap-skills (GreenSock, oficial)        | Em qualquer animação de scroll, timeline, SplitText ou pin. Exceção: aqui `useGSAP` foi substituído por `useDeferredGsap`.                                                                            |
+| motion (+ atalhos motion-\*)                                                             | motion.dev AI Kit (oficial)                       | Em animações de layout, gestos e presença com Motion. Usa o MCP `motion` em `.mcp.json` (`https://mcp.motion.dev`), que precisa ser aprovado na primeira sessão.                                      |
+| vercel-react-best-practices                                                              | vercel-labs/agent-skills (Vercel)                 | Ao escrever ou revisar componentes React: bundle, re-render e carregamento. Ignore as regras específicas de Next.js/servidor.                                                                         |
+| web-design-guidelines                                                                    | vercel-labs/agent-skills (Vercel)                 | Ao concluir cada seção: revisão de acessibilidade, UX e performance no formato `arquivo:linha`.                                                                                                       |
+| playwright-cli                                                                           | microsoft/playwright-cli (Microsoft)              | Para abrir o site, tirar screenshots em 390/1440 px, inspecionar animações e gerar testes.                                                                                                            |
+
+Fora por decisão: Three.js (sem 3D no conceito atual), webapp-testing (redundante com
+playwright-cli) e as cópias de GSAP/Motion feitas pela comunidade.
+
+## Fluxo de trabalho
+
+1. Antes de criar UI, use as skills frontend-design e ui-ux-pro-max. Siga este arquivo e
+   `docs/direcao-artistica.md`, que prevalecem em caso de conflito.
+2. Desenvolva mobile-first: comece em 375 px e só depois expanda com `md:`/`lg:`/`xl:`.
+3. Ao concluir uma seção:
+   - rode `npm run check` e `npm run build` (confirme que o JS inicial continua ≤ 150 kB gzip);
+   - revise com web-design-guidelines;
+   - valide no Playwright nos 3 projetos (iPhone, Pixel, desktop 1440), com screenshot;
+   - teste com `prefers-reduced-motion` ativado;
+   - adicione um teste `@visual` para a seção.
+4. Faça commits pequenos e descritivos em português, um por seção ou funcionalidade.
+5. Não adicione dependências, troque a stack, faça deploy nem altere a direção de arte sem
+   aprovação do Victor.

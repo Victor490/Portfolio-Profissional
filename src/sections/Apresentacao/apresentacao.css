@@ -1,0 +1,72 @@
+/*
+ * Capítulo 02 — Apresentação.
+ * O CSS declara o estado final; o GSAP anima a partir dele (gsap.from) e só
+ * sem movimento reduzido. Sem JS, tudo está legível.
+ */
+
+/* ---------- Manifesto ---------- */
+
+.manifesto-line {
+  display: block;
+  text-wrap: balance;
+  /* Máscara em repouso não corta nada (folga para acentos e descendentes) */
+  clip-path: inset(-15% -4% -20% 0);
+}
+
+/* Mesmo contraste do nome: o que não é (leve, estreito) × o que é (pesado, largo) */
+.manifesto-quiet {
+  font-weight: 300;
+  font-stretch: 72%;
+  letter-spacing: -0.01em;
+  color: var(--color-silver);
+}
+.manifesto-loud {
+  font-weight: 800;
+  font-stretch: 100%;
+  color: var(--color-paper);
+}
+@media (width >= 48rem) {
+  .manifesto-loud {
+    font-stretch: 112%;
+  }
+}
+
+/* ---------- Foto ---------- */
+
+.presentation-photo-light {
+  background: radial-gradient(
+    110% 70% at 0% 25%,
+    color-mix(in oklab, var(--color-tungsten) 70%, transparent) 0%,
+    transparent 60%
+  );
+  opacity: var(--light);
+}
+
+/* ---------- Frentes ---------- */
+
+.front-word {
+  --wdth: 96;
+  font-stretch: calc(var(--wdth) * 1%);
+  clip-path: inset(-20% -40% -25% 0);
+}
+@media (width >= 48rem) {
+  .front-word {
+    --wdth: 118;
+  }
+}
+
+/* Luz: um ponto tungstênio acende na frente que está no centro da tela (via GSAP).
+   Sem JS ou com movimento reduzido, não aparece: é só ênfase. */
+.front-word::after {
+  content: '';
+  display: inline-block;
+  width: 0.11em;
+  height: 0.11em;
+  margin-left: 0.12em;
+  background: var(--color-tungsten);
+  opacity: 0;
+  transition: opacity var(--dur-ui) var(--ease-out-soft);
+}
+.front-word.is-lit::after {
+  opacity: 1;
+}

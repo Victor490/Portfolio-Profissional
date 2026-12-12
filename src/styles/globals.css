@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+/* Não varrer skills, docs e testes em busca de classes */
+@source not '../../.claude';
+@source not '../../docs';
+@source not '../../tests';
+
+/* ------------------------------------------------------------------ */
+/* Fonte: Archivo variável (peso 100–900, largura 62–125%), latin      */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-var.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Fallback com métricas próximas, para o swap não deslocar o layout */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  size-adjust: 98%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tokens — Direção Monólito (aprovada em 12/12/2026)                  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-obsidian: #080808; /* fundo, 90% da tela */
+  --color-graphite: #151515; /* superfície elevada */
+  --color-line: #262626; /* divisores, nunca texto */
+  --color-silver: #a3a3a3; /* texto secundário, 7,9:1 */
+  --color-paper: #f5f5f5; /* texto principal, 18,4:1 */
+  --color-tungsten: #f2b544; /* luz: progresso, foco, ativo. <= 3% da tela */
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: 'Archivo', 'Archivo Fallback', ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala tipográfica fluida (390 → 1440) */
+  --text-chapter: clamp(2.5rem, 9vw, 8.5rem);
+  --text-chapter--line-height: 0.9;
+  --text-chapter--letter-spacing: -0.03em;
+  --text-display: clamp(2.75rem, 7vw, 6.5rem); /* palavras-chave (frentes) */
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.03em;
+  --text-statement: clamp(2rem, 4.6vw, 4.5rem); /* manifesto */
+  --text-statement--line-height: 1.02;
+  --text-statement--letter-spacing: -0.025em;
+  --text-title: clamp(1.75rem, 3.5vw, 3rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.02em;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.5rem);
+  --text-lead--line-height: 1.4;
+  --text-body: clamp(1rem, 0.95rem + 0.15vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  /* Espaço: escala padrão de 4 px do Tailwind + tokens de layout */
+  --spacing-margin: clamp(1.25rem, 4.5vw, 6rem);
+  --spacing-chapter: clamp(6rem, 16vh, 12rem);
+  --spacing-header: 4.5rem;
+
+  /* Movimento */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --dur-micro: 160ms;
+  --dur-ui: 320ms;
+  --dur-reveal: 900ms;
+  --dur-scene: 1600ms;
+}
+
+/* Largura animável (abertura em CSS, scroll em GSAP) */
+@property --wdth {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 100;
+}
+
+/* Largura tipográfica: wdth-62 … wdth-125 */
+@utility wdth-* {
+  font-stretch: calc(--value(integer) * 1%);
+}
+
+/* Grid editorial: 4 / 8 / 12 colunas */
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1rem;
+  padding-inline: var(--spacing-margin);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-obsidian);
+    color-scheme: dark;
+    /* O header fixo nunca cobre o alvo de uma âncora ou o elemento focado */
+    scroll-padding-top: calc(var(--spacing-header) + env(safe-area-inset-top));
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-variant-numeric: tabular-nums;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-tungsten);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tungsten);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Progresso de leitura sem JS (CSS scroll-driven animations) */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes progress-grow {
+  from {
+    transform: scale3d(var(--progress-from-x, 1), var(--progress-from-y, 0), 1);
+  }
+  to {
+    transform: scale3d(1, 1, 1);
+  }
+}

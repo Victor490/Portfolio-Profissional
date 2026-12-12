@@ -1,0 +1,122 @@
+/* Faixa escura atrás do header: protege a leitura quando o conteúdo passa por baixo */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(8 8 8 / 0.85), rgb(8 8 8 / 0.5) 60%, transparent);
+}
+
+/* Header: aparece logo depois do nome começar a ser exposto (sem bloquear) */
+.site-header {
+  animation: header-in 800ms var(--ease-out-soft) 500ms backwards;
+}
+@keyframes header-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Troca do capítulo atual: máscara lateral */
+.chapter-indicator-title {
+  animation: indicator-wipe var(--dur-ui) var(--ease-expo) backwards;
+}
+@keyframes indicator-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Menu ---------- */
+
+.menu-dialog[open] {
+  display: block;
+}
+.menu-dialog::backdrop {
+  background: transparent;
+}
+
+/* Cortina: desce de cima (fechado → aberto) e recolhe ao fechar */
+.menu-curtain {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 560ms var(--ease-quart);
+}
+.menu-dialog[data-phase='open'] .menu-curtain {
+  clip-path: inset(0 0 0 0);
+}
+.menu-dialog[data-phase='closing'] .menu-curtain {
+  clip-path: inset(0 0 100% 0);
+  transition-duration: 420ms;
+  transition-delay: 60ms;
+}
+
+/* Itens: máscara + largura, em sequência */
+.menu-item {
+  --delay: calc(180ms + var(--i) * 55ms);
+}
+.menu-item {
+  /* Largura final e de hover: contida no celular, plena no desktop */
+  --wdth-open: 88;
+  --wdth-hover: 100;
+}
+@media (width >= 48rem) {
+  .menu-item {
+    --wdth-open: 112;
+    --wdth-hover: 125;
+  }
+}
+.menu-item-title {
+  display: inline-block;
+  min-width: 0;
+  font-size: clamp(1.875rem, 8vw, 5.75rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-stretch: 62%;
+  clip-path: inset(-10% 100% -10% 0);
+  transition:
+    clip-path 700ms var(--ease-expo) var(--delay),
+    font-stretch 900ms var(--ease-expo) var(--delay);
+}
+.menu-dialog[data-phase='open'] .menu-item-title {
+  clip-path: inset(-10% -4% -10% 0);
+  font-stretch: calc(var(--wdth-open) * 1%);
+}
+.menu-dialog[data-phase='closing'] .menu-item-title {
+  transition-duration: 200ms;
+  transition-delay: 0ms;
+}
+
+/* Hover / foco de um capítulo disponível: alarga até 125% */
+.menu-dialog[data-phase='open'] .menu-link:hover .menu-item-title,
+.menu-dialog[data-phase='open'] .menu-link:focus-visible .menu-item-title {
+  font-stretch: calc(var(--wdth-hover) * 1%);
+  transition:
+    clip-path 700ms var(--ease-expo),
+    font-stretch var(--dur-ui) var(--ease-out-soft);
+}
+.menu-link[aria-current='location'] .menu-item-title::after {
+  content: '';
+  display: inline-block;
+  width: 0.14em;
+  height: 0.14em;
+  margin-left: 0.18em;
+  vertical-align: 0.12em;
+  background: var(--color-tungsten);
+}
+
+.menu-footer {
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out-soft) 520ms;
+}
+.menu-dialog[data-phase='open'] .menu-footer {
+  opacity: 1;
+}
+.menu-dialog[data-phase='closing'] .menu-footer {
+  transition-delay: 0ms;
+  transition-duration: 160ms;
+}
