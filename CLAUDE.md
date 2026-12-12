@@ -1,6 +1,6 @@
 # Victor Gabriel — Portfólio
 
-Portfólio pessoal premium da marca **Victor Gabriel** (Software Engineer & Entrepreneur, Porto Alegre).
+Portfólio pessoal premium da marca **Victor Gabriel** (Engenheiro de Software & Empreendedor, Porto Alegre).
 O tráfego vem principalmente do **link na bio do Instagram**: a primeira visita quase sempre
 acontece num celular, pelo navegador interno do app, muitas vezes em 4G. Tudo deve partir daí.
 

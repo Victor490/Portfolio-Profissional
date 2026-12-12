@@ -46,10 +46,7 @@ export function Stack() {
             className="stack-row relative grid-page gap-y-4 py-8 md:py-10"
           >
             <span aria-hidden="true" data-stack-rule className="stack-rule" />
-            <h3
-              lang="en"
-              className="col-span-4 text-body font-semibold text-silver md:col-span-3 lg:col-span-2"
-            >
+            <h3 className="col-span-4 text-body font-semibold text-silver md:col-span-3 lg:col-span-2">
               {category.title}
             </h3>
             <ul className="stack-items col-span-4 md:col-span-5 lg:col-span-10 lg:col-start-3">

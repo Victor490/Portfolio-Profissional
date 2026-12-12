@@ -3,14 +3,14 @@ import type { Stack } from '@/types/content'
 /**
  * Capítulo 05 — Stack tecnológica. Categorias e tecnologias definidas pelo Victor em
  * 12/12/2026. Sem níveis, notas ou porcentagens: só o que ele usa.
- * Os nomes das categorias ficam em inglês, como no mercado (`lang="en"` no HTML).
+ * Categorias em português; nomes de tecnologias como são.
  */
 export const stack = {
   lead: 'Seis áreas, do sistema legado à inteligência artificial.',
   categories: [
     {
       id: 'software-engineering',
-      title: 'Software Engineering',
+      title: 'Engenharia de software',
       items: ['Java', 'C#', 'Python', 'TypeScript', 'JavaScript', 'COBOL'],
     },
     {
@@ -20,22 +20,22 @@ export const stack = {
     },
     {
       id: 'cloud-infrastructure',
-      title: 'Cloud & Infrastructure',
+      title: 'Nuvem e infraestrutura',
       items: ['Supabase', 'Vercel', 'Linux', 'GitHub', 'Jenkins', 'Azure DevOps'],
     },
     {
       id: 'database-engineering',
-      title: 'Database Engineering',
+      title: 'Bancos de dados',
       items: ['PostgreSQL', 'Oracle', 'IBM DB2', 'SQLite', 'PL/SQL'],
     },
     {
       id: 'automation-ai',
-      title: 'Automation & AI',
-      items: ['UiPath', 'Orchestrator', 'RPA', 'LLMs', 'AI Agents'],
+      title: 'Automação e IA',
+      items: ['UiPath', 'Orchestrator', 'RPA', 'LLMs', 'Agentes de IA'],
     },
     {
       id: 'architecture-security',
-      title: 'Architecture & Security',
+      title: 'Arquitetura e segurança',
       items: ['REST APIs', 'RBAC', 'RLS', 'Multi-tenancy', 'Observability'],
     },
   ],

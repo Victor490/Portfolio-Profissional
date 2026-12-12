@@ -54,9 +54,7 @@ export function Hero() {
               <ScrambleText text={site.hero.statement} notBefore={950} duration={1.4} />
             </p>
             <p className="text-caption text-silver">
-              <span lang="en" className="block text-paper/90">
-                {site.role}
-              </span>
+              <span className="block text-paper/90">{site.role}</span>
               <span className="block">{site.location}</span>
             </p>
             <HeroCta

@@ -3,8 +3,8 @@ import type { Profile } from '@/types/content'
 /** Identidade, posicionamento e retrato principal (capítulo 01). */
 export const profile = {
   name: { first: 'Victor', last: 'Gabriel' },
-  // Definido pelo Victor em 12/12/2026 (sem senioridade no título).
-  role: 'Software Engineer & Entrepreneur',
+  // Definido pelo Victor em 12/12/2026 (sem senioridade no título), em português.
+  role: 'Engenheiro de Software & Empreendedor',
   location: 'Porto Alegre, RS',
   // America/Sao_Paulo: UTC−3 fixo (o Brasil não tem horário de verão desde 2019).
   // Deslocamento fixo em vez de Intl com timeZone, que custava ~60 ms no carregamento.

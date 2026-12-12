@@ -63,7 +63,7 @@ export type Chapter = {
 
 export type Profile = {
   name: { first: string; last: string }
-  /** Posicionamento profissional (em inglês, renderizado com lang="en") */
+  /** Posicionamento profissional */
   role: string
   location: string
   /** Deslocamento de UTC em minutos para o relógio do header (São Paulo = -180) */
