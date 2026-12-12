@@ -2,7 +2,7 @@
 
 .shift-word {
   display: block;
-  font-size: 30cqw;
+  font-size: clamp(2.5rem, 30cqw, 24rem);
   line-height: 0.86;
   letter-spacing: -0.045em;
   white-space: nowrap;

@@ -7,7 +7,7 @@
 /* ---------- Período oversized (desktop, coluna fixa) ---------- */
 
 .period-stage {
-  height: calc(100cqw / 3.3 * 0.82);
+  height: calc(clamp(2.5rem, calc(100cqw / 3.3), 20rem) * 0.82);
 }
 
 .period-big {
@@ -17,7 +17,7 @@
   bottom: 0;
   /* Corpo único para todos os períodos: "2022" ocupa 93% da coluna, "Início" 98%
      (proporções medidas no navegador). Períodos devem ter até ~6 caracteres. */
-  font-size: calc(100cqw / 3.3);
+  font-size: clamp(2.5rem, calc(100cqw / 3.3), 20rem);
   line-height: 0.82;
   font-weight: 900;
   letter-spacing: -0.045em;
@@ -137,7 +137,7 @@
 
 /* Celular/tablet: período da própria cena */
 .scene-period {
-  font-size: calc(100cqw / 3.3);
+  font-size: clamp(2.5rem, calc(100cqw / 3.3), 20rem);
   line-height: 0.82;
   font-weight: 900;
   letter-spacing: -0.045em;

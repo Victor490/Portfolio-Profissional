@@ -56,9 +56,11 @@ para produção.
 
 ## Produção (desde 12/12/2026)
 
-- Projeto Vercel: `victor-gabriel-portfolio` (deploy pela CLI: `npx vercel deploy --prod`).
-- Endereço público: https://victor-gabriel.vercel.app (`profile.url`). O alias foi atribuído
-  manualmente; depois de cada deploy de produção, rode
-  `npx vercel alias set <url-do-deploy> victor-gabriel.vercel.app`, ou adicione o domínio
-  ao projeto no painel da Vercel para que ele acompanhe a produção sozinho.
-- Ao trocar para um domínio próprio, atualize `profile.url` e faça um novo deploy.
+- Projeto Vercel: `victor-gabriel-portfolio`, ligado ao repositório
+  `Victor490/Portfolio-Profissional`: cada push na `main` gera um deploy de produção.
+- Domínio oficial: https://www.victorgabriell.dev.br (`profile.url`). O endereço sem
+  `www` redireciona para ele (308, configurado no projeto da Vercel).
+- DNS no Registro.br: `A @ 76.76.21.21` e `CNAME www <valor indicado por
+npx vercel domains verify www.victorgabriell.dev.br>`. Confira com esse comando.
+- Endereços antigos (`victor-gabriel.vercel.app`, `victor-gabriel-portfolio-beta.vercel.app`)
+  continuam servindo o site, mas canonical, og:url, sitemap e robots apontam para o domínio.

@@ -185,7 +185,12 @@ export type Project = {
   /** Outras partes dos detalhes técnicos (ex.: arquitetura, módulos), na ordem dada */
   sections?: DetailSection[]
   stack: string[]
+  /** "Ver projeto" (live) e "Ver código" (repo): só URLs verificadas */
   links?: { live?: string; repo?: string }
+  /** Imagem ou captura real no card (16:10 recomendado). Ignorada se confidencial. */
+  image?: Shot
+  /** Uma linha de resultado ou impacto, só com comprovação. Ex.: 'Reduziu 20 h/mês de conferência' */
+  impact?: string
   /**
    * Imagem que segue o cursor ao passar sobre o título (só desktop). Sem ela, o
    * preview é tipográfico. Ignorada em projetos confidenciais.
@@ -238,6 +243,8 @@ export type Contact = {
   terminal: { prompt: string; command: string }
   /** Endereço de e-mail profissional. Vazio = não exibe. */
   email: string
+  /** WhatsApp: número só com dígitos (DDI + DDD) e mensagem pré-preenchida. Vazio = não exibe. */
+  whatsapp: { number: string; message: string }
   /** URLs completas. Vazio = não exibe. */
   linkedin: string
   github: string

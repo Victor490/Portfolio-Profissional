@@ -60,7 +60,11 @@ A ordem do arquivo é a ordem do site.
   Link direto que já abre os detalhes: `/#projeto-<slug>`.
 - `status`: `'concluido'`, `'em-desenvolvimento'` ou `'em-validacao'`. Sem status confirmado,
   nada aparece (há um item em `pending.ts`).
-- `links.live` e `links.repo`: só URLs verificadas.
+- `links.live` e `links.repo`: viram "Ver projeto" e "Ver código" no card. Só URLs verificadas.
+- `image`: imagem real no card (16:10, em `public/projects/<slug>/`, com `width`, `height`
+  e `alt`). Nunca mockup apresentado como produto real.
+- `impact`: uma linha de resultado ou impacto (ex.: `'Reduziu 20 h/mês de conferência'`).
+  Só com comprovação.
 - `confidential: true` esconde imagens e links.
 - `results`: só números comprovados e autorizados.
 

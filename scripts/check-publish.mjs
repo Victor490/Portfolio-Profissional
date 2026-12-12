@@ -25,9 +25,13 @@ if (!/^https:\/\/[^/]+$/.test(profile.url)) {
 }
 if (!profile.portrait.src)
   problems.push('profile.portrait: retrato principal ainda é o placeholder.')
-const channels = [contact.email, contact.linkedin, contact.github, contact.instagram].filter(
-  Boolean,
-)
+const channels = [
+  contact.email,
+  contact.whatsapp.number,
+  contact.linkedin,
+  contact.github,
+  contact.instagram,
+].filter(Boolean)
 if (channels.length === 0) problems.push('contact: nenhum canal de contato configurado.')
 if (business.url && !/^https:\/\//.test(business.url)) problems.push('business.url: use https://')
 for (const [name, value] of Object.entries(contact)) {

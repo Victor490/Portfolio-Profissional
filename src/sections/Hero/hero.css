@@ -15,7 +15,8 @@
 .hero-name {
   /* Razão largura/corpo de "Victor" em 900/125 (medida no navegador). */
   --k-first: 3.72;
-  font-size: calc(100cqw / var(--k-first));
+  /* Ocupa a largura do contêiner; clamp limita os extremos (telas minúsculas e ultralargas) */
+  font-size: clamp(2.5rem, calc(100cqw / var(--k-first)), 26rem);
   line-height: 0.8;
   letter-spacing: -0.045em;
   margin: 0;

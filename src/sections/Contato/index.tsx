@@ -1,27 +1,37 @@
-import { useState } from 'react'
 import { site } from '@/content/site'
 import { ChapterOpening } from '@/components/layout/ChapterOpening'
-import { Magnetic } from '@/components/motion/Magnetic'
 import { TerminalPrompt } from '@/components/motion/TerminalPrompt'
 import './contato.css'
 
 type Channel = { label: string; value: string; href: string; external: boolean; download?: boolean }
 
 /**
- * Capítulo 07 — Contato. A frase e os canais não têm animação de entrada: o contato
+ * Capítulo 06 — Contato. A frase e os canais não têm animação de entrada: o contato
  * está disponível de imediato. Acima da frase, uma linha de terminal é digitada
- * (decorativa). E-mail e botão de copiar são magnéticos no desktop.
+ * (decorativa). E-mail e WhatsApp vêm primeiro, no mesmo formato de linha dos demais.
  * Só aparecem canais configurados em content/contact.ts.
  */
 export function Contato() {
   const chapter = site.chapters[5]
   const { contact, business } = site
-  const [copied, setCopied] = useState(false)
 
   if (!chapter) return null
   const titleId = `${chapter.id}-titulo`
 
+  const whatsapp = contact.whatsapp.number.replace(/\D/g, '')
   const channels: Channel[] = [
+    contact.email && {
+      label: 'E-mail',
+      value: contact.email,
+      href: `mailto:${contact.email}`,
+      external: false,
+    },
+    whatsapp && {
+      label: 'WhatsApp',
+      value: formatPhone(whatsapp),
+      href: `https://wa.me/${whatsapp}?text=${encodeURIComponent(contact.whatsapp.message)}`,
+      external: true,
+    },
     contact.linkedin && {
       label: 'LinkedIn',
       value: prettyUrl(contact.linkedin),
@@ -55,16 +65,6 @@ export function Contato() {
     },
   ].filter((c): c is Channel => Boolean(c))
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(contact.email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2400)
-    } catch {
-      // Sem permissão de área de transferência: o link mailto continua disponível
-    }
-  }
-
   return (
     <section
       id={chapter.id}
@@ -85,29 +85,9 @@ export function Contato() {
         <span className="contact-key block">{site.contact.statement.key}</span>
       </p>
 
-      {(contact.email || channels.length > 0) && (
+      {channels.length > 0 && (
         <div className="mt-16 grid-page md:mt-24">
           <div className="col-span-4 md:col-span-8 lg:col-span-9 lg:col-start-4">
-            {contact.email && (
-              <div className="flex flex-col gap-3 border-t border-line py-8 md:flex-row md:items-baseline md:justify-between">
-                <Magnetic strength={0.18} className="self-start">
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="contact-email text-title text-paper"
-                  >
-                    {contact.email}
-                  </a>
-                </Magnetic>
-                <Magnetic className="self-start">
-                  <button type="button" onClick={copyEmail} className="text-link">
-                    {copied ? 'E-mail copiado' : 'Copiar e-mail'}
-                  </button>
-                </Magnetic>
-                <span className="sr-only" aria-live="polite">
-                  {copied ? 'E-mail copiado para a área de transferência' : ''}
-                </span>
-              </div>
-            )}
             {channels.length > 0 && (
               <ul className="flex flex-col">
                 {channels.map((c) => (
@@ -132,13 +112,19 @@ export function Contato() {
         </div>
       )}
 
-      {import.meta.env.DEV && !contact.email && channels.length === 0 && (
+      {import.meta.env.DEV && channels.length === 0 && (
         <p className="mt-12 px-margin text-caption text-silver/70">
           Nenhum canal configurado: preencha src/content/contact.ts (só aparece em desenvolvimento).
         </p>
       )}
     </section>
   )
+}
+
+/** 5551999999999 → +55 51 99999-9999 (outros formatos: só com o +) */
+function formatPhone(digits: string): string {
+  const br = /^55(\d{2})(\d{4,5})(\d{4})$/.exec(digits)
+  return br ? `+55 ${br[1]} ${br[2]}-${br[3]}` : `+${digits}`
 }
 
 function prettyUrl(url: string): string {

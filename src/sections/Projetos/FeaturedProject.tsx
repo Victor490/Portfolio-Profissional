@@ -1,5 +1,6 @@
 import type { Project } from '@/types/content'
 import { Odometer } from '@/components/motion/Odometer'
+import { ProjectImpact, ProjectLinks, ProjectMedia } from './ProjectExtras'
 import { TechnicalDetails } from './TechnicalDetails'
 import { projectAnchor } from './projectDetails'
 import { StackTags } from './StackTags'
@@ -14,8 +15,9 @@ type Props = {
 /**
  * Projeto prioritário: uma linha do índice editorial, com o título como imagem.
  *
- * Leitura em 10 segundos: nome, o que é, tecnologias e status. Objetivo, arquitetura
- * e o restante ficam nos detalhes técnicos, que só abrem a pedido.
+ * Leitura em 10 segundos: nome, o que é, tecnologias e status. Imagem, impacto e
+ * links aparecem só quando preenchidos. Objetivo, arquitetura e o restante ficam nos
+ * detalhes técnicos, que só abrem a pedido.
  */
 export function FeaturedProject({ project, index, total }: Props) {
   const number = String(index + 1).padStart(2, '0')
@@ -60,8 +62,23 @@ export function FeaturedProject({ project, index, total }: Props) {
         {project.summary}
       </p>
 
+      <ProjectMedia
+        project={project}
+        className="col-span-4 md:col-span-8 lg:col-span-8 lg:col-start-3"
+      />
+
+      <ProjectImpact
+        project={project}
+        className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-3"
+      />
+
       <StackTags
         items={project.stack}
+        className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-3"
+      />
+
+      <ProjectLinks
+        project={project}
         className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-3"
       />
 

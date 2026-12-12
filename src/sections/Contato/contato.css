@@ -1,4 +1,4 @@
-/* Capítulo 07 — encerramento sem animação de entrada */
+/* Capítulo 06 — encerramento sem animação de entrada */
 
 .contact-statement {
   font-size: clamp(2.75rem, 8.4vw, 9rem);
@@ -28,13 +28,4 @@
 }
 .contact-row:focus-visible > span:first-child {
   font-stretch: 118%;
-}
-
-.contact-email {
-  font-weight: 700;
-  overflow-wrap: anywhere;
-  text-decoration-line: underline;
-  text-decoration-color: var(--color-tungsten);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
 }

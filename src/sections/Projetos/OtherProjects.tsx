@@ -1,4 +1,5 @@
 import type { Project } from '@/types/content'
+import { ProjectImpact, ProjectLinks, ProjectMedia } from './ProjectExtras'
 import { TechnicalDetails } from './TechnicalDetails'
 import { projectAnchor } from './projectDetails'
 import { StackTags } from './StackTags'
@@ -33,7 +34,10 @@ export function OtherProjects({ title, projects }: Props) {
               <p className="text-caption text-silver">{project.kind}</p>
               <StatusBadge status={project.status} />
             </div>
+            <ProjectMedia project={project} className="md:col-span-2" />
+            <ProjectImpact project={project} className="md:col-span-2" />
             <StackTags items={project.stack} className="md:col-span-2" />
+            <ProjectLinks project={project} className="md:col-span-2" />
             <TechnicalDetails project={project} className="md:col-span-2" />
           </li>
         ))}

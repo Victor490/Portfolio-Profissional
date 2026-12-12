@@ -41,6 +41,23 @@
   --wdth: 116;
 }
 
+/* ---------- Imagem e impacto (opcionais) ---------- */
+
+.project-media {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background: var(--color-graphite);
+  aspect-ratio: 16 / 10;
+}
+/* Impacto: o fio dourado marca o único número da linha */
+.project-impact {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-tungsten);
+}
+
 /* ---------- Status ---------- */
 
 .status-badge {
