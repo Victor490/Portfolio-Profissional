@@ -13,11 +13,11 @@ export const pending = [
   // Trajetória
   {
     field: 'trajectory.foxter',
-    note: 'Período e cargo exato na Foxter (hoje o site mostra só a área: Suporte de TI).',
+    note: 'TODO: período (mês/ano – mês/ano) e cargo exato na Foxter; o marcador da timeline passa de "Início" para o ano real.',
   },
   {
     field: 'trajectory.banrisul',
-    note: 'Início e fim do vínculo como desenvolvedor terceirizado (hoje: "Após o estágio").',
+    note: 'TODO: período do desenvolvedor terceirizado no Banrisul (mês/ano – mês/ano, ou "atual").',
   },
 
   // Projetos

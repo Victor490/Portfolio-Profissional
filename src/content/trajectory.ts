@@ -3,9 +3,9 @@ import type { Trajectory } from '@/types/content'
 /**
  * Capítulo 03 — Trajetória.
  *
- * Fonte: informações enviadas pelo Victor em 12/12/2026. Nada aqui foi deduzido: o que
- * não foi informado (datas e cargo na Foxter, datas do vínculo terceirizado) fica de fora
- * e está listado em pending.ts como opcional.
+ * Fonte: informações enviadas pelo Victor em 12/12/2026. Nada aqui foi deduzido. O que
+ * falta está marcado com "TODO: preencher": aparece em desenvolvimento e some em
+ * produção (ver lib/todo.ts). Cada fase deve ter início e fim (ou "atual").
  *
  * Confidencialidade: sem nomes de sistemas, clientes, áreas internas ou dados.
  *
@@ -21,8 +21,8 @@ export const trajectory = {
       company: 'Foxter',
       area: 'Suporte de TI',
       roles: [],
-      // Datas não informadas: o período gráfico marca o ponto de partida.
-      period: { display: 'Início' },
+      // TODO: trocar 'Início' pelo ano de entrada quando o período for informado
+      period: { display: 'Início', detail: 'TODO: preencher período (mês/ano – mês/ano)' },
       summary:
         'O primeiro contato com a tecnologia corporativa, resolvendo problemas técnicos no dia a dia.',
       responsibilities: [
@@ -38,8 +38,10 @@ export const trajectory = {
       area: 'Engenharia de software bancário',
       roles: [
         { title: 'Estágio em desenvolvimento', period: 'mar. 2022 — mar. 2024' },
-        // Início e fim do vínculo terceirizado não informados.
-        { title: 'Desenvolvedor terceirizado', period: 'Após o estágio' },
+        {
+          title: 'Desenvolvedor terceirizado',
+          period: 'TODO: preencher (mês/ano – mês/ano, ou "atual")',
+        },
       ],
       period: { display: '2022', detail: 'A partir de março de 2022' },
       summary:

@@ -17,10 +17,21 @@ import { profile } from '../src/content/profile.ts'
 import { business } from '../src/content/business.ts'
 import { contact } from '../src/content/contact.ts'
 import { projects } from '../src/content/projects.ts'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const problems = pending.filter((p) => p.required).map((p) => `${p.field}: ${p.note}`)
 const optional = pending.filter((p) => !p.required).map((p) => `${p.field}: ${p.note}`)
+
+// Placeholders "TODO" no conteúdo: somem em produção (lib/todo.ts), mas ficam listados
+const todos = []
+for (const file of readdirSync('src/content')) {
+  readFileSync(`src/content/${file}`, 'utf8')
+    .split('\n')
+    .forEach((line, i) => {
+      if (/TODO/.test(line) && !/^\s*\*|note:/.test(line))
+        todos.push(`src/content/${file}:${i + 1}  ${line.trim().slice(0, 110)}`)
+    })
+}
 
 if (!/^https:\/\/[^/]+$/.test(profile.url)) {
   problems.push('profile.url: domínio ausente ou inválido (use https://dominio, sem barra final).')
@@ -54,6 +65,11 @@ if (unique.length > 0) {
   console.error(`Publicação bloqueada: ${unique.length} item(ns) a confirmar.\n`)
   for (const item of unique) console.error(`  - ${item}`)
   process.exit(1)
+}
+if (todos.length > 0) {
+  console.log(`TODOs no conteúdo (ocultos em produção): ${todos.length}\n`)
+  for (const item of todos) console.log(`  - ${item}`)
+  console.log('')
 }
 if (optional.length > 0) {
   console.log(`Opcionais (omitidos da versão pública até confirmação): ${optional.length}\n`)

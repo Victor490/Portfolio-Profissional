@@ -1,4 +1,5 @@
 import type { Experience } from '@/types/content'
+import { shown } from '@/lib/todo'
 import { CommitGraph } from './CommitGraph'
 
 type Props = {
@@ -35,13 +36,13 @@ export function PeriodProjector({ experiences, active, className }: Props) {
               </span>
             ))}
           </div>
-          {current?.period.detail && (
+          {current && shown(current.period.detail) && (
             <p
               key={current.id}
               aria-hidden="true"
               className="projector-detail mt-6 text-lead text-silver"
             >
-              {current.period.detail}
+              {shown(current.period.detail)}
             </p>
           )}
         </div>

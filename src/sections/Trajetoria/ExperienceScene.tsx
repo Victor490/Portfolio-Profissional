@@ -1,4 +1,5 @@
 import { TechShift } from '@/components/motion/TechShift'
+import { shown } from '@/lib/todo'
 import { cn } from '@/lib/cn'
 import type { Experience } from '@/types/content'
 
@@ -38,8 +39,8 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
       </div>
 
       {/* No desktop o projetor mostra o detalhe ao lado do período; aqui fica para leitores de tela */}
-      {exp.period.detail && (
-        <p className="text-caption text-silver lg:sr-only">{exp.period.detail}</p>
+      {shown(exp.period.detail) && (
+        <p className="text-caption text-silver lg:sr-only">{shown(exp.period.detail)}</p>
       )}
       <h3
         id={titleId}
@@ -58,8 +59,8 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
               className="flex flex-col gap-1 border-t border-line py-4 md:flex-row md:items-baseline md:justify-between md:gap-6"
             >
               <span className="text-body text-paper">{role.title}</span>
-              {role.period && (
-                <span className="text-caption text-silver tabular-nums">{role.period}</span>
+              {shown(role.period) && (
+                <span className="text-caption text-silver tabular-nums">{shown(role.period)}</span>
               )}
             </li>
           ))}
