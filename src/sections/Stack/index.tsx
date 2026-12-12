@@ -9,7 +9,7 @@ import './stack.css'
 const ALL = Array.from(new Set(site.stack.categories.flatMap((c) => c.items)))
 
 /**
- * Capítulo 05 — Stack tecnológica. Seis áreas em linhas editoriais: a área à esquerda,
+ * Capítulo 05 — Stack tecnológica. Áreas em linhas editoriais: a área à esquerda,
  * as tecnologias em tipo grande à direita. Sem barras de nível, sem cartões, sem ícones.
  */
 export function Stack() {

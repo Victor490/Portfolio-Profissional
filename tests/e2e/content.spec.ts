@@ -70,7 +70,7 @@ test('projetos confidenciais não exibem imagem nem link', async ({ page }) => {
   }
 })
 
-test('stack: seis áreas, sem barras de nível', async ({ page }) => {
+test('stack: áreas do conteúdo, sem barras de nível', async ({ page }) => {
   await openPage(page, '/#stack')
   const areas = page.locator('#stack h3')
   await expect(areas).toHaveText(stack.categories.map((c) => c.title))

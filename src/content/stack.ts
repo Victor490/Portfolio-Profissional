@@ -4,13 +4,15 @@ import type { Stack } from '@/types/content'
  * Capítulo 05 — Stack tecnológica. Categorias e tecnologias definidas pelo Victor em
  * 12/12/2026. Sem níveis, notas ou porcentagens: só o que ele usa.
  * Categorias em português; nomes de tecnologias como são.
+ * Só ferramentas e linguagens (Victor, 12/12/2026): conceitos como RBAC, RLS,
+ * multiempresa e observabilidade aparecem nos projetos onde foram aplicados.
  */
 export const stack = {
-  lead: 'Seis áreas, do sistema legado à inteligência artificial.',
+  lead: 'Cinco áreas, do sistema legado à inteligência artificial.',
   categories: [
     {
-      id: 'software-engineering',
-      title: 'Engenharia de software',
+      id: 'linguagens',
+      title: 'Linguagens',
       items: ['Java', 'C#', 'Python', 'TypeScript', 'JavaScript', 'COBOL'],
     },
     {
@@ -32,11 +34,6 @@ export const stack = {
       id: 'automation-ai',
       title: 'Automação e IA',
       items: ['UiPath', 'Orchestrator', 'RPA', 'LLMs', 'Agentes de IA'],
-    },
-    {
-      id: 'architecture-security',
-      title: 'Arquitetura e segurança',
-      items: ['REST APIs', 'RBAC', 'RLS', 'Multi-tenancy', 'Observability'],
     },
   ],
 } satisfies Stack
