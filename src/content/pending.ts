@@ -7,10 +7,6 @@ import type { PendingItem } from '@/types/content'
  */
 export const pending = [
   // Perfil
-  {
-    field: 'profile.role',
-    note: 'Confirmar a senioridade ("Senior") do posicionamento. Se confirmada, ela já aparece no título, na descrição e no JSON-LD.',
-  },
   { field: 'profile.portrait', note: 'Enviar o retrato principal (vertical, ≥ 1600×2000).' },
   {
     field: 'presentation.portrait',
