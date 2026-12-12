@@ -53,7 +53,7 @@ export function Projetos() {
         </p>
       </div>
 
-      <ol ref={listRef} className="project-list mt-16 flex flex-col md:mt-24">
+      <ol ref={listRef} className="project-list mt-10 flex flex-col md:mt-14">
         {projects.map((project, i) => (
           <li key={project.slug}>
             <ProjectRow project={project} index={i} total={projects.length} />

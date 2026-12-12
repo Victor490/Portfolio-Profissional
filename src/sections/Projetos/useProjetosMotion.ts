@@ -2,7 +2,7 @@ import type { RefObject } from 'react'
 import { useDeferredGsap } from '@/hooks/useDeferredGsap'
 
 /**
- * Capítulo 04, por projeto, quando ele entra na tela:
+ * Capítulo 03, por projeto, quando ele entra na tela:
  * - o fio do índice se estende;
  * - o número roda como odômetro (00 → 03);
  * - o título sobe linha por linha dentro de uma máscara (SplitText `mask: 'lines'`),

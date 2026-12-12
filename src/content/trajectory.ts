@@ -1,7 +1,7 @@
 import type { Trajectory } from '@/types/content'
 
 /**
- * Capítulo 03 — Trajetória.
+ * Capítulo 04 — Trajetória.
  *
  * Fonte: informações enviadas pelo Victor em 12/12/2026. Nada aqui foi deduzido. O que
  * falta está marcado com "TODO: preencher": aparece em desenvolvimento e some em
@@ -76,8 +76,12 @@ export const trajectory = {
       technologies: [],
       // Informados pelo Victor em 12/12/2026, com autorização para exibir os nomes.
       clients: [
-        { name: 'DjSul', work: 'Site, tráfego pago e atendimento por robô com IA' },
-        { name: 'SulGas', work: 'Tráfego pago e gerenciamento' },
+        {
+          name: 'DjSul',
+          work: 'Site, tráfego pago e atendimento por robô com IA',
+          project: 'djsul',
+        },
+        { name: 'SulGas', work: 'Tráfego pago e gerenciamento', project: 'sulgas' },
       ],
     },
   ],

@@ -22,8 +22,8 @@ export function App() {
       <main id="conteudo">
         <Hero />
         <Apresentacao />
-        <Trajetoria />
         <Projetos />
+        <Trajetoria />
         <Stack />
         <Contato />
       </main>

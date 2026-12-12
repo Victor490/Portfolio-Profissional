@@ -34,7 +34,7 @@ export function ProjectRow({ project, index, total }: Props) {
       data-project
       data-slug={project.slug}
       aria-labelledby={titleId}
-      className="project-row group relative grid-page gap-y-5 py-10 outline-none md:py-14"
+      className="project-row group relative grid-page gap-y-4 py-8 outline-none md:py-10"
     >
       <span aria-hidden="true" data-project-rule className="project-rule" />
 
@@ -67,8 +67,11 @@ export function ProjectRow({ project, index, total }: Props) {
           <p className="max-w-[52ch] text-lead text-paper">{project.summary}</p>
           <ProjectMetrics project={project} />
           <ProjectImpact project={project} />
-          <StackTags items={project.stack} />
-          <ProjectLinks project={project} />
+          {/* Tecnologias e links na mesma linha: menos altura por projeto */}
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+            <StackTags items={project.stack} />
+            <ProjectLinks project={project} />
+          </div>
         </div>
         <ProjectMedia project={project} className="lg:col-span-4" />
       </div>

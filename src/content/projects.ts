@@ -1,7 +1,7 @@
 import type { Project } from '@/types/content'
 
 /**
- * Capítulo 04 — Projetos.
+ * Capítulo 03 — Projetos.
  *
  * Fontes: levantamento somente leitura dos repositórios do Victor (12/12/2026) e as
  * informações técnicas enviadas por ele no mesmo dia. Autorização dos clientes para

@@ -117,6 +117,8 @@ export type ExperienceRole = {
 export type Client = {
   name: string
   work: string
+  /** slug do projeto em projects.ts: o nome vira atalho para o card */
+  project?: string
 }
 
 export type Experience = {

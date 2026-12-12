@@ -14,7 +14,7 @@ const ALL = Array.from(new Set(site.stack.categories.flatMap((c) => c.items)))
  */
 export function Stack() {
   const ref = useRef<HTMLElement>(null)
-  const chapter = site.chapters[4]
+  const chapter = site.chapters.find((c) => c.id === 'stack')
   useStackMotion(ref)
 
   if (!chapter) return null
@@ -36,9 +36,9 @@ export function Stack() {
         </p>
       </div>
 
-      <TechMarquee items={ALL} className="mt-16 md:mt-24" />
+      <TechMarquee items={ALL} className="mt-12 md:mt-16" />
 
-      <div className="mt-16 md:mt-24">
+      <div className="mt-12 md:mt-16">
         {site.stack.categories.map((category) => (
           <div
             key={category.id}

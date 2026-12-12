@@ -74,7 +74,7 @@
 
   /* Espaço: escala padrão de 4 px do Tailwind + tokens de layout */
   --spacing-margin: clamp(1.25rem, 4.5vw, 6rem);
-  --spacing-chapter: clamp(6rem, 16vh, 12rem);
+  --spacing-chapter: clamp(4rem, 10vh, 7rem);
   --spacing-header: 4.5rem;
 
   /* Movimento */

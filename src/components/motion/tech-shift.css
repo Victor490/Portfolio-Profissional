@@ -23,7 +23,7 @@
 /* ---------- Desktop: palco fixo, a luz converte a palavra ---------- */
 
 .tech-shift-sweep {
-  height: 170svh;
+  height: 110svh;
 }
 .tech-shift-sticky {
   top: calc(var(--spacing-header) + 18svh);

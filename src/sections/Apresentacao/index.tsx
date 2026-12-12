@@ -18,7 +18,7 @@ import './apresentacao.css'
  */
 export function Apresentacao() {
   const ref = useRef<HTMLElement>(null)
-  const chapter = site.chapters[1]
+  const chapter = site.chapters.find((c) => c.id === 'sobre')
   const { presentation } = site
   useApresentacaoMotion(ref)
 
@@ -38,7 +38,7 @@ export function Apresentacao() {
       <Manifesto
         quiet={presentation.manifesto.quiet}
         loud={presentation.manifesto.loud}
-        className="mt-[clamp(3.5rem,12svh,8rem)]"
+        className="mt-[clamp(2.5rem,7svh,5rem)]"
       />
 
       <div className="mt-chapter grid-page gap-y-12">

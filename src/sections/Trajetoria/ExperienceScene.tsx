@@ -1,4 +1,5 @@
 import { TechShift } from '@/components/motion/TechShift'
+import { scrollToId } from '@/lib/scroll'
 import { shown } from '@/lib/todo'
 import { cn } from '@/lib/cn'
 import type { Experience } from '@/types/content'
@@ -29,7 +30,7 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
       data-index={index}
       data-active={active || undefined}
       aria-labelledby={titleId}
-      className="scene flex flex-col justify-center py-16 outline-none md:py-24 lg:min-h-[100svh] lg:py-[14svh]"
+      className="scene flex flex-col justify-center py-12 outline-none md:py-16 lg:min-h-[70svh] lg:py-[8svh]"
     >
       {/* Celular e tablet: o período é o elemento gráfico da própria cena */}
       <div aria-hidden="true" className="@container mb-6 lg:hidden">
@@ -70,7 +71,7 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
       <p className="mt-8 max-w-[36ch] text-lead text-paper">{exp.summary}</p>
 
       {exp.challenge && (
-        <div className="mt-10 max-w-[30ch]">
+        <div className="mt-8 max-w-[30ch]">
           <p className="text-caption text-silver">Desafio</p>
           <p data-scene-challenge className="scene-challenge mt-2 text-title text-paper">
             {exp.challenge}
@@ -78,21 +79,33 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
         </div>
       )}
 
-      {exp.shift && <TechShift from={exp.shift.from} to={exp.shift.to} className="mt-12" />}
+      {exp.shift && <TechShift from={exp.shift.from} to={exp.shift.to} className="mt-10" />}
 
+      {/* Clientes: o trabalho de cada um está em Projetos; aqui, só o atalho */}
       {exp.clients && exp.clients.length > 0 && (
-        <div className="mt-12">
+        <div className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h4 className="text-caption text-silver">Clientes</h4>
-          <ul className="mt-3">
+          <ul className="flex flex-wrap gap-x-6">
             {exp.clients.map((client) => (
-              <li
-                key={client.name}
-                className="grid gap-1 border-t border-line py-5 md:grid-cols-2 md:items-baseline md:gap-8"
-              >
-                <span className="text-title font-bold text-paper" translate="no">
-                  {client.name}
-                </span>
-                <span className="max-w-[32ch] text-body text-silver">{client.work}</span>
+              <li key={client.name}>
+                {client.project ? (
+                  <a
+                    href={`#projeto-${client.project}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      history.replaceState(null, '', `#projeto-${client.project}`)
+                      scrollToId(`projeto-${client.project}`)
+                    }}
+                    className="text-link"
+                    translate="no"
+                  >
+                    {client.name}
+                  </a>
+                ) : (
+                  <span className="text-body text-paper" translate="no">
+                    {client.name}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -100,7 +113,7 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
       )}
 
       {details.length > 0 && (
-        <dl className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+        <dl className="mt-10 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
           {details.map((d) => (
             <div
               key={d.term}

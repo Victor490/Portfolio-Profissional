@@ -19,7 +19,7 @@ const STEP = [
  */
 export function Fronts({ fronts, className }: Props) {
   return (
-    <div className={cn('grid-page gap-y-16 md:gap-y-24', className)}>
+    <div className={cn('grid-page gap-y-10 md:gap-y-12', className)}>
       {fronts.map((front, i) => (
         <div
           key={front.title}
