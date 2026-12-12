@@ -55,6 +55,13 @@ chunk do GSAP deixava a avaliação dele bem mais longa. O scramble do hero dese
 cópia invisível do texto final; sem isso, a troca de caracteres mudava a quebra de linha
 (CLS 0,019).
 
+## Fotos definitivas (12/12/2026)
+
+Com o retrato real, o LCP passa a ser a imagem do hero (AVIF de ~20 kB no celular):
+LCP 1,77 s, CLS 0, 280 kB transferidos. Um `<link rel="preload">` do retrato foi testado e
+descartado: o LCP não mudou e o FCP piorou (1,65 → 1,77 s), porque a foto passava a disputar
+a banda com a fonte e o JS. A imagem já usa `fetchpriority="high"`.
+
 ## Para manter
 
 - `npm run build` mostra o tamanho de cada arquivo: o `index-*.js` deve continuar ≤ 150 kB gzip.

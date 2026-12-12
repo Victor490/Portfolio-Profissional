@@ -21,16 +21,18 @@ export const profile = {
   },
 
   portrait: {
-    // Sem foto definitiva ainda: o site exibe um placeholder neutro.
-    // Para ativar, adicione os arquivos em /public/portrait/ e preencha `src`, p. ex.:
-    // src: { avif: '/portrait/victor-1600.avif', webp: '/portrait/victor-1600.webp',
-    //        fallback: '/portrait/victor-1600.jpg',
-    //        avifSmall: '/portrait/victor-800.avif', webpSmall: '/portrait/victor-800.webp' },
-    src: undefined,
+    // Retrato de estúdio enviado pelo Victor em 12/12/2026 (1600×2000).
+    src: {
+      avif: '/portrait/victor-hero.avif',
+      webp: '/portrait/victor-hero.webp',
+      fallback: '/portrait/victor-hero.jpg',
+      avifSmall: '/portrait/victor-hero-sm.avif',
+      webpSmall: '/portrait/victor-hero-sm.webp',
+    },
     width: 1600,
     height: 2000,
-    alt: 'Retrato de Victor Gabriel',
-    focus: { x: 50, y: 28 },
+    alt: 'Retrato de Victor Gabriel, de camiseta preta, sobre fundo escuro',
+    focus: { x: 46, y: 30 },
     zoom: 1,
     treatment: 'warm-mono',
     light: 0.55,

@@ -30,14 +30,19 @@ export const presentation = {
     },
   ],
   portrait: {
-    // Segunda foto (opcional). Sugestão: plano mais aberto ou em contexto de trabalho,
-    // diferente do retrato do hero. Arquivos em /public/portrait/, como no hero.
-    src: undefined,
+    // Foto espontânea em P&B enviada pelo Victor em 12/12/2026 (1200×1500).
+    src: {
+      avif: '/portrait/victor-apresentacao.avif',
+      webp: '/portrait/victor-apresentacao.webp',
+      fallback: '/portrait/victor-apresentacao.jpg',
+      avifSmall: '/portrait/victor-apresentacao-sm.avif',
+      webpSmall: '/portrait/victor-apresentacao-sm.webp',
+    },
     width: 1200,
     height: 1500,
-    alt: 'Victor Gabriel',
-    focus: { x: 50, y: 35 },
-    zoom: 1,
+    alt: 'Victor Gabriel sorrindo, de gorro e jaqueta, em foto preto e branco',
+    focus: { x: 55, y: 62 },
+    zoom: 1.18,
     treatment: 'warm-mono',
     light: 0.4,
   },

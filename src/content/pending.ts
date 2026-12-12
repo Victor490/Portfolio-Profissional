@@ -7,11 +7,6 @@ import type { PendingItem } from '@/types/content'
  */
 export const pending = [
   // Perfil
-  { field: 'profile.portrait', note: 'Enviar o retrato principal (vertical, ≥ 1600×2000).' },
-  {
-    field: 'presentation.portrait',
-    note: 'Enviar a segunda fotografia (vertical 4:5, ≥ 1200×1500) ou decidir removê-la.',
-  },
 
   // Trajetória
   { field: 'trajectory.foxter', note: 'Informar período (início e fim) e cargo exato na Foxter.' },
