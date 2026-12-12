@@ -1,17 +1,13 @@
 /**
- * Capturas para revisão visual.
+ * Capturas para revisão visual de todo o site.
  *
- *   node scripts/shoot.mjs [url] [pasta-de-saída]
+ *   node scripts/shoot.mjs [url] [pasta-de-saída] [dispositivos]
  *
- * Gera, para mobile (390×844, iPhone) e desktop (1440×900):
- *   - hero no estado final (após a abertura)
- *   - quadro intermediário da abertura (~450 ms)
- *   - página rolada até a transição do capítulo 02
- *   - menu aberto
- *   - hero com prefers-reduced-motion
- *   - capítulo 02: passagem hero → 02, manifesto, foto + ficha, frentes, página inteira
- * E imprime métricas: razão largura/corpo do nome, estouro horizontal e textos que
- * ultrapassam a margem direita.
+ * dispositivos: lista separada por vírgula (iphone,android,tablet,desktop). Padrão: todos.
+ *
+ * Para cada dispositivo: hero, cada capítulo (início da seção), cenas da trajetória,
+ * um estudo de caso aberto, o menu, a página inteira e o hero com movimento reduzido.
+ * Imprime: estouro horizontal, textos além da margem direita e erros de console.
  */
 import { chromium, webkit, devices } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
@@ -19,137 +15,168 @@ import { join } from 'node:path'
 
 const url = process.argv[2] ?? 'http://127.0.0.1:5173/'
 const out = process.argv[3] ?? 'docs/capturas/atual'
+const only = (process.argv[4] ?? 'iphone,android,tablet,desktop').split(',')
 mkdirSync(out, { recursive: true })
 
 const targets = [
-  { name: 'mobile', browser: webkit, ctx: { ...devices['iPhone 15 Pro'] } },
+  { name: 'iphone', browser: webkit, ctx: { ...devices['iPhone 15 Pro'] } },
+  { name: 'android', browser: chromium, ctx: { ...devices['Pixel 7'] } },
+  {
+    name: 'tablet',
+    browser: chromium,
+    ctx: { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2, hasTouch: true },
+  },
   { name: 'desktop', browser: chromium, ctx: { viewport: { width: 1440, height: 900 } } },
+].filter((t) => only.includes(t.name))
+
+const chapters = [
+  'apresentacao',
+  'trajetoria',
+  'projetos',
+  'empreendedorismo',
+  'competencias',
+  'contato',
 ]
+const wait = (page, ms) => page.waitForTimeout(ms)
+
+async function scrollToSelector(page, selector, block = 'start', shift = 0) {
+  await page.evaluate(
+    ([s, b, k]) => {
+      const el = document.querySelector(s)
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const base = b === 'center' ? r.top + r.height / 2 - innerHeight / 2 : r.top
+      window.scrollTo(0, scrollY + base + k * innerHeight)
+    },
+    [selector, block, shift],
+  )
+}
 
 for (const t of targets) {
   const browser = await t.browser.launch()
-  for (const reduced of [false, true]) {
-    const context = await browser.newContext({
-      ...t.ctx,
-      reducedMotion: reduced ? 'reduce' : 'no-preference',
-    })
-    const page = await context.newPage()
-    const errors = []
-    page.on('pageerror', (e) => errors.push(e.message))
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
 
-    await page.goto(url, { waitUntil: 'domcontentloaded' })
-    const tag = reduced ? `${t.name}-reduced` : t.name
+  // ---------- Movimento normal ----------
+  const context = await browser.newContext({ ...t.ctx, reducedMotion: 'no-preference' })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  await page.goto(url, { waitUntil: 'domcontentloaded' })
+  await page.evaluate(() => document.fonts.ready)
+  await wait(page, 2600)
+  await page.screenshot({ path: join(out, `${t.name}-01-inicio.png`) })
 
-    if (!reduced) {
-      await page.waitForTimeout(450)
-      await page.screenshot({ path: join(out, `${tag}-01-intro.png`) })
-    }
-    await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(reduced ? 300 : 3000)
-    await page.screenshot({ path: join(out, `${tag}-02-hero.png`) })
-    if (reduced) {
-      await page.evaluate(() =>
-        document.querySelector('[data-manifesto]')?.scrollIntoView({ block: 'center' }),
-      )
-      await page.waitForTimeout(400)
-      await page.screenshot({ path: join(out, `${tag}-07-manifesto.png`) })
-      await page.evaluate(() =>
-        document.querySelector('[data-front]')?.scrollIntoView({ block: 'start' }),
-      )
-      await page.waitForTimeout(400)
-      await page.screenshot({ path: join(out, `${tag}-09-frentes.png`) })
-    }
-
-    if (!reduced) {
-      const metrics = await page.evaluate(() => {
-        const first = document.querySelector('[data-name-first]')
-        const last = document.querySelector('[data-name-last]')
-        const measure = (el) => {
-          const r = document.createRange()
-          r.selectNodeContents(el)
-          const w = r.getBoundingClientRect().width
-          return { width: Math.round(w), font: parseFloat(getComputedStyle(el).fontSize) }
-        }
-        const f = measure(first)
-        const l = measure(last)
-        return {
-          first: f,
-          last: l,
-          kFirst: +(f.width / f.font).toFixed(3),
-          container: Math.round(first.parentElement.getBoundingClientRect().width),
-          overflowX: document.documentElement.scrollWidth > window.innerWidth,
-          heroHeight: Math.round(document.querySelector('#inicio').getBoundingClientRect().height),
-        }
-      })
-      console.log(t.name, JSON.stringify(metrics))
-
-      // Meio do caminho e chegada à transição
-      await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.5))
-      await page.waitForTimeout(900)
-      await page.screenshot({ path: join(out, `${tag}-03-scroll-mid.png`) })
-      await page.evaluate(() =>
-        document.getElementById('apresentacao')?.scrollIntoView({ block: 'start' }),
-      )
-      await page.waitForTimeout(1800)
-      await page.screenshot({ path: join(out, `${tag}-04-chapter.png`) })
-
-      // Capítulo 02, cena a cena
-      const scenes = [
-        ['06-passagem', '#apresentacao', 'start', -0.55],
-        ['07-manifesto', '[data-manifesto]', 'center', 0],
-        ['08-ficha', '[data-photo-frame]', 'center', 0.12],
-        ['09-frentes', '[data-front]', 'start', -0.15],
-        ['10-frentes-fim', '[data-front]:last-child', 'center', 0],
-      ]
-      for (const [name, sel, block, shift] of scenes) {
-        await page.evaluate(
-          ([s, b, k]) => {
-            const el = document.querySelector(s)
-            if (!el) return
-            const r = el.getBoundingClientRect()
-            const base = b === 'center' ? r.top + r.height / 2 - window.innerHeight / 2 : r.top
-            window.scrollTo(0, window.scrollY + base + k * window.innerHeight)
-          },
-          [sel, block, shift],
-        )
-        await page.waitForTimeout(2000)
-        await page.screenshot({ path: join(out, `${tag}-${name}.png`) })
-      }
-      const overflow = await page.evaluate(() => {
-        const limit = window.innerWidth
-        const bad = []
-        for (const el of document.querySelectorAll(
-          '#apresentacao h2, #apresentacao h3, #apresentacao p, #apresentacao dd, #apresentacao span',
-        )) {
-          const r = document.createRange()
-          r.selectNodeContents(el)
-          const right = r.getBoundingClientRect().right
-          if (right > limit + 0.5)
-            bad.push(`${el.tagName}.${el.className} ${Math.round(right)}/${limit}`)
-        }
-        return bad
-      })
-      console.log(t.name, 'texto além da tela:', overflow.length ? overflow : 'nenhum')
-      await page.screenshot({ path: join(out, `${tag}-11-pagina-inteira.png`), fullPage: true })
-
-      // Menu
-      await page.evaluate(() => window.scrollTo(0, 0))
-      await page.waitForTimeout(600)
-      await page.getByRole('button', { name: 'Índice' }).click()
-      await page.waitForTimeout(1300)
-      await page.screenshot({ path: join(out, `${tag}-05-menu.png`) })
-      const focusInside = await page.evaluate(
-        () => document.activeElement?.closest('dialog') !== null,
-      )
-      await page.keyboard.press('Escape')
-      await page.waitForTimeout(700)
-      const focusBack = await page.evaluate(() => document.activeElement?.textContent?.trim())
-      console.log(t.name, 'menu focus inside:', focusInside, '| focus after close:', focusBack)
-    }
-
-    if (errors.length) console.log(tag, 'ERRORS', errors)
-    await context.close()
+  for (const [i, id] of chapters.entries()) {
+    await scrollToSelector(page, `#${id}`)
+    await wait(page, 1700)
+    await page.screenshot({ path: join(out, `${t.name}-0${i + 2}-${id}.png`) })
   }
+
+  // Cenas específicas
+  const scenes = [
+    ['02b-manifesto', '[data-manifesto]', 'center', 0],
+    ['03b-trajetoria-cena-1', '#exp-foxter', 'center', 0],
+    ['03c-trajetoria-cena-2', '#exp-banrisul', 'start', 0.05],
+    ['03d-trajetoria-cena-3', '#exp-rote-solution', 'center', 0],
+    ['03e-trajetoria-fim', '[data-closing]', 'center', 0],
+    ['04b-projeto-1', '[data-project]', 'center', 0],
+    ['04c-projeto-2', 'li:nth-child(2) > [data-project]', 'center', 0],
+    ['05b-empresa-nome', '.business-name', 'center', 0],
+    ['05c-servicos', '[data-service]', 'start', -0.2],
+    ['06b-bento', '[data-tile]', 'start', -0.1],
+    ['07b-contato', '.contact-statement', 'center', 0],
+    ['08-rodape', 'footer', 'start', 0],
+  ]
+  for (const [name, sel, block, shift] of scenes) {
+    await scrollToSelector(page, sel, block, shift)
+    await wait(page, 1600)
+    await page.screenshot({ path: join(out, `${t.name}-${name}.png`) })
+  }
+
+  // Interação no bento: seleciona a primeira competência interativa
+  await scrollToSelector(page, '[data-tile]', 'start', -0.1)
+  await wait(page, 800)
+  const cap = page.locator('.cap-item').first()
+  if (await cap.count()) {
+    await cap.click()
+    await wait(page, 400)
+    await page.screenshot({ path: join(out, `${t.name}-06c-bento-selecao.png`) })
+  }
+
+  // Estudo de caso
+  const caseBtn = page.getByRole('button', { name: 'Ver estudo de caso' }).first()
+  if (await caseBtn.count()) {
+    await caseBtn.scrollIntoViewIfNeeded()
+    await caseBtn.click()
+    await wait(page, 1200)
+    await page.screenshot({ path: join(out, `${t.name}-04d-estudo-de-caso.png`) })
+    await page.keyboard.press('Escape')
+    await wait(page, 800)
+  }
+
+  // Textos além da margem direita, em toda a página
+  const overflow = await page.evaluate(() => {
+    const limit = innerWidth
+    const bad = []
+    for (const el of document.querySelectorAll(
+      'main h1, main h2, main h3, main h4, main p, main a, main button, main li, main dd, footer p',
+    )) {
+      if (el.closest('[aria-hidden="true"]')) continue
+      // Texto cortado de propósito por um contêiner (ex.: capa) não é estouro
+      let clipped = false
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        if (/(hidden|clip)/.test(getComputedStyle(a).overflowX)) clipped = true
+      }
+      if (clipped || el.querySelector('[data-cover]')) continue
+      const r = document.createRange()
+      r.selectNodeContents(el)
+      const right = r.getBoundingClientRect().right
+      if (right > limit + 0.5)
+        bad.push(`${el.tagName}.${String(el.className).slice(0, 40)} ${Math.round(right)}/${limit}`)
+    }
+    return { scroll: document.documentElement.scrollWidth > innerWidth, bad }
+  })
+  console.log(
+    t.name,
+    'estouro horizontal:',
+    overflow.scroll,
+    '| textos além da tela:',
+    overflow.bad.length ? overflow.bad : 'nenhum',
+  )
+
+  // Menu
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await wait(page, 600)
+  await page.getByRole('button', { name: 'Índice' }).click()
+  await wait(page, 1300)
+  await page.screenshot({ path: join(out, `${t.name}-09-menu.png`) })
+  await page.keyboard.press('Escape')
+  await wait(page, 700)
+
+  // Página inteira (depois de percorrer tudo, as revelações já aconteceram)
+  // O WebKit recusa capturas muito altas; nesse caso a página inteira fica de fora
+  await page
+    .screenshot({
+      path: join(out, `${t.name}-10-pagina-inteira.png`),
+      fullPage: true,
+      timeout: 60000,
+    })
+    .catch(() => console.log(t.name, 'página inteira: captura não suportada neste navegador'))
+  if (errors.length) console.log(t.name, 'ERROS', errors)
+  await context.close()
+
+  // ---------- Movimento reduzido ----------
+  const reduced = await browser.newContext({ ...t.ctx, reducedMotion: 'reduce' })
+  const rp = await reduced.newPage()
+  await rp.goto(url, { waitUntil: 'domcontentloaded' })
+  await rp.evaluate(() => document.fonts.ready)
+  await wait(rp, 400)
+  await rp.screenshot({ path: join(out, `${t.name}-reduzido-01-inicio.png`) })
+  for (const id of ['trajetoria', 'projetos', 'competencias']) {
+    await scrollToSelector(rp, `#${id}`, 'start', 0.6)
+    await wait(rp, 400)
+    await rp.screenshot({ path: join(out, `${t.name}-reduzido-${id}.png`) })
+  }
+  await reduced.close()
   await browser.close()
 }

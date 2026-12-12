@@ -1,0 +1,37 @@
+/* Capítulo 05 — troca de cena para o preto puro */
+
+.business-night {
+  background: var(--color-black);
+  /* Bordas suaves: a cena escurece e volta, sem corte seco */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 clamp(6rem, 18vh, 12rem),
+    #000 calc(100% - clamp(6rem, 18vh, 12rem)),
+    transparent 100%
+  );
+}
+
+/* Mesmo contraste do nome no hero: pesado/largo × leve/estreito */
+.business-name {
+  margin: 0;
+  /* "Rote" a 900/125 ocupa 2,92× o corpo (medido no navegador) */
+  font-size: calc(100cqw / 2.96);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+}
+.business-word {
+  font-stretch: calc(var(--wdth) * 1%);
+  clip-path: inset(-12% -2% -12% 0);
+}
+.business-first {
+  --wdth: 125;
+  font-weight: 900;
+}
+.business-rest {
+  --wdth: 62;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  padding-top: 0.04em;
+  color: var(--color-silver);
+}

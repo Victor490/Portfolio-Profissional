@@ -1,0 +1,21 @@
+.footer-name {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.06em;
+  /* "Victor Gabriel" numa linha só: ocupa 5,63× o corpo (medido no navegador) */
+  font-size: calc(100cqw / 5.7);
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.footer-first {
+  font-weight: 900;
+  font-stretch: 125%;
+  color: var(--color-paper);
+}
+.footer-last {
+  font-weight: 300;
+  font-stretch: 62%;
+  color: var(--color-line);
+}

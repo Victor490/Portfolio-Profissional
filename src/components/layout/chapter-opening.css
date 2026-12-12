@@ -1,5 +1,10 @@
 .chapter-title {
   --wdth: 96;
+  /* O token do capítulo, ou menos se o título não couber na coluna
+     (~0,68 em de largura por caractere a 800/112, com folga) */
+  font-size: min(var(--text-chapter), calc(100cqw / (var(--chars) * 0.68)));
+  line-height: var(--text-chapter--line-height);
+  letter-spacing: var(--text-chapter--letter-spacing);
   font-stretch: calc(var(--wdth) * 1%);
   /* Em repouso a máscara não corta nada; o GSAP a anima a partir de 100% à direita */
   clip-path: inset(-20% -100% -20% 0);

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import type { Chapter } from '@/types/content'
 import { useDeferredGsap } from '@/hooks/useDeferredGsap'
 import './chapter-opening.css'
@@ -63,13 +63,16 @@ export function ChapterOpening({ chapter, titleId }: Props) {
         >
           {chapter.number}
         </p>
-        <h2
-          id={titleId}
-          data-opening-title
-          className="chapter-title col-span-4 text-chapter font-extrabold md:col-span-6 lg:col-span-10"
-        >
-          {chapter.title}
-        </h2>
+        <div className="@container col-span-4 md:col-span-6 lg:col-span-10">
+          <h2
+            id={titleId}
+            data-opening-title
+            className="chapter-title font-extrabold"
+            style={{ '--chars': chapter.title.length } as CSSProperties}
+          >
+            {chapter.title}
+          </h2>
+        </div>
       </div>
     </div>
   )

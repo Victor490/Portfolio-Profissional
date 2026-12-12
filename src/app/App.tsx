@@ -1,18 +1,17 @@
-import { site } from '@/content/site'
+import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
-import { ChapterThreshold } from '@/sections/ChapterThreshold'
 import { Apresentacao } from '@/sections/Apresentacao'
+import { Competencias } from '@/sections/Competencias'
+import { Contato } from '@/sections/Contato'
+import { Empreendedorismo } from '@/sections/Empreendedorismo'
 import { Hero } from '@/sections/Hero'
+import { Projetos } from '@/sections/Projetos'
+import { Trajetoria } from '@/sections/Trajetoria'
 import { SmoothScrollProvider } from './providers/SmoothScrollProvider'
 
-/**
- * Etapa 2: Hero + capítulo 02. O capítulo 03 aparece só como limiar (abertura),
- * até ser construído.
- */
+/** A página inteira: sete capítulos numa narrativa contínua. */
 export function App() {
-  const next = site.chapters[2]
-
   return (
     <SmoothScrollProvider>
       <ScrollProgress />
@@ -20,8 +19,13 @@ export function App() {
       <main id="conteudo">
         <Hero />
         <Apresentacao />
-        {next && <ChapterThreshold chapter={next} />}
+        <Trajetoria />
+        <Projetos />
+        <Empreendedorismo />
+        <Competencias />
+        <Contato />
       </main>
+      <Footer />
     </SmoothScrollProvider>
   )
 }

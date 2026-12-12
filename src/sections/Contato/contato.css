@@ -1,0 +1,40 @@
+/* Capítulo 07 — encerramento sem animação de entrada */
+
+.contact-statement {
+  font-size: clamp(2.75rem, 8.4vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.contact-lead {
+  font-weight: 300;
+  font-stretch: 70%;
+  color: var(--color-silver);
+}
+.contact-key {
+  font-weight: 900;
+  font-stretch: 125%;
+  color: var(--color-paper);
+}
+
+.contact-row > span:first-child {
+  font-stretch: 100%;
+  transition: font-stretch var(--dur-ui) var(--ease-expo);
+}
+@media (hover: hover) {
+  .contact-row:hover > span:first-child {
+    font-stretch: 118%;
+  }
+}
+.contact-row:focus-visible > span:first-child {
+  font-stretch: 118%;
+}
+
+.contact-email {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-tungsten);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}

@@ -202,3 +202,36 @@ html.lenis body {
     transform: scale3d(1, 1, 1);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Link de ação: sublinhado que se desenha + eixo de largura que abre  */
+/* ------------------------------------------------------------------ */
+@utility text-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-paper);
+  font-stretch: 100%;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 calc(100% - 0.6rem);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition:
+    font-stretch var(--dur-ui) var(--ease-expo),
+    background-size var(--dur-ui) var(--ease-expo),
+    color var(--dur-micro) ease-out;
+
+  @media (hover: hover) {
+    &:hover {
+      font-stretch: 112%;
+      color: var(--color-tungsten);
+    }
+  }
+  &:focus-visible {
+    font-stretch: 112%;
+  }
+}

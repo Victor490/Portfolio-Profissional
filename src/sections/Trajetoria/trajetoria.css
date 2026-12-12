@@ -1,0 +1,120 @@
+/*
+ * Capítulo 03 — Trajetória.
+ * Estado final declarado aqui; GSAP só revela a partir dele. Troca de período em
+ * CSS puro, dirigida por data-state (past / active / next).
+ */
+
+/* ---------- Período oversized (desktop, coluna fixa) ---------- */
+
+.period-stage {
+  height: calc(100cqw / 3.3 * 0.82);
+}
+
+.period-big {
+  --wdth: 125;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  /* Corpo único para todos os períodos: "2022" ocupa 93% da coluna, "Início" 98%
+     (proporções medidas no navegador). Períodos devem ter até ~6 caracteres. */
+  font-size: calc(100cqw / 3.3);
+  line-height: 0.82;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  font-stretch: calc(var(--wdth) * 1%);
+  white-space: nowrap;
+  color: var(--color-paper);
+  clip-path: inset(-12% -4% -12% 0);
+  transition:
+    clip-path 760ms var(--ease-expo),
+    --wdth 1000ms var(--ease-expo),
+    opacity 400ms var(--ease-out-soft);
+}
+/* Ainda por vir: fechado à direita, estreito */
+.period-big[data-state='next'] {
+  --wdth: 62;
+  clip-path: inset(-12% 100% -12% 0);
+}
+/* Já passou: recolhe para a esquerda, estreito */
+.period-big[data-state='past'] {
+  --wdth: 62;
+  clip-path: inset(-12% -4% -12% 100%);
+}
+
+.projector-detail {
+  animation: fade-in var(--dur-reveal) var(--ease-out-soft) both;
+}
+
+.projector-progress {
+  height: calc(100% - 0.5rem);
+  transform: scaleY(var(--progress));
+  transition: transform var(--dur-reveal) var(--ease-expo);
+}
+
+/* Etapa ativa: o único tungstênio da seção */
+.rail-link[aria-current='step'] .rail-company::after {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.5em;
+  background: var(--color-tungsten);
+}
+
+/* ---------- Cenas ---------- */
+
+.scene-company {
+  --wdth: 112;
+  font-stretch: calc(var(--wdth) * 1%);
+  clip-path: inset(-20% -10% -25% 0);
+}
+
+.scene-challenge {
+  font-weight: 300;
+  font-stretch: 78%;
+  clip-path: inset(-20% -10% -25% 0);
+}
+
+/* Celular/tablet: período da própria cena */
+.scene-period {
+  font-size: calc(100cqw / 3.3);
+  line-height: 0.82;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  font-stretch: 125%;
+  color: var(--color-paper);
+  clip-path: inset(-12% -4% -12% 0);
+}
+.scene[data-active] .scene-period::after {
+  content: '';
+  display: inline-block;
+  width: 0.09em;
+  height: 0.09em;
+  margin-left: 0.06em;
+  background: var(--color-tungsten);
+}
+
+/* Desktop: só a cena ativa fica totalmente iluminada */
+@media (width >= 64rem) {
+  .scene {
+    opacity: 0.28;
+    transition: opacity 700ms var(--ease-out-soft);
+  }
+  .scene[data-active] {
+    opacity: 1;
+  }
+}
+
+/* ---------- Encerramento ---------- */
+
+.closing-lead {
+  font-weight: 300;
+  font-stretch: 72%;
+  color: var(--color-silver);
+}
+.closing-build {
+  --wdth: 125;
+  font-weight: 800;
+  font-stretch: calc(var(--wdth) * 1%);
+  color: var(--color-paper);
+}

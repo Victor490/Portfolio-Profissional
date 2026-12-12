@@ -1,0 +1,145 @@
+/* Capítulo 04 — Projetos */
+
+.project-title {
+  --wdth: 100;
+  font-stretch: calc(var(--wdth) * 1%);
+  clip-path: inset(-20% -10% -25% 0);
+  text-wrap: balance;
+}
+
+/* ---------- Índice editorial (projetos sem captura) ---------- */
+
+.project-rule {
+  position: absolute;
+  inset-inline: var(--spacing-margin);
+  top: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: 0 50%;
+}
+.project-list > li:last-child .project-row::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--spacing-margin);
+  bottom: 0;
+  height: 1px;
+  background: var(--color-line);
+}
+.project-row-title {
+  --wdth: 92;
+  font-stretch: calc(var(--wdth) * 1%);
+  clip-path: inset(-20% -10% -25% 0);
+  text-wrap: balance;
+  transition:
+    font-stretch 700ms var(--ease-expo),
+    color 400ms var(--ease-out-soft);
+}
+@media (width >= 48rem) {
+  .project-row-title {
+    --wdth: 100;
+  }
+}
+/* O botão cobre a linha inteira: tocar em qualquer ponto abre o estudo de caso */
+.project-row-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+@media (hover: hover) {
+  .project-row:hover .project-row-title {
+    --wdth: 116;
+  }
+  .project-row:hover .project-row-open {
+    color: var(--color-tungsten);
+  }
+}
+.project-row:has(.project-row-open:focus-visible) .project-row-title {
+  --wdth: 116;
+}
+
+/* Placeholder tipográfico: o título em grande, cortado, em cinza de linha */
+.project-placeholder {
+  background:
+    radial-gradient(90% 70% at 85% 10%, #1e1e1e 0%, transparent 70%),
+    linear-gradient(160deg, #181818 0%, #111 100%);
+  container-type: inline-size;
+}
+.project-placeholder-word {
+  position: absolute;
+  left: 6cqw;
+  bottom: -0.18em;
+  font-size: 22cqw;
+  line-height: 0.8;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: #1f1f1f;
+}
+
+.project-cover-img {
+  transition: transform 1200ms var(--ease-expo);
+}
+.project-placeholder,
+.project-cover-img {
+  transform-origin: 50% 60%;
+}
+
+/* Luz: um feixe tungstênio muito leve acende na capa ao apontar/focar */
+.project-cover-light {
+  background: radial-gradient(
+    70% 60% at 100% 0%,
+    color-mix(in oklab, var(--color-tungsten) 22%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .group:hover .project-cover-light {
+    opacity: 1;
+  }
+  .group:hover .project-cover-img,
+  .group:hover .project-placeholder {
+    transform: scale(1.03);
+  }
+}
+.group:focus-visible .project-cover-light {
+  opacity: 1;
+}
+.project-placeholder {
+  transition: transform 1200ms var(--ease-expo);
+}
+
+/* ---------- Estudo de caso ---------- */
+
+.case-dialog[open] {
+  display: block;
+}
+.case-backdrop {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out-soft);
+}
+.case-panel {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 560ms var(--ease-quart);
+}
+@media (width < 48rem) {
+  .case-panel {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+.case-dialog[data-phase='open'] .case-backdrop {
+  opacity: 1;
+}
+.case-dialog[data-phase='open'] .case-panel {
+  clip-path: inset(0);
+}
+.case-dialog[data-phase='closing'] .case-panel {
+  transition-duration: 420ms;
+}
+
+.case-title {
+  font-stretch: 100%;
+  text-wrap: balance;
+}
