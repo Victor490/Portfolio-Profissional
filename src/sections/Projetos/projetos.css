@@ -20,6 +20,10 @@
 }
 .project-row-title {
   --wdth: 92;
+  /* Menor que o título de capítulo: dez projetos não podem virar dez telas */
+  font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
   font-stretch: calc(var(--wdth) * 1%);
   clip-path: inset(-20% -10% -25% 0);
   text-wrap: balance;
@@ -50,6 +54,29 @@
   background: var(--color-graphite);
   aspect-ratio: 16 / 10;
 }
+/* Em desenvolvimento: onde a imagem deve entrar (nunca aparece em produção) */
+.project-media-todo {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  border-style: dashed;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-silver);
+  text-align: center;
+}
+
+/* Números em destaque: o valor no peso e na largura do "Victor" do hero */
+.project-metric-value {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem);
+  line-height: 0.9;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+  color: var(--color-tungsten);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Impacto: o fio dourado marca o único número da linha */
 .project-impact {
   display: grid;
@@ -72,8 +99,14 @@
   border-radius: 50%;
   background: var(--color-paper);
 }
-[data-status='em-desenvolvimento'] .status-mark {
+/* Em produção: cheio em tungstênio. Concluído: cheio em papel.
+   Em desenvolvimento: meio cheio. Em validação: vazado. */
+[data-status='em-producao'] .status-mark {
   background: var(--color-tungsten);
+}
+[data-status='em-desenvolvimento'] .status-mark {
+  background: linear-gradient(90deg, var(--color-paper) 50%, transparent 50%);
+  box-shadow: inset 0 0 0 1px var(--color-paper);
 }
 [data-status='em-validacao'] .status-mark {
   background: transparent;

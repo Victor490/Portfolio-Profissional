@@ -7,7 +7,11 @@ import type { Project } from '@/types/content'
  * informações técnicas enviadas por ele no mesmo dia. Autorização dos clientes para
  * exibir nomes confirmada pelo Victor em 12/12/2026.
  *
- * Na página, cada projeto mostra só nome, uma frase, tecnologias e status. Objetivo,
+ * Ordem (Victor, 12/12/2026): primeiro o que está entregue ou em produção para clientes
+ * reais; depois o que está em desenvolvimento ou validação. A ordem do array é a do site.
+ *
+ * No card: nome, uma frase, tecnologias, status e, quando houver, imagem
+ * (public/projects/<slug>.webp), números em destaque, impacto e links. Objetivo,
  * arquitetura e o restante ficam nos detalhes técnicos (abertos a pedido).
  *
  * Status: 'concluido', 'em-desenvolvimento' ou 'em-validacao'. Sem status confirmado,
@@ -18,10 +22,78 @@ import type { Project } from '@/types/content'
  */
 export const projects = [
   {
+    slug: 'djsul',
+    title: 'DjSul',
+    kind: 'Site, tráfego e atendimento com IA',
+    status: 'em-producao',
+    summary: 'Site, tráfego pago e atendimento por robô com IA para a DjSul.',
+    imageAlt: 'TODO: descrever a imagem do site da DjSul',
+    // TODO: preencher tecnologias e link do site (não informados)
+    stack: [],
+  },
+  {
+    slug: 'sulgas',
+    title: 'SulGas',
+    kind: 'Tráfego pago',
+    status: 'em-producao',
+    summary: 'Tráfego pago e gerenciamento para a SulGas.',
+    imageAlt: 'TODO: descrever a imagem da SulGas',
+    // TODO: preencher ferramentas usadas e resultado comprovado, se houver
+    stack: [],
+  },
+  {
+    slug: 'agafarma-assis-brasil',
+    title: 'Agafarma Assis Brasil',
+    kind: 'Landing page',
+    summary: 'Página de farmácia pensada para o celular, com tele-entrega e WhatsApp a um toque.',
+    status: 'em-producao',
+    links: { live: 'https://www.agafarmaassisbrasil.com.br' },
+    imageAlt: 'TODO: descrever a imagem da landing page da Agafarma Assis Brasil',
+    stack: ['React', 'TypeScript', 'Vite'],
+  },
+  {
+    slug: 'isadora-fotografias',
+    title: 'Isadora Fotografias',
+    kind: 'Aplicação web',
+    summary: 'Seleção e conversão automática de fotografias, tudo dentro do navegador.',
+    status: 'em-producao',
+    links: { live: 'https://isafotografias.vercel.app' },
+    imageAlt: 'TODO: descrever a imagem da aplicação Isadora Fotografias',
+    stack: ['React', 'TypeScript', 'WebAssembly'],
+  },
+  {
+    slug: 'flowers-clinica',
+    title: 'Flowers Clínica',
+    kind: 'Sistema full-stack',
+    status: 'em-desenvolvimento',
+    links: { live: 'https://flowerclinica.vercel.app' },
+    imageAlt: 'TODO: descrever a imagem do site da Flowers Clínica',
+    summary:
+      'Site, agendamento em tempo real e painel administrativo para uma clínica de estética.',
+    sections: [
+      {
+        term: 'Arquitetura',
+        list: [
+          'Front-end React com back-end Supabase (PostgreSQL, Auth e Realtime)',
+          'Modelagem relacional com migrations versionadas',
+          'Conflitos de horário impedidos no próprio banco',
+        ],
+      },
+      {
+        term: 'Segurança e gestão',
+        list: [
+          'Autenticação e acesso ao painel por perfil',
+          'Row Level Security em todas as tabelas e trilha de auditoria',
+          'Gerenciamento de pacientes e agenda no painel',
+        ],
+      },
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+  },
+  {
     slug: 'plataforma-rote-solution',
     title: 'Plataforma Rote Solution',
     kind: 'Plataforma empresarial',
-    featured: true,
     status: 'em-desenvolvimento',
     summary:
       'Plataforma modular de automação empresarial, com arquitetura multiempresa, segurança granular e monitoramento de eficiência operacional.',
@@ -52,7 +124,6 @@ export const projects = [
     slug: 'rote-ofx-bot',
     title: 'Rote OFX Bot',
     kind: 'RPA com UiPath',
-    featured: true,
     status: 'em-validacao',
     summary:
       'Robô UiPath para importar extratos bancários em OFX no Domínio Contabilidade, com validação de contas e tratamento de duplicidades.',
@@ -75,7 +146,6 @@ export const projects = [
     slug: 'agentes-ia-prospeccao',
     title: 'Agentes de IA e prospecção automatizada',
     kind: 'Automação e agentes',
-    featured: true,
     status: 'em-validacao',
     summary:
       'Agentes especializados para descobrir, analisar e qualificar oportunidades comerciais, com CRM próprio e mecanismos de resiliência.',
@@ -111,10 +181,16 @@ export const projects = [
     slug: 'automacoes-fiscais-contabeis',
     title: 'Automações fiscais e contábeis',
     kind: 'Automação fiscal',
-    featured: true,
     summary:
       'Automação de rotinas fiscais e contábeis, com processamento de dados empresariais e medição de eficiência operacional.',
     objective: 'Reduzir o trabalho manual e repetitivo nas rotinas fiscais e contábeis.',
+    // Estimativas do esforço manual que a automação assume (informadas pelo Victor):
+    // não são resultados medidos de economia.
+    metrics: [
+      { value: '10 min', label: 'por CNPJ no levantamento de débitos' },
+      { value: '4 h', label: 'por filial na unificação da EFD-Contribuições' },
+    ],
+    metricsNote: 'Esforço manual estimado por execução, hoje feito pelo robô.',
     sections: [
       {
         term: 'Módulos',
@@ -126,14 +202,6 @@ export const projects = [
       {
         term: 'Gerenciamento',
         text: 'Plataforma centralizada com telemetria de cada execução: duração, status e estimativa de eficiência.',
-      },
-      {
-        term: 'Referência de esforço manual',
-        text: 'Estimativas usadas como base da telemetria, não resultados medidos.',
-        list: [
-          'Levantamento de débitos: 10 minutos por CNPJ',
-          'Unificação EFD-Contribuições: 4 horas por filial',
-        ],
       },
     ],
     // Tecnologias dos executores a confirmar (pending.ts): aqui só a infraestrutura.
@@ -147,51 +215,9 @@ export const projects = [
       'Aplicativo de gestão financeira para Windows, com módulo comercial e dados guardados localmente.',
     stack: ['Tauri 2', 'Rust', 'SQLite', 'React', 'TypeScript'],
   },
-  {
-    slug: 'flowers-clinica',
-    title: 'Flowers Clínica',
-    kind: 'Sistema full-stack',
-    status: 'em-desenvolvimento',
-    summary:
-      'Site, agendamento em tempo real e painel administrativo para uma clínica de estética.',
-    sections: [
-      {
-        term: 'Arquitetura',
-        list: [
-          'Front-end React com back-end Supabase (PostgreSQL, Auth e Realtime)',
-          'Modelagem relacional com migrations versionadas',
-          'Conflitos de horário impedidos no próprio banco',
-        ],
-      },
-      {
-        term: 'Segurança e gestão',
-        list: [
-          'Autenticação e acesso ao painel por perfil',
-          'Row Level Security em todas as tabelas e trilha de auditoria',
-          'Gerenciamento de pacientes e agenda no painel',
-        ],
-      },
-    ],
-    stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
-  },
-  {
-    slug: 'isadora-fotografias',
-    title: 'Isadora Fotografias',
-    kind: 'Aplicação web',
-    summary: 'Seleção e conversão automática de fotografias, tudo dentro do navegador.',
-    stack: ['React', 'TypeScript', 'WebAssembly'],
-  },
-  {
-    slug: 'agafarma-assis-brasil',
-    title: 'Agafarma Assis Brasil',
-    kind: 'Landing page',
-    summary: 'Página de farmácia pensada para o celular, com tele-entrega e WhatsApp a um toque.',
-    stack: ['React', 'TypeScript', 'Vite'],
-  },
 ] satisfies Project[]
 
 /** Textos do capítulo 04 */
 export const projectsCopy = {
-  lead: 'Automação, inteligência artificial e plataformas para empresas e escritórios contábeis.',
-  others: 'Outros projetos',
+  lead: 'Entregas para clientes primeiro; depois, os produtos da Rote Solution em desenvolvimento.',
 }

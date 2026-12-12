@@ -158,7 +158,10 @@ export type Trajectory = {
 /* ------------------------------------------------------------------ */
 
 /** `undefined` = status não confirmado (não é exibido). */
-export type ProjectStatus = 'concluido' | 'em-desenvolvimento' | 'em-validacao'
+export type ProjectStatus = 'em-producao' | 'concluido' | 'em-desenvolvimento' | 'em-validacao'
+
+/** Número em destaque no card (ex.: { value: '4 h', label: 'por filial' }) */
+export type ProjectMetric = { value: string; label: string }
 
 /** Uma parte dos detalhes técnicos: texto, lista ou os dois */
 export type DetailSection = { term: string; text?: string; list?: string[] }
@@ -174,11 +177,6 @@ export type Project = {
   summary: string
   /** Objetivo empresarial, numa frase */
   objective?: string
-  /**
-   * Projeto prioritário: aparece em destaque, com objetivo e detalhes técnicos.
-   * Os demais entram na lista compacta "Outros projetos".
-   */
-  featured?: boolean
   context?: string
   problem?: string
   solution?: string
@@ -189,10 +187,17 @@ export type Project = {
   /** Outras partes dos detalhes técnicos (ex.: arquitetura, módulos), na ordem dada */
   sections?: DetailSection[]
   stack: string[]
-  /** "Ver projeto" (live) e "Ver código" (repo): só URLs verificadas */
+  /** "Ver ao vivo" (live) e "Código" (repo): só URLs verificadas */
   links?: { live?: string; repo?: string }
-  /** Imagem ou captura real no card (16:10 recomendado). Ignorada se confidencial. */
-  image?: Shot
+  /**
+   * Texto alternativo da imagem do card. A imagem em si é o arquivo
+   * public/projects/<slug>.webp: aparece sozinha quando existe no build.
+   */
+  imageAlt?: string
+  /** Números em destaque no card (número grande + legenda). Só com fonte. */
+  metrics?: ProjectMetric[]
+  /** Observação logo abaixo dos números (ex.: "estimativa do esforço manual") */
+  metricsNote?: string
   /** Uma linha de resultado ou impacto, só com comprovação. Ex.: 'Reduziu 20 h/mês de conferência' */
   impact?: string
   /**

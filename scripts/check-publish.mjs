@@ -16,6 +16,8 @@ import { pending } from '../src/content/pending.ts'
 import { profile } from '../src/content/profile.ts'
 import { business } from '../src/content/business.ts'
 import { contact } from '../src/content/contact.ts'
+import { projects } from '../src/content/projects.ts'
+import { existsSync } from 'node:fs'
 
 const problems = pending.filter((p) => p.required).map((p) => `${p.field}: ${p.note}`)
 const optional = pending.filter((p) => !p.required).map((p) => `${p.field}: ${p.note}`)
@@ -37,6 +39,12 @@ if (business.url && !/^https:\/\//.test(business.url)) problems.push('business.u
 for (const [name, value] of Object.entries(contact)) {
   if (typeof value === 'string' && /^http/.test(value) && !value.startsWith('https://'))
     problems.push(`contact.${name}: use https://`)
+}
+
+// Imagem de projeto publicada exige texto alternativo de verdade
+for (const p of projects) {
+  if (existsSync(`public/projects/${p.slug}.webp`) && (!p.imageAlt || /TODO/.test(p.imageAlt)))
+    problems.push(`projects.${p.slug}: descreva a imagem em imageAlt (src/content/projects.ts).`)
 }
 
 // Sem duplicatas (a lista e a verificação automática podem apontar a mesma coisa)

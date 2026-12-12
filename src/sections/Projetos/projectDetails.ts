@@ -1,6 +1,7 @@
 import type { DetailSection, Project, ProjectStatus } from '@/types/content'
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
+  'em-producao': 'Em produção',
   concluido: 'Concluído',
   'em-desenvolvimento': 'Em desenvolvimento',
   'em-validacao': 'Em validação',

@@ -6,7 +6,8 @@ type Props = { status?: ProjectStatus; className?: string }
 
 /**
  * Status do projeto: o texto sempre presente (nunca só a cor) e um marcador que muda
- * de forma: cheio (concluído), tungstênio (em desenvolvimento), vazado (em validação).
+ * de forma: tungstênio (em produção), cheio (concluído), meio cheio (em desenvolvimento),
+ * vazado (em validação).
  * Sem status confirmado, nada aparece.
  */
 export function StatusBadge({ status, className }: Props) {

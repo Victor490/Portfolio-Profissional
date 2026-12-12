@@ -1,8 +1,10 @@
 import type { Project } from '@/types/content'
 import { Odometer } from '@/components/motion/Odometer'
-import { ProjectImpact, ProjectLinks, ProjectMedia } from './ProjectExtras'
+import { cn } from '@/lib/cn'
+import { ProjectImpact, ProjectLinks, ProjectMedia, ProjectMetrics } from './ProjectExtras'
 import { TechnicalDetails } from './TechnicalDetails'
 import { projectAnchor } from './projectDetails'
+import { hasProjectImage } from './projectImage'
 import { StackTags } from './StackTags'
 import { StatusBadge } from './StatusBadge'
 
@@ -13,16 +15,18 @@ type Props = {
 }
 
 /**
- * Projeto prioritário: uma linha do índice editorial, com o título como imagem.
+ * Um projeto do índice editorial, com o título como imagem.
  *
- * Leitura em 10 segundos: nome, o que é, tecnologias e status. Imagem, impacto e
- * links aparecem só quando preenchidos. Objetivo, arquitetura e o restante ficam nos
- * detalhes técnicos, que só abrem a pedido.
+ * Leitura em 10 segundos: nome, o que é, status e tecnologias. Imagem, números,
+ * impacto e links aparecem só quando existem. Objetivo, arquitetura e o restante
+ * ficam nos detalhes técnicos, que só abrem a pedido. Link direto: /#projeto-<slug>.
  */
-export function FeaturedProject({ project, index, total }: Props) {
+export function ProjectRow({ project, index, total }: Props) {
   const number = String(index + 1).padStart(2, '0')
   const anchor = projectAnchor(project.slug)
   const titleId = `${anchor}-titulo`
+  // Em desenvolvimento, o espaço da imagem aparece como placeholder (TODO)
+  const withMedia = hasProjectImage(project) || import.meta.env.DEV
 
   return (
     <article
@@ -30,7 +34,7 @@ export function FeaturedProject({ project, index, total }: Props) {
       data-project
       data-slug={project.slug}
       aria-labelledby={titleId}
-      className="project-row group relative grid-page gap-y-6 py-12 outline-none md:py-16"
+      className="project-row group relative grid-page gap-y-5 py-10 outline-none md:py-14"
     >
       <span aria-hidden="true" data-project-rule className="project-rule" />
 
@@ -52,35 +56,22 @@ export function FeaturedProject({ project, index, total }: Props) {
         <h3
           id={titleId}
           data-project-title
-          className="project-row-title mt-3 text-display font-extrabold text-paper"
+          className="project-row-title mt-3 font-extrabold text-paper"
         >
           {project.title}
         </h3>
       </div>
 
-      <p className="col-span-4 max-w-[52ch] text-lead text-paper md:col-span-7 lg:col-span-7 lg:col-start-3">
-        {project.summary}
-      </p>
-
-      <ProjectMedia
-        project={project}
-        className="col-span-4 md:col-span-8 lg:col-span-8 lg:col-start-3"
-      />
-
-      <ProjectImpact
-        project={project}
-        className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-3"
-      />
-
-      <StackTags
-        items={project.stack}
-        className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-3"
-      />
-
-      <ProjectLinks
-        project={project}
-        className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-3"
-      />
+      <div className="col-span-4 grid gap-8 md:col-span-8 lg:col-span-10 lg:col-start-3 lg:grid-cols-10">
+        <div className={cn('flex flex-col gap-6', withMedia ? 'lg:col-span-6' : 'lg:col-span-8')}>
+          <p className="max-w-[52ch] text-lead text-paper">{project.summary}</p>
+          <ProjectMetrics project={project} />
+          <ProjectImpact project={project} />
+          <StackTags items={project.stack} />
+          <ProjectLinks project={project} />
+        </div>
+        <ProjectMedia project={project} className="lg:col-span-4" />
+      </div>
 
       <TechnicalDetails
         project={project}

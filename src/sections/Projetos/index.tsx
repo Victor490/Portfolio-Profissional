@@ -1,25 +1,24 @@
 import { useEffect, useRef } from 'react'
 import { site } from '@/content/site'
 import { ChapterOpening } from '@/components/layout/ChapterOpening'
-import { FeaturedProject } from './FeaturedProject'
-import { OtherProjects } from './OtherProjects'
+import { ProjectRow } from './ProjectRow'
 import { ProjectPreview } from './ProjectPreview'
 import { useProjetosMotion } from './useProjetosMotion'
 import './projetos.css'
 
 /**
- * Capítulo 04 — Projetos selecionados.
+ * Capítulo de projetos (Projetos selecionados).
  *
- * Os projetos prioritários (`featured`) em destaque, cada um com objetivo, tecnologias,
- * status e detalhes técnicos expansíveis; os demais numa lista compacta.
+ * Um índice único, na ordem do conteúdo: entregas para clientes primeiro, depois o que
+ * está em desenvolvimento ou validação. Cada projeto com status, tecnologias e detalhes
+ * técnicos expansíveis.
  * Link direto para um projeto (/#projeto-<slug>) abre os detalhes dele.
  */
 export function Projetos() {
   const ref = useRef<HTMLElement>(null)
   const listRef = useRef<HTMLOListElement>(null)
-  const chapter = site.chapters[3]
-  const featured = site.projects.filter((p) => p.featured)
-  const others = site.projects.filter((p) => !p.featured)
+  const chapter = site.chapters.find((c) => c.id === 'projetos')
+  const { projects } = site
   useProjetosMotion(ref)
 
   // Link direto: abre os detalhes do projeto (a rolagem é feita por useInitialHash)
@@ -55,16 +54,14 @@ export function Projetos() {
       </div>
 
       <ol ref={listRef} className="project-list mt-16 flex flex-col md:mt-24">
-        {featured.map((project, i) => (
+        {projects.map((project, i) => (
           <li key={project.slug}>
-            <FeaturedProject project={project} index={i} total={featured.length} />
+            <ProjectRow project={project} index={i} total={projects.length} />
           </li>
         ))}
       </ol>
 
-      <OtherProjects title={site.projectsCopy.others} projects={others} />
-
-      <ProjectPreview projects={site.projects} listRef={listRef} />
+      <ProjectPreview projects={projects} listRef={listRef} />
     </section>
   )
 }

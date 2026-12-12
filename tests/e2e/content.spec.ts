@@ -6,13 +6,38 @@ import { projects } from '../../src/content/projects.ts'
 import { stack } from '../../src/content/stack.ts'
 import { hasDetails } from '../../src/sections/Projetos/projectDetails.ts'
 
-const featured = projects.filter((p) => p.featured)
-const withDetails = featured.filter(hasDetails)
+const withDetails = projects.filter(hasDetails)
 
-test('projetos prioritários aparecem em destaque, na ordem do conteúdo', async ({ page }) => {
+test('projetos aparecem na ordem do conteúdo, entregas primeiro', async ({ page }) => {
   await openPage(page, '/#projetos')
   const titles = page.locator('#projetos article[data-project] h3')
-  await expect(titles).toHaveText(featured.map((p) => p.title))
+  await expect(titles).toHaveText(projects.map((p) => p.title))
+  // Nenhum projeto em desenvolvimento ou validação antes de um em produção
+  const order = (projects as Project[]).map((p) => p.status)
+  const lastLive = order.lastIndexOf('em-producao')
+  const firstWip = order.findIndex((s) => s === 'em-desenvolvimento' || s === 'em-validacao')
+  expect(firstWip === -1 || lastLive < firstWip).toBe(true)
+})
+
+test('números em destaque ficam no card, fora dos detalhes técnicos', async ({ page }) => {
+  const project = (projects as Project[]).find((p) => p.metrics?.length)
+  test.skip(!project, 'nenhum projeto com números')
+  await openPage(page, '/#projetos')
+  const card = page.locator(`#projeto-${project!.slug}`)
+  for (const m of project!.metrics!) {
+    const value = card.locator('dd', { hasText: m.value }).first()
+    await expect(value).toBeVisible()
+    await expect(value.locator('xpath=ancestor::details')).toHaveCount(0)
+  }
+})
+
+test('links de projeto só com URL e abrindo em nova aba', async ({ page }) => {
+  await openPage(page, '/#projetos')
+  for (const project of projects as Project[]) {
+    const links = page.locator(`#projeto-${project.slug}`).getByRole('link')
+    const expected = [project.links?.live, project.links?.repo].filter(Boolean).length
+    await expect(links).toHaveCount(project.confidential ? 0 : expected)
+  }
 })
 
 test('detalhes técnicos: fechados por padrão, abrem pelo teclado', async ({ page }) => {

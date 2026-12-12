@@ -23,7 +23,7 @@ export const pending = [
   // Projetos
   {
     field: 'projects.status',
-    note: 'Status de Automações fiscais e contábeis, Rote Financeiro Pro, Isadora Fotografias e Agafarma Assis Brasil (hoje sem selo).',
+    note: 'TODO: status de Automações fiscais e contábeis e Rote Financeiro Pro (hoje sem selo).',
   },
   {
     field: 'projects.fiscais',
@@ -31,7 +31,15 @@ export const pending = [
   },
   {
     field: 'projects.images',
-    note: 'Capturas reais e autorizadas (16:10) para o preview dos projetos. Sem elas, o preview é tipográfico.',
+    note: 'TODO: enviar imagens/GIFs reais em public/projects/<slug>.webp (16:10) e descrever cada uma em imageAlt. Faltam todas: djsul, sulgas, agafarma-assis-brasil, isadora-fotografias, flowers-clinica, plataforma-rote-solution, rote-ofx-bot, agentes-ia-prospeccao, automacoes-fiscais-contabeis, rote-financeiro-pro.',
+  },
+  {
+    field: 'projects.djsul-sulgas',
+    note: 'TODO: tecnologias, link e resultado comprovado de DjSul e SulGas (hoje só a descrição do trabalho).',
+  },
+  {
+    field: 'projects.repo',
+    note: 'Links "Código": os repositórios são privados. Informe quais podem ser públicos.',
   },
   {
     field: 'projects.results',
@@ -45,6 +53,6 @@ export const pending = [
   // Contato
   {
     field: 'contact',
-    note: 'TODO: enviar o currículo em public/cv.pdf (o link \"Baixar currículo (PDF)\" aparece sozinho no próximo build). Instagram, se quiser exibi-lo.',
+    note: 'TODO: enviar o currículo em public/cv.pdf (o link "Baixar currículo (PDF)" aparece sozinho no próximo build). Instagram, se quiser exibi-lo.',
   },
 ] satisfies PendingItem[]
