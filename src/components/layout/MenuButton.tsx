@@ -26,8 +26,7 @@ export function MenuButton({ label, variant, onClick, expanded, controls, classN
       aria-expanded={expanded}
       aria-controls={controls}
       className={cn(
-        'group inline-flex h-11 min-w-11 cursor-pointer items-center gap-3 rounded-[2px] border border-line bg-obsidian/75 pr-4 pl-3.5 text-[0.875rem] backdrop-blur-sm',
-        'transition-[border-color,background-color] duration-(--dur-ui) ease-out-soft hover:border-silver hover:bg-obsidian',
+        'group -mx-2 inline-flex h-11 min-w-11 cursor-pointer items-center gap-3 px-2 text-[0.875rem]',
         className,
       )}
     >

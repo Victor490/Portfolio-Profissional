@@ -46,7 +46,7 @@ export function ScrollProgress() {
   }, [])
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-px h-0.5">
       {/* Começa em zero; a animação CSS (ou o GSAP) assume o transform */}
       <div
         ref={ref}

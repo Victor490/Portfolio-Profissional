@@ -13,8 +13,8 @@ import './header.css'
 const MENU_ID = 'indice'
 
 /**
- * Header fixo e discreto: monograma, capítulo atual (≥ md), hora local (≥ lg), índice e
- * a linha de progresso de leitura na base. O número do capítulo se decodifica ao trocar
+ * Header fixo como o cabeçalho corrente de um livro: monograma, capítulo atual (≥ md), hora
+ * local (≥ lg) e índice, numa só linha sobre uma régua fina com o progresso de leitura. O número do capítulo se decodifica ao trocar
  * (ScrambleText); o título troca com uma máscara lateral, a mesma linguagem do nome.
  */
 export function Header() {
@@ -44,7 +44,8 @@ export function Header() {
           </a>
 
           {active && (
-            <p className="mr-auto hidden items-baseline gap-3 text-[0.875rem] md:flex">
+            <p className="mr-auto hidden items-center gap-3 text-[0.875rem] md:flex">
+              <span aria-hidden="true" className="header-divider mr-3" />
               <span className="sr-only">Capítulo atual: </span>
               <ScrambleText
                 text={active.number}
@@ -60,11 +61,14 @@ export function Header() {
           )}
 
           <div className="flex items-center gap-6">
-            <p className="hidden text-caption text-silver lg:block">
-              {site.location.split(',')[0]}{' '}
-              <span data-clock className={time ? 'text-paper' : 'invisible'}>
-                {time ?? TIME_PLACEHOLDER}
+            <p className="hidden items-center gap-6 text-[0.875rem] text-silver lg:flex">
+              <span>
+                {site.location.split(',')[0]}{' '}
+                <span data-clock className={time ? 'text-paper' : 'invisible'}>
+                  {time ?? TIME_PLACEHOLDER}
+                </span>
               </span>
+              <span aria-hidden="true" className="header-divider" />
             </p>
             <MenuButton
               ref={openerRef}
@@ -76,7 +80,10 @@ export function Header() {
             />
           </div>
         </div>
-        <ScrollProgress />
+        {/* Régua de cabeçalho: mesmas margens das réguas dos capítulos; o progresso corre nela */}
+        <div className="relative mx-margin h-px bg-line">
+          <ScrollProgress />
+        </div>
       </header>
 
       <MenuDialog

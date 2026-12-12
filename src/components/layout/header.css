@@ -120,3 +120,11 @@
   transition-delay: 0ms;
   transition-duration: 160ms;
 }
+
+/* Divisor vertical entre grupos do cabeçalho corrente */
+.header-divider {
+  display: block;
+  width: 1px;
+  height: 0.875rem;
+  background: var(--color-line);
+}
