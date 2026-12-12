@@ -16,8 +16,8 @@ export const profile = {
     'Victor Gabriel, engenheiro de software e empreendedor em Porto Alegre. Engenharia de software, automação e visão de negócio.',
 
   hero: {
-    // Definida pelo Victor em 12/12/2026.
-    statement: 'Construo tecnologia. Transformo negócios.',
+    // Frase da primeira tela (edite aqui). Sugerida pelo Victor em 12/12/2026.
+    statement: 'Automatizo rotinas contábeis e fiscais e modernizo sistemas legados.',
     cta: { label: 'Falar comigo', target: 'contato' },
   },
 
