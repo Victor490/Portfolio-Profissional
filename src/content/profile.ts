@@ -18,6 +18,7 @@ export const profile = {
   hero: {
     // Definida pelo Victor em 12/12/2026.
     statement: 'Construo tecnologia. Transformo negócios.',
+    cta: { label: 'Falar comigo', target: 'contato' },
   },
 
   portrait: {

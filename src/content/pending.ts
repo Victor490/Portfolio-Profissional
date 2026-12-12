@@ -45,6 +45,6 @@ export const pending = [
   // Contato
   {
     field: 'contact',
-    note: 'E-mail profissional e WhatsApp (constantes no topo de src/content/contact.ts), Instagram e PDF do currículo. Hoje aparecem LinkedIn e GitHub.',
+    note: 'TODO: enviar o currículo em public/cv.pdf (o link \"Baixar currículo (PDF)\" aparece sozinho no próximo build). Instagram, se quiser exibi-lo.',
   },
 ] satisfies PendingItem[]

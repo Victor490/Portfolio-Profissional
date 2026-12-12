@@ -9,10 +9,10 @@ import type { Contact } from '@/types/content'
 /* ------------------------------------------------------------------ */
 
 /** E-mail profissional (vira link mailto:). Ex.: 'contato@victorgabriell.dev.br' */
-export const CONTACT_EMAIL = ''
+export const CONTACT_EMAIL = 'vitorgtsantos@hotmail.com'
 
 /** WhatsApp: só dígitos, com DDI e DDD. Ex.: '5551999999999' */
-export const WHATSAPP_NUMBER = ''
+export const WHATSAPP_NUMBER = '5551992311127'
 
 /** Mensagem que já chega escrita no WhatsApp */
 export const WHATSAPP_MESSAGE = 'Olá, Victor! Vi seu portfólio e gostaria de conversar.'
@@ -26,5 +26,6 @@ export const contact = {
   // Conta verificada: é a dona dos repositórios do Victor (gh auth, 12/12/2026)
   github: 'https://github.com/Victor490',
   instagram: '',
-  resume: '',
+  // O link aparece sozinho quando o arquivo existir em public/cv.pdf (TODO: enviar o PDF)
+  resume: '/cv.pdf',
 } satisfies Contact

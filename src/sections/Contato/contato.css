@@ -17,15 +17,25 @@
   color: var(--color-paper);
 }
 
-.contact-row > span:first-child {
+/* E-mail e WhatsApp: o valor é o que importa, em tipo grande */
+.contact-value {
+  font-size: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-ui) var(--ease-out-soft);
+}
+
+.contact-row:not(.contact-row-primary) > span:first-child {
   font-stretch: 100%;
   transition: font-stretch var(--dur-ui) var(--ease-expo);
 }
 @media (hover: hover) {
-  .contact-row:hover > span:first-child {
+  .contact-row:not(.contact-row-primary):hover > span:first-child {
     font-stretch: 118%;
   }
 }
-.contact-row:focus-visible > span:first-child {
+.contact-row:not(.contact-row-primary):focus-visible > span:first-child {
   font-stretch: 118%;
 }

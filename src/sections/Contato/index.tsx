@@ -1,36 +1,48 @@
 import { site } from '@/content/site'
+import { cn } from '@/lib/cn'
 import { ChapterOpening } from '@/components/layout/ChapterOpening'
 import { TerminalPrompt } from '@/components/motion/TerminalPrompt'
 import './contato.css'
 
-type Channel = { label: string; value: string; href: string; external: boolean; download?: boolean }
+type Channel = {
+  label: string
+  value: string
+  href: string
+  external: boolean
+  download?: boolean
+  /** E-mail e WhatsApp: em destaque, acima dos demais */
+  primary?: boolean
+}
 
 /**
  * Capítulo 06 — Contato. A frase e os canais não têm animação de entrada: o contato
  * está disponível de imediato. Acima da frase, uma linha de terminal é digitada
- * (decorativa). E-mail e WhatsApp vêm primeiro, no mesmo formato de linha dos demais.
+ * (decorativa). E-mail e WhatsApp vêm primeiro, em destaque (o valor em tipo grande);
+ * LinkedIn, GitHub, Rote Solution e currículo seguem em linhas menores.
  * Só aparecem canais configurados em content/contact.ts.
  */
 export function Contato() {
-  const chapter = site.chapters[5]
+  const chapter = site.chapters.find((c) => c.id === 'contato')
   const { contact, business } = site
 
   if (!chapter) return null
   const titleId = `${chapter.id}-titulo`
 
   const whatsapp = contact.whatsapp.number.replace(/\D/g, '')
-  const channels: Channel[] = [
+  const candidates: (Channel | false | '')[] = [
     contact.email && {
       label: 'E-mail',
       value: contact.email,
       href: `mailto:${contact.email}`,
       external: false,
+      primary: true,
     },
     whatsapp && {
       label: 'WhatsApp',
       value: formatPhone(whatsapp),
       href: `https://wa.me/${whatsapp}?text=${encodeURIComponent(contact.whatsapp.message)}`,
       external: true,
+      primary: true,
     },
     contact.linkedin && {
       label: 'LinkedIn',
@@ -56,14 +68,17 @@ export function Contato() {
       href: business.url,
       external: true,
     },
-    contact.resume && {
-      label: 'Currículo',
-      value: 'Baixar PDF',
-      href: contact.resume,
-      external: false,
-      download: true,
-    },
-  ].filter((c): c is Channel => Boolean(c))
+    // Só com o arquivo em public/cv.pdf no build (ver vite.config.ts)
+    contact.resume &&
+      __HAS_CV__ && {
+        label: 'Currículo',
+        value: 'Baixar currículo (PDF)',
+        href: contact.resume,
+        external: false,
+        download: true,
+      },
+  ]
+  const channels = candidates.filter((c): c is Channel => Boolean(c))
 
   return (
     <section
@@ -96,10 +111,25 @@ export function Contato() {
                       href={c.href}
                       {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                       {...(c.download ? { download: '' } : {})}
-                      className="contact-row group flex min-h-16 items-baseline justify-between gap-6 py-5"
+                      className={cn(
+                        'contact-row group flex gap-x-6',
+                        c.primary
+                          ? 'contact-row-primary flex-col gap-y-1 py-6 md:flex-row md:items-baseline md:justify-between md:py-8'
+                          : 'min-h-16 items-baseline justify-between py-5',
+                      )}
                     >
-                      <span className="text-lead text-paper">{c.label}</span>
-                      <span className="text-body text-silver group-hover:text-paper">
+                      <span
+                        className={c.primary ? 'text-body text-silver' : 'text-lead text-paper'}
+                      >
+                        {c.label}
+                      </span>
+                      <span
+                        className={
+                          c.primary
+                            ? 'contact-value text-paper group-hover:text-tungsten'
+                            : 'text-body text-silver group-hover:text-paper'
+                        }
+                      >
                         {c.value}
                         {c.external && <span className="sr-only"> (abre em nova aba)</span>}
                       </span>

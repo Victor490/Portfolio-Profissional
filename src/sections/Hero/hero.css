@@ -173,3 +173,30 @@
     transform: translateY(120%);
   }
 }
+
+/* ---------- Ação principal ---------- */
+
+.hero-cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 1.125rem;
+  border-radius: 2px;
+  background: var(--color-tungsten);
+  color: var(--color-obsidian);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  transition:
+    font-stretch var(--dur-ui) var(--ease-expo),
+    background-color var(--dur-ui) var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .hero-cta:hover {
+    font-stretch: 116%;
+    background: var(--color-paper);
+  }
+}
+.hero-cta:focus-visible {
+  font-stretch: 116%;
+}

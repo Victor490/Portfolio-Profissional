@@ -75,7 +75,11 @@ export type Profile = {
   url: string
   /** Descrição curta para buscadores e prévias de compartilhamento (até ~155 caracteres) */
   description: string
-  hero: { statement: string }
+  hero: {
+    statement: string
+    /** Botão de ação da primeira tela: leva a um capítulo (id da âncora) */
+    cta: { label: string; target: string }
+  }
   portrait: Portrait
 }
 

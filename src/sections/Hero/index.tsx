@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { site } from '@/content/site'
 import { DotGrid } from '@/components/motion/DotGrid'
 import { ScrambleText } from '@/components/motion/ScrambleText'
+import { HeroCta } from './HeroCta'
 import { HeroName } from './HeroName'
 import { Portrait } from './Portrait'
 import { ScrollCue } from './ScrollCue'
@@ -58,6 +59,11 @@ export function Hero() {
               </span>
               <span className="block">{site.location}</span>
             </p>
+            <HeroCta
+              label={site.hero.cta.label}
+              target={site.hero.cta.target}
+              className="mt-3 self-start"
+            />
           </div>
         </div>
       </div>
