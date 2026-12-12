@@ -154,6 +154,10 @@ for (const t of targets) {
   await wait(page, 700)
 
   // Página inteira (depois de percorrer tudo, as revelações já aconteceram)
+  // A captura de página inteira não "rola": capítulos com content-visibility: auto fora da
+  // janela sairiam em branco. Só aqui, força a renderização de todos.
+  await page.addStyleTag({ content: 'main > section { content-visibility: visible !important; }' })
+  await wait(page, 400)
   // O WebKit recusa capturas muito altas; nesse caso a página inteira fica de fora
   await page
     .screenshot({
