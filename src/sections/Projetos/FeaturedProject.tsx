@@ -1,6 +1,7 @@
 import type { Project } from '@/types/content'
 import { Odometer } from '@/components/motion/Odometer'
-import { hasDetails, projectAnchor, technicalSections } from './projectDetails'
+import { TechnicalDetails } from './TechnicalDetails'
+import { projectAnchor } from './projectDetails'
 import { StackTags } from './StackTags'
 import { StatusBadge } from './StatusBadge'
 
@@ -13,15 +14,13 @@ type Props = {
 /**
  * Projeto prioritário: uma linha do índice editorial, com o título como imagem.
  *
- * Leitura em 10 segundos: o que é, objetivo empresarial, tecnologias e status.
- * Os detalhes técnicos ficam num <details> nativo (teclado, leitor de tela e busca
- * da página funcionam sem JS), fechado por padrão. Link direto: /#projeto-<slug>.
+ * Leitura em 10 segundos: nome, o que é, tecnologias e status. Objetivo, arquitetura
+ * e o restante ficam nos detalhes técnicos, que só abrem a pedido.
  */
 export function FeaturedProject({ project, index, total }: Props) {
   const number = String(index + 1).padStart(2, '0')
   const anchor = projectAnchor(project.slug)
   const titleId = `${anchor}-titulo`
-  const sections = technicalSections(project)
 
   return (
     <article
@@ -57,49 +56,19 @@ export function FeaturedProject({ project, index, total }: Props) {
         </h3>
       </div>
 
-      <p className="col-span-4 max-w-[46ch] text-lead text-paper md:col-span-5 lg:col-span-5 lg:col-start-3">
+      <p className="col-span-4 max-w-[52ch] text-lead text-paper md:col-span-7 lg:col-span-7 lg:col-start-3">
         {project.summary}
       </p>
-
-      {project.objective && (
-        <div className="col-span-4 md:col-span-3 lg:col-span-4 lg:col-start-9">
-          <p className="text-caption text-silver">Objetivo</p>
-          <p className="mt-2 text-body text-paper">{project.objective}</p>
-        </div>
-      )}
 
       <StackTags
         items={project.stack}
         className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-3"
       />
 
-      {hasDetails(project) && (
-        <details
-          id={`${anchor}-detalhes`}
-          className="project-details col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-3"
-        >
-          <summary className="project-details-toggle">
-            Detalhes técnicos<span className="sr-only"> de {project.title}</span>
-          </summary>
-          <dl className="grid gap-x-8 gap-y-6 pt-6 pb-2 md:grid-cols-2">
-            {sections.map((s) => (
-              <div key={s.term} className="border-t border-line pt-4">
-                <dt className="text-caption text-silver">{s.term}</dt>
-                <dd className="mt-2 max-w-[52ch] text-body text-paper">
-                  {s.text}
-                  {s.list && (
-                    <ul className="flex flex-col gap-1">
-                      {s.list.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      )}
+      <TechnicalDetails
+        project={project}
+        className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-3"
+      />
     </article>
   )
 }

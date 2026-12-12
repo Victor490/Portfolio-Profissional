@@ -1,4 +1,4 @@
-import type { Project, ProjectStatus } from '@/types/content'
+import type { DetailSection, Project, ProjectStatus } from '@/types/content'
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
   concluido: 'Concluído',
@@ -7,12 +7,14 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
 }
 
 /** Partes dos detalhes técnicos que têm conteúdo (campo vazio não aparece). */
-export function technicalSections(p: Project): { term: string; text?: string; list?: string[] }[] {
+export function technicalSections(p: Project): DetailSection[] {
   return [
+    { term: 'Objetivo', text: p.objective },
     { term: 'Contexto', text: p.context },
     { term: 'Problema', text: p.problem },
     { term: 'Solução', text: p.solution },
     { term: 'Minha participação', text: p.role },
+    ...(p.sections ?? []),
     { term: 'Resultados', list: p.results },
   ].filter((s) => (s.text && s.text.length > 0) || (s.list && s.list.length > 0))
 }

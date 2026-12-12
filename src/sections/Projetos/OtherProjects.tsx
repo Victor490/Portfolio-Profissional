@@ -1,4 +1,7 @@
 import type { Project } from '@/types/content'
+import { TechnicalDetails } from './TechnicalDetails'
+import { projectAnchor } from './projectDetails'
+import { StackTags } from './StackTags'
 import { StatusBadge } from './StatusBadge'
 
 type Props = {
@@ -7,8 +10,8 @@ type Props = {
 }
 
 /**
- * Projetos fora do destaque, numa lista compacta: nome, natureza, status e uma frase.
- * Sem detalhes expansíveis: quem quer profundidade tem os quatro projetos acima.
+ * Projetos fora do destaque, numa lista compacta: nome, uma frase, tecnologias e status.
+ * Detalhes técnicos só quando houver o suficiente para contar.
  */
 export function OtherProjects({ title, projects }: Props) {
   if (projects.length === 0) return null
@@ -19,14 +22,19 @@ export function OtherProjects({ title, projects }: Props) {
         {projects.map((project) => (
           <li
             key={project.slug}
-            className="grid gap-x-8 gap-y-2 border-t border-line py-6 last:border-b md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,2fr)] md:items-baseline"
+            id={projectAnchor(project.slug)}
+            className="grid gap-x-8 gap-y-3 border-t border-line py-6 last:border-b md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:items-baseline"
           >
             <div>
-              <p className="text-title font-bold text-paper">{project.title}</p>
-              <p className="mt-2 max-w-[48ch] text-body text-silver">{project.summary}</p>
+              <h4 className="text-title font-bold text-paper">{project.title}</h4>
+              <p className="mt-2 max-w-[52ch] text-body text-silver">{project.summary}</p>
             </div>
-            <p className="text-body text-silver">{project.kind}</p>
-            <StatusBadge status={project.status} />
+            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 md:flex-col md:gap-2">
+              <p className="text-caption text-silver">{project.kind}</p>
+              <StatusBadge status={project.status} />
+            </div>
+            <StackTags items={project.stack} className="md:col-span-2" />
+            <TechnicalDetails project={project} className="md:col-span-2" />
           </li>
         ))}
       </ul>

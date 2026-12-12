@@ -97,6 +97,10 @@ for (const t of targets) {
 
   // Textos além da margem direita, em toda a página
   const overflow = await page.evaluate(() => {
+    // Texto só para leitor de tela (.sr-only) é recortado: não conta como estouro
+    const hide = document.createElement('style')
+    hide.textContent = '.sr-only{display:none!important}'
+    document.head.append(hide)
     const limit = innerWidth
     const bad = []
     for (const el of document.querySelectorAll(
@@ -115,6 +119,7 @@ for (const t of targets) {
       if (right > limit + 0.5)
         bad.push(`${el.tagName}.${String(el.className).slice(0, 40)} ${Math.round(right)}/${limit}`)
     }
+    hide.remove()
     return { scroll: document.documentElement.scrollWidth > innerWidth, bad }
   })
   console.log(

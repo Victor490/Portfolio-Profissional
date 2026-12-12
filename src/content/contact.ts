@@ -1,7 +1,7 @@
 import type { Contact } from '@/types/content'
 
 /**
- * Capítulo 07 — Contato. Cada canal só aparece quando preenchido: nada de link vazio,
+ * Capítulo 06 — Contato. Cada canal só aparece quando preenchido: nada de link vazio,
  * fictício ou quebrado. O currículo deve ficar em /public/cv/ (ex.: '/cv/victor-gabriel.pdf').
  */
 export const contact = {
@@ -9,7 +9,8 @@ export const contact = {
   terminal: { prompt: 'victor@portoalegre:~$', command: 'contato' },
   email: '',
   linkedin: '',
-  github: '',
+  // Conta verificada: é a dona dos repositórios do Victor (gh auth, 12/12/2026)
+  github: 'https://github.com/Victor490',
   instagram: '',
   resume: '',
 } satisfies Contact

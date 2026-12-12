@@ -156,6 +156,9 @@ export type Trajectory = {
 /** `undefined` = status não confirmado (não é exibido). */
 export type ProjectStatus = 'concluido' | 'em-desenvolvimento' | 'em-validacao'
 
+/** Uma parte dos detalhes técnicos: texto, lista ou os dois */
+export type DetailSection = { term: string; text?: string; list?: string[] }
+
 export type Project = {
   slug: string
   title: string
@@ -179,6 +182,8 @@ export type Project = {
   role?: string
   /** Só resultados comprovados */
   results?: string[]
+  /** Outras partes dos detalhes técnicos (ex.: arquitetura, módulos), na ordem dada */
+  sections?: DetailSection[]
   stack: string[]
   links?: { live?: string; repo?: string }
   /**
@@ -246,4 +251,8 @@ export type Contact = {
 /* ------------------------------------------------------------------ */
 
 /** Item que precisa de confirmação do Victor antes da publicação. */
-export type PendingItem = { field: string; note: string }
+/**
+ * Pendência de conteúdo. `required: true` bloqueia a publicação; as demais são
+ * informações opcionais, omitidas da versão pública até serem confirmadas.
+ */
+export type PendingItem = { field: string; note: string; required?: boolean }

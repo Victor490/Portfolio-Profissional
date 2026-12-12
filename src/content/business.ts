@@ -6,6 +6,6 @@ import type { Business } from '@/types/content'
  */
 export const business = {
   name: 'Rote Solution',
-  // Site oficial a confirmar: enquanto vazio, o link não aparece.
-  url: '',
+  // Site oficial: indicado no repositório e no ar (verificado em 12/12/2026).
+  url: 'https://rotesolution.com.br',
 } satisfies Business

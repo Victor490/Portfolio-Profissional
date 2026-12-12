@@ -3,9 +3,9 @@ import type { Trajectory } from '@/types/content'
 /**
  * Capítulo 03 — Trajetória.
  *
- * Fonte: informações preliminares enviadas pelo Victor em 12/12/2026. Nada aqui foi
- * deduzido: o que não foi informado (datas da Foxter, fim do vínculo terceirizado, início
- * da Rote Solution, cargos exatos) fica de fora e está listado em pending.ts.
+ * Fonte: informações enviadas pelo Victor em 12/12/2026. Nada aqui foi deduzido: o que
+ * não foi informado (datas e cargo na Foxter, datas do vínculo terceirizado) fica de fora
+ * e está listado em pending.ts como opcional.
  *
  * Confidencialidade: sem nomes de sistemas, clientes, áreas internas ou dados.
  *
@@ -59,10 +59,11 @@ export const trajectory = {
       id: 'rote-solution',
       company: 'Rote Solution',
       area: 'Atuação empresarial',
-      // Papel na empresa (fundador? sócio?) não informado.
-      roles: [],
-      period: { display: 'Hoje' },
-      summary: 'Empreendedorismo e desenvolvimento de soluções tecnológicas para empresas.',
+      // Confirmado pelo Victor em 12/12/2026 (em inglês: Software Engineer & Partner)
+      roles: [{ title: 'Desenvolvedor de Software & Sócio', period: 'set. 2026 — atual' }],
+      period: { display: '2026', detail: 'Desde setembro de 2026, em Porto Alegre' },
+      summary:
+        'Desenvolvimento de soluções, arquitetura de sistemas, infraestrutura cloud, automação e inteligência artificial nos processos de negócio. Como sócio, participo das decisões estratégicas e da evolução dos produtos.',
       responsibilities: [
         'Automação de processos empresariais e contábeis',
         'Desenvolvimento de plataformas web',
