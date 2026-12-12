@@ -4,24 +4,29 @@ Portfólio pessoal premium da marca **Victor Gabriel** (Software Engineer & Entr
 O tráfego vem principalmente do **link na bio do Instagram**: a primeira visita quase sempre
 acontece num celular, pelo navegador interno do app, muitas vezes em 4G. Tudo deve partir daí.
 
-## Estado do projeto
+## Estado do projeto e modo de trabalho
 
 - Direção artística **aprovada**: A — Monólito (Archivo variável + acento Tungstênio `#F2B544`).
   Referência: `docs/direcao-artistica.md` e https://claude.ai/artifact/F2EbaT3a6c6WNQQpcBE4HR
-- Etapa 1 (sistema visual, header, menu e Hero): aprovada tecnicamente. A aprovação visual
-  final virá depois da foto real.
-- Etapa 2 (capítulo 02, Apresentação): implementada e **aguardando aprovação**. Não crie os
-  capítulos 03 a 07 antes disso.
-- Pendências de conteúdo ficam em `site.pending`. `npm run check:publish` falha enquanto a
-  lista não estiver vazia: rode antes de qualquer deploy. A senioridade de
-  "Senior Software Engineer & Entrepreneur" ainda depende de confirmação.
-- Capturas de cada etapa: `docs/capturas/<etapa>/`.
-- Retrato: ainda é um placeholder neutro. As fotos reais entram em `public/portrait/` e são
-  configuradas em `site.portrait` (enquadramento `focus`, `zoom`, `treatment`, `light`).
-- Validação visual: `node scripts/shoot.mjs [url] [pasta]` (iPhone WebKit + desktop Chromium,
-  com e sem movimento reduzido; saída padrão em `docs/capturas/atual`). Desempenho: `node scripts/perf.mjs` sobre o `vite preview`.
-- Não invente fatos sobre a trajetória, os projetos ou a Rote Solution. Conteúdo não confirmado
-  fica como `[A CONFIRMAR]` em `content/site.ts`.
+- **Autonomia de desenvolvimento (desde 12/12/2026).** O Victor delegou a construção completa do
+  portfólio (capítulos 01 a 07, SEO, testes e refinamento visual). Não há mais aprovação por
+  capítulo: decisões de design dentro da identidade Monólito, refatorações, testes e commits locais
+  podem ser feitos sem perguntar. A aprovação final é dele, depois de ver o site completo.
+- Continua proibido sem autorização explícita: publicar (Vercel ou qualquer serviço externo),
+  instalar dependências desnecessárias, usar serviços pagos, alterar outros projetos da máquina
+  (ler para levantar fatos é permitido) e inventar informações.
+- **Fatos.** Não invente cargos, datas, métricas, resultados, clientes ou links. Lacuna de
+  conteúdo vira estrutura configurável + item em `site.pending`. `npm run check:publish` falha
+  enquanto houver pendências: rode antes de qualquer deploy.
+- **Nada pendente fica visível ao visitante.** Campos vazios não renderizam; links não
+  configurados ficam ocultos; legendas de placeholder aparecem só em `import.meta.env.DEV`.
+- Conteúdo: `src/content/` (um arquivo por assunto). Mapa de onde alterar cada informação:
+  `docs/conteudo.md`. Publicação: `docs/publicacao.md`.
+- Fotos: placeholders neutros até o Victor enviar as definitivas. Nunca use fotos de outras
+  pessoas nem screenshots fictícios de projetos.
+- Validação visual: `node scripts/shoot.mjs [url] [pasta]` (iPhone, Android, tablet e desktop,
+  com e sem movimento reduzido). Desempenho: `node scripts/perf.mjs` sobre o `vite preview`.
+  Capturas: `docs/capturas/<etapa>/`.
 - O projeto antigo em `~/Portfolio-Profissional` é só referência de conteúdo. Não copie
   componentes nem estilos de lá.
 
@@ -215,5 +220,5 @@ playwright-cli) e as cópias de GSAP/Motion feitas pela comunidade.
    - teste com `prefers-reduced-motion` ativado;
    - adicione um teste `@visual` para a seção.
 4. Faça commits pequenos e descritivos em português, um por seção ou funcionalidade.
-5. Não adicione dependências, troque a stack, faça deploy nem altere a direção de arte sem
-   aprovação do Victor.
+5. Com autonomia: decida e siga. Não adicione dependências sem justificativa de peso × benefício,
+   não troque a stack, não faça deploy e não descaracterize a direção Monólito.
