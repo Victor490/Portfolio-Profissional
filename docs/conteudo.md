@@ -24,6 +24,12 @@ Regra geral: **campo vazio não aparece.** Um link com `''`, uma lista vazia ou 
 | Pendências de publicação                  | `src/content/pending.ts`      | remova o item ao confirmar                           |
 | Nomes e ordem dos capítulos               | `src/content/chapters.ts`     | `chapters`                                           |
 
+## Placeholders TODO
+
+Informação que ainda falta fica no conteúdo como texto começando com `TODO: preencher`.
+Ela aparece em `npm run dev` e some no build de produção (`src/lib/todo.ts`).
+`npm run check:publish` lista todos os TODOs com arquivo e linha.
+
 ## Receitas
 
 ### Adicionar uma experiência
@@ -52,17 +58,18 @@ sozinhos.
 Em `src/content/projects.ts`. O mínimo é `slug`, `title`, `kind`, `summary` e `stack`.
 A ordem do arquivo é a ordem do site.
 
-- `featured: true` põe o projeto entre os **projetos selecionados** (título grande, objetivo,
-  tecnologias e detalhes técnicos). Os demais aparecem em "Outros projetos", numa lista curta.
 - `objective`: o objetivo empresarial, em uma frase.
 - `context`, `problem`, `solution`, `role` e `results` preenchem os **detalhes técnicos**
   (expansíveis, fechados por padrão). Sem nenhum deles, o botão não aparece.
   Link direto que já abre os detalhes: `/#projeto-<slug>`.
-- `status`: `'concluido'`, `'em-desenvolvimento'` ou `'em-validacao'`. Sem status confirmado,
+- `status`: `'em-producao'`, `'concluido'`, `'em-desenvolvimento'` ou `'em-validacao'`. Sem status confirmado,
   nada aparece (há um item em `pending.ts`).
-- `links.live` e `links.repo`: viram "Ver projeto" e "Ver código" no card. Só URLs verificadas.
-- `image`: imagem real no card (16:10, em `public/projects/<slug>/`, com `width`, `height`
-  e `alt`). Nunca mockup apresentado como produto real.
+- `links.live` e `links.repo`: viram "Ver ao vivo" e "Código" no card. Só URLs verificadas.
+- Imagem/GIF: salve `public/projects/<slug>.webp` (16:10; GIF vira WebP animado) e
+  descreva-a em `imageAlt`. Ela aparece sozinha no próximo build; sem o arquivo, nada
+  aparece (em desenvolvimento, o espaço mostra o TODO). Nunca mockup como produto real.
+- `metrics`: números em destaque no card (`{ value: '4 h', label: 'por filial…' }`), com
+  `metricsNote` para dizer o que eles são (ex.: estimativa).
 - `impact`: uma linha de resultado ou impacto (ex.: `'Reduziu 20 h/mês de conferência'`).
   Só com comprovação.
 - `confidential: true` esconde imagens e links.
@@ -113,9 +120,10 @@ explica o formato). Retrato do Hero: vertical, ≥ 1600×2000. Segunda foto: 4:5
 A linha de terminal acima da frase (`terminal.prompt` e `terminal.command`) é decorativa.
 Com o e-mail preenchido, o comando ganha `--email` sozinho.
 
-Em `src/content/contact.ts`, preencha só o que existir. O PDF do currículo vai em
-`public/cv/` (ex.: `resume: '/cv/victor-gabriel.pdf'`). Cada canal preenchido vira uma
-linha no capítulo 06. Os perfis (LinkedIn, GitHub, Instagram) também entram no `sameAs`
+Em `src/content/contact.ts`, e-mail e WhatsApp ficam em constantes no topo do arquivo
+(`CONTACT_EMAIL`, `WHATSAPP_NUMBER`, `WHATSAPP_MESSAGE`) e aparecem em destaque. O PDF do
+currículo vai em `public/cv.pdf`: o link "Baixar currículo (PDF)" aparece sozinho no
+próximo build. Cada canal preenchido vira uma linha no capítulo 06. Os perfis (LinkedIn, GitHub, Instagram) também entram no `sameAs`
 do JSON-LD.
 
 ## Depois de mudar nome, cargo ou cidade

@@ -33,7 +33,7 @@ export function Header() {
         <div className="box-content flex h-header items-center justify-between gap-6 px-margin pt-[env(safe-area-inset-top)]">
           <a
             href="#inicio"
-            aria-label={`${site.name.first} ${site.name.last}, voltar ao início`}
+            aria-label={`VG, ${site.name.first} ${site.name.last}: voltar ao início`}
             onClick={(event) => {
               event.preventDefault()
               scrollToId('inicio')

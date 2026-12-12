@@ -152,10 +152,14 @@ A assinatura tipográfica é o eixo de largura da Archivo (`wdth-*`, `--wdth`): 
     ScrollLitText, TechShift, TechMarquee, TerminalPrompt, Magnetic, Odometer, DotGrid).
 - O conteúdo nunca nasce invisível esperando o JS. O estado inicial do CSS é o estado final; a
   animação parte dele (`gsap.from`), e sem JS tudo continua legível.
-- Capítulos (desde 12/12/2026): 01 Introdução, 02 Sobre mim, 03 Trajetória profissional,
-  04 Projetos selecionados, 05 Stack tecnológica, 06 Contato. Projetos prioritários têm
-  `featured`; detalhes técnicos em `<details>` nativo; status: concluído, em desenvolvimento,
-  em validação (o marcador muda de forma, não só de cor). Stack sem barras de nível.
+- Capítulos (desde 12/12/2026): 01 Introdução, 02 Sobre mim, 03 Projetos selecionados,
+  04 Trajetória profissional, 05 Stack tecnológica, 06 Contato (seções acham o capítulo
+  pelo id). Projetos num índice único, entregas primeiro; detalhes técnicos em `<details>`
+  nativo; status: em produção, concluído, em desenvolvimento, em validação (o marcador muda
+  de forma, não só de cor). Stack só com ferramentas, sem barras de nível.
+- Placeholders: texto que começa com `TODO` aparece só em desenvolvimento (`lib/todo.ts`);
+  `npm run check:publish` lista todos. Imagens de projeto: `public/projects/<slug>.webp`,
+  detectadas no build (`__PROJECT_IMAGES__`); currículo: `public/cv.pdf` (`__HAS_CV__`).
 - Fixações (sempre `position: sticky`, nunca `pin` do ScrollTrigger): o período da trajetória
   e, dentro da cena do Banrisul, o COBOL → Java tipográfico (TechShift). As duas só no desktop; não crie outras.
 - SplitText sempre com `revert()` (no fim da animação, quando o elemento muda de largura no

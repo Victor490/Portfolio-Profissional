@@ -154,10 +154,11 @@
   background: var(--color-tungsten);
 }
 
-/* Desktop: só a cena ativa fica totalmente iluminada */
+/* Desktop: só a cena ativa fica totalmente iluminada. As outras esmaecem só até
+   o limite do WCAG: com 0,75, até o texto cinza (#a3a3a3) mantém 4,8:1. */
 @media (width >= 64rem) {
   .scene {
-    opacity: 0.28;
+    opacity: 0.75;
     transition: opacity 700ms var(--ease-out-soft);
   }
   .scene[data-active] {

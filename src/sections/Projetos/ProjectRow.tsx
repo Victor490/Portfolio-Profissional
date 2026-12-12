@@ -41,7 +41,7 @@ export function ProjectRow({ project, index, total }: Props) {
       <p className="col-span-4 flex gap-4 text-caption text-silver tabular-nums md:col-span-8 lg:col-span-2">
         <span className="inline-flex">
           <Odometer value={number} />
-          <span aria-hidden="true" className="text-line">
+          <span aria-hidden="true" className="text-silver/80">
             /{String(total).padStart(2, '0')}
           </span>
         </span>

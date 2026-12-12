@@ -17,5 +17,6 @@
 .footer-last {
   font-weight: 300;
   font-stretch: 62%;
-  color: var(--color-line);
+  /* Sombra do nome, mas legível: 3,1:1 sobre o fundo (mínimo para texto grande) */
+  color: color-mix(in srgb, var(--color-silver) 57%, var(--color-obsidian));
 }
