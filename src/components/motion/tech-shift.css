@@ -1,0 +1,53 @@
+/* COBOL → Java em tipografia: o contraste do nome (leve/estreito × pesado/largo). */
+
+.shift-word {
+  display: block;
+  font-size: 30cqw;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.shift-from {
+  font-weight: 300;
+  font-stretch: 62%;
+  color: var(--color-silver);
+}
+.shift-to {
+  --wdth: 125;
+  font-weight: 900;
+  font-stretch: calc(var(--wdth) * 1%);
+  color: var(--color-paper);
+  clip-path: inset(-20% -4% -20% 0);
+}
+
+/* ---------- Desktop: palco fixo, a luz converte a palavra ---------- */
+
+.tech-shift-sweep {
+  height: 170svh;
+}
+.tech-shift-sticky {
+  top: calc(var(--spacing-header) + 18svh);
+}
+/* As duas palavras na mesma célula; sem GSAP fica o estado final (só o novo nome) */
+.tech-shift-sweep .shift-word {
+  grid-area: 1 / 1;
+}
+.tech-shift-sweep .shift-from {
+  clip-path: inset(-20% -4% -20% 100%);
+}
+
+/* Luz: uma linha vertical tungstênio que atravessa o palco (x via GSAP) */
+.shift-beam {
+  position: absolute;
+  inset: -8% 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.shift-beam > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  background: var(--color-tungsten);
+  box-shadow: 0 0 24px 2px color-mix(in oklab, var(--color-tungsten) 45%, transparent);
+}

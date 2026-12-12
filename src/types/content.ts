@@ -109,21 +109,10 @@ export type ExperienceRole = {
   period?: string
 }
 
-/** Trecho de código de exemplo (nunca código de cliente ou de sistema real). */
-export type CodeSample = {
-  /** Nome exibido (ex.: 'COBOL', 'Java') */
-  language: string
-  /** Usado no realce de sintaxe */
-  syntax: 'cobol' | 'java'
-  lines: string[]
-}
-
-/** Antes → depois, transformado com o scroll (capítulo 03) */
-export type CodeShowcase = {
-  /** Legenda obrigatória: deixa claro que é um exemplo ilustrativo */
-  caption: string
-  from: CodeSample
-  to: CodeSample
+/** Cliente atendido numa experiência (nome + o que foi feito) */
+export type Client = {
+  name: string
+  work: string
 }
 
 export type Experience = {
@@ -146,8 +135,10 @@ export type Experience = {
   responsibilities: string[]
   skills: string[]
   technologies: string[]
-  /** Exemplo de código ilustrando o desafio (opcional) */
-  showcase?: CodeShowcase
+  /** Transformação tecnológica em tipografia, ilustrando o desafio (ex.: COBOL → Java) */
+  shift?: { from: string; to: string }
+  /** Clientes atendidos (exibidos como lista na cena) */
+  clients?: Client[]
 }
 
 export type Trajectory = {

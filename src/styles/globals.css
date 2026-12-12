@@ -46,7 +46,7 @@
   --color-current: currentColor;
 
   --font-sans: 'Archivo', 'Archivo Fallback', ui-sans-serif, system-ui, sans-serif;
-  /* Mono do sistema (sem download): código, terminal, hashes e tags de stack */
+  /* Mono do sistema (sem download): terminal, hashes e tags de stack */
   --font-mono:
     ui-monospace, 'Cascadia Code', 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
@@ -69,8 +69,6 @@
   --text-body--line-height: 1.6;
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1.5;
-  --text-code: clamp(0.75rem, 0.68rem + 0.25vw, 0.875rem);
-  --text-code--line-height: 1.7;
   --text-tag: 0.9375rem;
   --text-tag--line-height: 1.3;
 

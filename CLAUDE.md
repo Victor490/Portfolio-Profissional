@@ -115,9 +115,9 @@ Buscar:
   toque. Numeração só onde o conteúdo é de fato uma sequência (capítulos, trajetória). Evite
   rótulos em caixa alta e uma palavra colorida no título.
 - **Camada "tech" (pedida pelo Victor em 12/12/2026).** A fonte mono (`--font-mono`, a do
-  sistema, sem download) é usada só onde o conteúdo é código ou imita uma ferramenta:
-  bloco COBOL→Java, linha de terminal no contato, hashes do grafo de commits, tags de
-  stack e o caminho no preview de projeto. Não a espalhe por legendas comuns. Grão e
+  sistema, sem download) é usada só onde o conteúdo imita uma ferramenta: linha de
+  terminal no contato, hashes do grafo de commits, tags de stack e o caminho no preview
+  de projeto. Nada de blocos de código no site (decisão do Victor). Não a espalhe por legendas comuns. Grão e
   grade de pontos são estáticos ou movidos só por `transform`.
 - Hierarquia clara: cada tela tem um único ponto focal.
 
@@ -149,11 +149,11 @@ A assinatura tipográfica é o eixo de largura da Archivo (`wdth-*`, `--wdth`): 
     em `lib/loadGsap.ts`). Para SplitText num hook, use `useDeferredGsap(…, { splitText: true })`.
     Não registre plugins em `lib/gsap.ts`: isso alonga a avaliação do chunk no celular.
   - Componentes de movimento reutilizáveis ficam em `components/motion/` (ScrambleText,
-    ScrollLitText, CobolToJava, TechMarquee, TerminalPrompt, Magnetic, Odometer, DotGrid).
+    ScrollLitText, TechShift, TechMarquee, TerminalPrompt, Magnetic, Odometer, DotGrid).
 - O conteúdo nunca nasce invisível esperando o JS. O estado inicial do CSS é o estado final; a
   animação parte dele (`gsap.from`), e sem JS tudo continua legível.
 - Fixações (sempre `position: sticky`, nunca `pin` do ScrollTrigger): o período da trajetória
-  e, dentro da cena do Banrisul, a janela COBOL→Java. As duas só no desktop; não crie outras.
+  e, dentro da cena do Banrisul, o COBOL → Java tipográfico (TechShift). As duas só no desktop; não crie outras.
 - SplitText sempre com `revert()` (no fim da animação, quando o elemento muda de largura no
   hover). Hoje: palavras do manifesto, linhas dos títulos de projeto, letras das tags.
   Stagger ≤ 60 ms e ≤ 8 itens, exceto onde o efeito é digitar ou acender texto.

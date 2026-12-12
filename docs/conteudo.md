@@ -90,11 +90,15 @@ preview: {
 
 Projetos com `confidential: true` nunca mostram a imagem, mesmo se ela for preenchida.
 
-### Exemplo de código da trajetória (COBOL → Java)
+### Destaques da trajetória
 
-Fica em `showcase`, na experiência do Banrisul (`src/content/trajectory.ts`). É um exemplo
-genérico escrito para o site, e a legenda diz isso. Se trocar o código, mantenha a regra:
-nada de código, nomes de sistemas ou regras de negócio reais.
+Em `src/content/trajectory.ts`, cada experiência aceita:
+
+- `shift: { from, to }`: a troca tipográfica fixada no desktop (hoje, COBOL → Java no
+  Banrisul). Palavras curtas, até ~6 caracteres.
+- `clients: [{ name, work }]`: lista "Clientes" na cena (hoje, DjSul e SulGas na Rote
+  Solution). Só clientes que autorizaram aparecer.
+- `technologies: []` vazio esconde a coluna "Tecnologias".
 
 ### Fotos
 

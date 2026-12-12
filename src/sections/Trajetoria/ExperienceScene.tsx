@@ -1,4 +1,4 @@
-import { CobolToJava } from '@/components/motion/CobolToJava'
+import { TechShift } from '@/components/motion/TechShift'
 import { cn } from '@/lib/cn'
 import type { Experience } from '@/types/content'
 
@@ -77,7 +77,26 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
         </div>
       )}
 
-      {exp.showcase && <CobolToJava showcase={exp.showcase} className="mt-12" />}
+      {exp.shift && <TechShift from={exp.shift.from} to={exp.shift.to} className="mt-12" />}
+
+      {exp.clients && exp.clients.length > 0 && (
+        <div className="mt-12">
+          <h4 className="text-caption text-silver">Clientes</h4>
+          <ul className="mt-3">
+            {exp.clients.map((client) => (
+              <li
+                key={client.name}
+                className="grid gap-1 border-t border-line py-5 md:grid-cols-2 md:items-baseline md:gap-8"
+              >
+                <span className="text-title font-bold text-paper" translate="no">
+                  {client.name}
+                </span>
+                <span className="max-w-[32ch] text-body text-silver">{client.work}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {details.length > 0 && (
         <dl className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">

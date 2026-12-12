@@ -52,41 +52,8 @@ export const trajectory = {
       ],
       skills: ['Modernização de legados', 'Integração contínua', 'Metodologias ágeis'],
       technologies: ['Java', 'COBOL', 'C#', 'JavaScript', 'Oracle', 'IBM DB2', 'Jenkins'],
-      // Exemplo genérico escrito para o site (soma com desconto). Não vem de nenhum
-      // sistema do banco: a legenda deixa isso explícito.
-      showcase: {
-        caption:
-          'Exemplo ilustrativo, escrito para este site. Não é código de nenhum sistema real.',
-        from: {
-          language: 'COBOL',
-          syntax: 'cobol',
-          lines: [
-            'CALCULAR-TOTAL.',
-            '    MOVE ZERO TO WS-TOTAL',
-            '    PERFORM VARYING WS-I FROM 1 BY 1',
-            '            UNTIL WS-I > WS-QTD',
-            '        ADD WS-VALOR(WS-I) TO WS-TOTAL',
-            '    END-PERFORM',
-            '    IF WS-TOTAL > WS-LIMITE',
-            '        MULTIPLY WS-FATOR BY WS-TOTAL',
-            '    END-IF.',
-          ],
-        },
-        to: {
-          language: 'Java',
-          syntax: 'java',
-          lines: [
-            'BigDecimal calcularTotal(List<BigDecimal> valores) {',
-            '    BigDecimal total = valores.stream()',
-            '        .reduce(BigDecimal.ZERO, BigDecimal::add);',
-            '    if (total.compareTo(limite) > 0) {',
-            '        total = total.multiply(fator);',
-            '    }',
-            '    return total;',
-            '}',
-          ],
-        },
-      },
+      // COBOL → Java em tipografia (sem código: nada de sistema real é mostrado)
+      shift: { from: 'COBOL', to: 'Java' },
     },
     {
       id: 'rote-solution',
@@ -102,7 +69,13 @@ export const trajectory = {
         'Integrações e inteligência artificial',
       ],
       skills: ['Automação de processos', 'RPA', 'Integrações', 'Inteligência artificial'],
-      technologies: ['UiPath'],
+      // Sem lista de tecnologias (decisão do Victor, 12/12/2026): os clientes dizem mais.
+      technologies: [],
+      // Informados pelo Victor em 12/12/2026, com autorização para exibir os nomes.
+      clients: [
+        { name: 'DjSul', work: 'Site, tráfego pago e atendimento por robô com IA' },
+        { name: 'SulGas', work: 'Tráfego pago e gerenciamento' },
+      ],
     },
   ],
 
