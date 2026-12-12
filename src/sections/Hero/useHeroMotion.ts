@@ -17,6 +17,9 @@ export function useHeroMotion(scope: RefObject<HTMLElement | null>): void {
 
     // A abertura em CSS termina em ~1,6 s; o scroll só assume depois disso
     // para não disputar as mesmas propriedades.
+    // fromTo + immediateRender: false em tudo: nenhuma leitura de getComputedStyle
+    // e nenhuma escrita antes do primeiro scroll (evita layout thrashing no load).
+    const still = { immediateRender: false }
     const exit = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -27,17 +30,22 @@ export function useHeroMotion(scope: RefObject<HTMLElement | null>): void {
       },
     })
     exit
-      .to(q('[data-portrait-parallax]'), { yPercent: 9 }, 0)
-      .to(q('[data-portrait-dimmer]'), { opacity: 0.78 }, 0)
-      .to(q('[data-scroll-cue]'), { opacity: 0, duration: 0.15 }, 0)
+      .fromTo(q('[data-portrait-parallax]'), { yPercent: 0 }, { yPercent: 9, ...still }, 0)
+      .fromTo(q('[data-portrait-dimmer]'), { opacity: 0 }, { opacity: 0.78, ...still }, 0)
+      .fromTo(q('[data-scroll-cue]'), { opacity: 1 }, { opacity: 0, duration: 0.15, ...still }, 0)
 
     // A cena inteira apaga: o texto acompanha a foto e some até a metade da saída,
     // antes de passar por baixo do header
-    gsap.to(q('[data-hero-content]'), {
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top top', end: '55% top', scrub: 0.4 },
-    })
+    gsap.fromTo(
+      q('[data-hero-content]'),
+      { opacity: 1 },
+      {
+        opacity: 0,
+        ease: 'none',
+        ...still,
+        scrollTrigger: { trigger: el, start: 'top top', end: '55% top', scrub: 0.4 },
+      },
+    )
 
     mm.add('(min-width: 48rem) and (pointer: fine)', () => {
       gsap
@@ -46,9 +54,14 @@ export function useHeroMotion(scope: RefObject<HTMLElement | null>): void {
           scrollTrigger: { trigger: el, start: 'top top', end: 'bottom 35%', scrub: 0.8 },
         })
         // A frase sai de cena antes de o sobrenome se alargar até ela
-        .to(q('[data-hero-statement]'), { opacity: 0, duration: 0.12 }, 0)
-        .to(q('[data-name-first]'), { '--wdth': 92 }, 0)
-        .to(q('[data-name-last]'), { '--wdth': 92 }, 0)
+        .fromTo(
+          q('[data-hero-statement]'),
+          { opacity: 1 },
+          { opacity: 0, duration: 0.12, ...still },
+          0,
+        )
+        .fromTo(q('[data-name-first]'), { '--wdth': 125 }, { '--wdth': 92, ...still }, 0)
+        .fromTo(q('[data-name-last]'), { '--wdth': 62 }, { '--wdth': 92, ...still }, 0)
 
       // Ponteiro: deslocamento sutil, com inércia
       const media = q('[data-portrait-parallax]')[0]

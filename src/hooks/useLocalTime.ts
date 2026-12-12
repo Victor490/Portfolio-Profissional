@@ -1,12 +1,22 @@
 import { useEffect, useState } from 'react'
 
-/** Hora local (HH:MM) num fuso, atualizada a cada minuto. */
-export function useLocalTime(timeZone: string): string {
-  const [time, setTime] = useState(() => format(timeZone))
+/** Ocupa o mesmo espaço da hora (dígitos tabulares) enquanto ela não é calculada. */
+export const TIME_PLACEHOLDER = '00:00'
+
+/**
+ * Hora local (HH:MM) num deslocamento fixo de UTC, atualizada a cada minuto.
+ *
+ * Sem `Intl.DateTimeFormat({ timeZone })`: carregar os dados de fuso custava ~60 ms
+ * de CPU (celular médio) e virava tarefa longa no carregamento. Retorna `null` no
+ * primeiro render (o componente reserva o espaço com TIME_PLACEHOLDER).
+ */
+export function useLocalTime(utcOffsetMinutes: number): string | null {
+  const [time, setTime] = useState<string | null>(null)
 
   useEffect(() => {
+    const tick = () => setTime(format(utcOffsetMinutes))
+    tick()
     let interval: number | undefined
-    const tick = () => setTime(format(timeZone))
     // Alinha a atualização à virada do minuto
     const timeout = window.setTimeout(
       () => {
@@ -19,15 +29,14 @@ export function useLocalTime(timeZone: string): string {
       window.clearTimeout(timeout)
       window.clearInterval(interval)
     }
-  }, [timeZone])
+  }, [utcOffsetMinutes])
 
   return time
 }
 
-function format(timeZone: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone,
-  }).format(new Date())
+function format(utcOffsetMinutes: number): string {
+  const d = new Date(Date.now() + utcOffsetMinutes * 60_000)
+  const hh = String(d.getUTCHours()).padStart(2, '0')
+  const mm = String(d.getUTCMinutes()).padStart(2, '0')
+  return `${hh}:${mm}`
 }

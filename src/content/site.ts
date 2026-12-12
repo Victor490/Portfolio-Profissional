@@ -10,7 +10,9 @@ export const site = {
   // Senioridade ("Senior") pendente de confirmação: ver `pending` no fim do arquivo.
   role: 'Senior Software Engineer & Entrepreneur',
   location: 'Porto Alegre, RS',
-  timeZone: 'America/Sao_Paulo',
+  // America/Sao_Paulo: UTC−3 fixo (o Brasil não tem horário de verão desde 2019).
+  // Deslocamento fixo em vez de Intl com timeZone, que custava ~60 ms no carregamento.
+  utcOffsetMinutes: -180,
   url: 'https://victorgabriel.dev', // TODO: domínio definitivo
 
   hero: {

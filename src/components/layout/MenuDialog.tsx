@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import type { Chapter } from '@/types/content'
 import { Monogram } from '@/components/ui/Monogram'
-import { useLocalTime } from '@/hooks/useLocalTime'
+import { TIME_PLACEHOLDER, useLocalTime } from '@/hooks/useLocalTime'
 import { cn } from '@/lib/cn'
 import { lockScroll, scrollToId, unlockScroll } from '@/lib/scroll'
 import { MenuButton } from './MenuButton'
@@ -13,7 +13,7 @@ type Props = {
   chapters: Chapter[]
   activeId: string
   location: string
-  timeZone: string
+  utcOffsetMinutes: number
   /** Elemento que recebe o foco ao fechar (o Safari não foca botões no clique) */
   returnFocusRef?: RefObject<HTMLElement | null>
 }
@@ -37,14 +37,14 @@ export function MenuDialog({
   chapters,
   activeId,
   location,
-  timeZone,
+  utcOffsetMinutes,
   returnFocusRef,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const curtainRef = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>('closed')
   const pendingTarget = useRef<string | null>(null)
-  const time = useLocalTime(timeZone)
+  const time = useLocalTime(utcOffsetMinutes)
 
   // Abrir / fechar com animação
   useEffect(() => {
@@ -171,7 +171,7 @@ export function MenuDialog({
           <span>{location}</span>
           <span>
             <span className="sr-only">Hora local: </span>
-            {time}
+            <span className={time ? undefined : 'invisible'}>{time ?? TIME_PLACEHOLDER}</span>
           </span>
         </div>
       </div>

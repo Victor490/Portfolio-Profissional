@@ -19,27 +19,31 @@ type Props = {
 export function ChapterOpening({ chapter, titleId }: Props) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useDeferredGsap(ref, ({ gsap }, el) => {
-    const q = gsap.utils.selector(el)
-    gsap
-      .timeline({
-        defaults: { ease: 'expo.out' },
-        scrollTrigger: { trigger: el, start: 'top 78%', once: true },
-      })
-      .from(q('[data-opening-line]'), { scaleX: 0, duration: 1.4 }, 0)
-      .fromTo(
-        q('[data-opening-light]'),
-        { xPercent: -100, opacity: 1 },
-        { xPercent: 900, opacity: 0, duration: 1.6, ease: 'power2.inOut' },
-        0,
-      )
-      .from(q('[data-opening-number]'), { opacity: 0, duration: 0.8 }, 0.25)
-      .from(
-        q('[data-opening-title]'),
-        { clipPath: 'inset(-20% 100% -20% 0%)', '--wdth': 62, duration: 1.2 },
-        0.3,
-      )
-  })
+  useDeferredGsap(
+    ref,
+    ({ gsap }, el) => {
+      const q = gsap.utils.selector(el)
+      gsap
+        .timeline({
+          defaults: { ease: 'expo.out' },
+          scrollTrigger: { trigger: el, start: 'top 78%', once: true },
+        })
+        .from(q('[data-opening-line]'), { scaleX: 0, duration: 1.4 }, 0)
+        .fromTo(
+          q('[data-opening-light]'),
+          { xPercent: -100, opacity: 1 },
+          { xPercent: 900, opacity: 0, duration: 1.6, ease: 'power2.inOut' },
+          0,
+        )
+        .from(q('[data-opening-number]'), { opacity: 0, duration: 0.8 }, 0.25)
+        .from(
+          q('[data-opening-title]'),
+          { clipPath: 'inset(-20% 100% -20% 0%)', '--wdth': 62, duration: 1.2 },
+          0.3,
+        )
+    },
+    { lazy: true },
+  )
 
   return (
     <div ref={ref}>

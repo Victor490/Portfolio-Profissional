@@ -83,7 +83,7 @@ export type SiteContent = {
   role: string
   location: string
   /** Fuso para o relógio local exibido no site */
-  timeZone: string
+  utcOffsetMinutes: number
   url: string
   hero: {
     /** Frase de posicionamento — RASCUNHO até confirmação */

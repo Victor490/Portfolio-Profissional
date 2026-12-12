@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react'
 import { site } from '@/content/site'
 import { Monogram } from '@/components/ui/Monogram'
 import { useActiveChapter } from '@/hooks/useActiveChapter'
-import { useLocalTime } from '@/hooks/useLocalTime'
+import { TIME_PLACEHOLDER, useLocalTime } from '@/hooks/useLocalTime'
 import { scrollToId } from '@/lib/scroll'
 import { MenuButton } from './MenuButton'
 import { MenuDialog } from './MenuDialog'
@@ -19,7 +19,7 @@ export function Header() {
   const openerRef = useRef<HTMLButtonElement>(null)
   const activeId = useActiveChapter(site.chapters[0]?.id ?? '')
   const active = site.chapters.find((c) => c.id === activeId)
-  const time = useLocalTime(site.timeZone)
+  const time = useLocalTime(site.utcOffsetMinutes)
 
   // O <dialog> devolve o foco ao botão de origem ao fechar
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -52,7 +52,8 @@ export function Header() {
 
           <div className="flex items-center gap-6">
             <p className="hidden text-caption text-silver lg:block">
-              {site.location.split(',')[0]} <span className="text-paper">{time}</span>
+              {site.location.split(',')[0]}{' '}
+              <span className={time ? 'text-paper' : 'invisible'}>{time ?? TIME_PLACEHOLDER}</span>
             </p>
             <MenuButton
               ref={openerRef}
@@ -73,7 +74,7 @@ export function Header() {
         chapters={site.chapters}
         activeId={activeId}
         location={site.location}
-        timeZone={site.timeZone}
+        utcOffsetMinutes={site.utcOffsetMinutes}
         returnFocusRef={openerRef}
       />
     </>
