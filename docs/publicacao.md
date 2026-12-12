@@ -53,3 +53,12 @@ para produção.
 - Rode o PageSpeed Insights (pagespeed.web.dev) na URL pública e compare com o relatório
   de desempenho local (`docs/desempenho.md`).
 - Cadastre o domínio no Google Search Console e envie o `sitemap.xml`.
+
+## Produção (desde 12/12/2026)
+
+- Projeto Vercel: `victor-gabriel-portfolio` (deploy pela CLI: `npx vercel deploy --prod`).
+- Endereço público: https://victor-gabriel.vercel.app (`profile.url`). O alias foi atribuído
+  manualmente; depois de cada deploy de produção, rode
+  `npx vercel alias set <url-do-deploy> victor-gabriel.vercel.app`, ou adicione o domínio
+  ao projeto no painel da Vercel para que ele acompanhe a produção sozinho.
+- Ao trocar para um domínio próprio, atualize `profile.url` e faça um novo deploy.

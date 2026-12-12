@@ -11,7 +11,7 @@ export const profile = {
   utcOffsetMinutes: -180,
   // Domínio definitivo, sem barra final. Enquanto vazio, canonical, og:url, og:image e
   // sitemap não são gerados (ver docs/publicacao.md).
-  url: '',
+  url: 'https://victor-gabriel.vercel.app',
   description:
     'Victor Gabriel, engenheiro de software e empreendedor em Porto Alegre. Engenharia de software, automação e visão de negócio.',
 
