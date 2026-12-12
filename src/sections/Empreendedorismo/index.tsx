@@ -27,7 +27,7 @@ export function Empreendedorismo() {
       id={chapter.id}
       data-chapter
       aria-labelledby={titleId}
-      className="business-scene relative isolate pt-chapter pb-chapter outline-none"
+      className="business-scene relative isolate overflow-x-clip pt-chapter pb-chapter outline-none"
     >
       <div
         aria-hidden="true"

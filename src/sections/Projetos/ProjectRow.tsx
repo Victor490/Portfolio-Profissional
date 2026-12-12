@@ -5,7 +5,7 @@ type Props = {
   project: Project
   index: number
   total: number
-  onOpen: (slug: string) => void
+  onOpen: (slug: string, opener?: HTMLElement) => void
 }
 
 /**
@@ -74,7 +74,7 @@ export function ProjectRow({ project, index, total, onOpen }: Props) {
         <div className="col-span-4 md:col-span-8 lg:col-span-2 lg:justify-self-end">
           <button
             type="button"
-            onClick={() => onOpen(project.slug)}
+            onClick={(event) => onOpen(project.slug, event.currentTarget)}
             aria-describedby={titleId}
             className="project-row-open text-link"
           >

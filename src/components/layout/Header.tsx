@@ -53,7 +53,9 @@ export function Header() {
           <div className="flex items-center gap-6">
             <p className="hidden text-caption text-silver lg:block">
               {site.location.split(',')[0]}{' '}
-              <span className={time ? 'text-paper' : 'invisible'}>{time ?? TIME_PLACEHOLDER}</span>
+              <span data-clock className={time ? 'text-paper' : 'invisible'}>
+                {time ?? TIME_PLACEHOLDER}
+              </span>
             </p>
             <MenuButton
               ref={openerRef}

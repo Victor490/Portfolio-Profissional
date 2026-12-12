@@ -8,7 +8,7 @@ type Props = {
   project: Project
   index: number
   total: number
-  onOpen: (slug: string) => void
+  onOpen: (slug: string, opener?: HTMLElement) => void
 }
 
 /**
@@ -40,7 +40,7 @@ export function ProjectItem({ project, index, total, onOpen }: Props) {
         {caseStudy ? (
           <button
             type="button"
-            onClick={() => onOpen(project.slug)}
+            onClick={(event) => onOpen(project.slug, event.currentTarget)}
             aria-label={`Abrir o estudo de caso de ${project.title}`}
             className="group block w-full cursor-pointer text-left"
           >
@@ -92,7 +92,11 @@ export function ProjectItem({ project, index, total, onOpen }: Props) {
         {(caseStudy || project.links?.live) && (
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
             {caseStudy && (
-              <button type="button" onClick={() => onOpen(project.slug)} className="text-link">
+              <button
+                type="button"
+                onClick={(event) => onOpen(project.slug, event.currentTarget)}
+                className="text-link"
+              >
                 Ver estudo de caso
               </button>
             )}

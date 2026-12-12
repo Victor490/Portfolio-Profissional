@@ -35,3 +35,5 @@ dist-ssr
 # Env
 .env*
 !.env.example
+test-results/
+playwright-report/

@@ -21,8 +21,9 @@ export function Projetos() {
   const returnTo = useRef<HTMLElement | null>(null)
   useProjetosMotion(ref)
 
-  const open = useCallback((slug: string) => {
-    returnTo.current = document.activeElement as HTMLElement | null
+  const open = useCallback((slug: string, opener?: HTMLElement) => {
+    // O Safari não foca botões no clique: o botão de origem vem explícito
+    returnTo.current = opener ?? (document.activeElement as HTMLElement | null)
     setShownSlug(slug)
     setOpenSlug(slug)
     history.replaceState(null, '', `#${caseHash(slug)}`)
