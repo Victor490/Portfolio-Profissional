@@ -8,7 +8,7 @@ export const contact = {
   statement: { lead: 'Grandes soluções começam com uma', key: 'conversa.' },
   terminal: { prompt: 'victor@portoalegre:~$', command: 'contato' },
   email: '',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/victor-gabriel-8939401b3/',
   // Conta verificada: é a dona dos repositórios do Victor (gh auth, 12/12/2026)
   github: 'https://github.com/Victor490',
   instagram: '',

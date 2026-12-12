@@ -45,6 +45,6 @@ export const pending = [
   // Contato
   {
     field: 'contact',
-    note: 'E-mail profissional, LinkedIn, Instagram e PDF do currículo (hoje só o GitHub aparece).',
+    note: 'E-mail profissional, Instagram e PDF do currículo (hoje aparecem LinkedIn e GitHub).',
   },
 ] satisfies PendingItem[]
