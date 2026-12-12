@@ -1,6 +1,7 @@
 import { openPage } from './helpers.ts'
 import { expect, test } from '@playwright/test'
 import { chapters } from '../../src/content/chapters.ts'
+import { contact } from '../../src/content/contact.ts'
 import { profile } from '../../src/content/profile.ts'
 
 // Os testes rodam sem os tipos do DOM: o código de página vai como string em evaluate().
@@ -128,4 +129,28 @@ test('metadados de SEO vêm do conteúdo e respeitam o domínio', async ({ page 
   ]) {
     expect((await page.request.get(asset)).status(), asset).toBe(200)
   }
+})
+
+test('texto duplicado só para efeito visual fica fora da árvore de acessibilidade', async ({
+  page,
+}) => {
+  await openPage(page, '/')
+  // Capítulos fora da tela usam content-visibility; aqui todos precisam existir
+  await page.addStyleTag({ content: '[data-chapter]{content-visibility:visible!important}' })
+  const tree = await page.locator('body').ariaSnapshot()
+  // A frase do hero (camada animada + texto real) é lida uma única vez
+  expect(tree.split(profile.hero.statement).length - 1).toBe(1)
+  // As fitas do odômetro (0–9) nunca são lidas
+  expect(tree).not.toContain('0123456789')
+})
+
+test('JSON-LD Person com nome, cargo, cidade e perfis', async ({ page }) => {
+  await openPage(page, '/')
+  const raw = await page.locator('script[type="application/ld+json"]').textContent()
+  const person = JSON.parse(raw ?? '{}')
+  expect(person['@type']).toBe('Person')
+  expect(person.name).toBe(`${profile.name.first} ${profile.name.last}`)
+  expect(person.jobTitle).toBe(profile.role)
+  expect(person.address.addressLocality).toBe('Porto Alegre')
+  expect(person.sameAs).toEqual(expect.arrayContaining([contact.linkedin, contact.github]))
 })
