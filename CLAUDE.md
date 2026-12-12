@@ -56,7 +56,7 @@ npm run build        # typecheck + build de produção
 npm run preview      # serve o build
 npm run check        # typecheck + lint + format:check (rode antes de concluir qualquer tarefa)
 npm run format       # Prettier
-npm run test:e2e     # Playwright (mobile iOS, mobile Android, desktop)
+npm run test:e2e     # Playwright (iPhone, Android, tablet, desktop)
 npm run test:visual  # só os testes marcados com @visual
 ```
 
@@ -70,7 +70,7 @@ src/
     ui/           Primitivos visuais reutilizáveis (Button, Link, Tag...)
     layout/       Estrutura (Header, Footer, Container, Grid)
     motion/       Componentes de animação reutilizáveis (Reveal, SplitText, Marquee...)
-  content/        Todo o texto e os dados do site (site.ts). Fonte única de conteúdo.
+  content/        Todo o texto e os dados do site, um arquivo por assunto (site.ts agrega).
   hooks/          Hooks genéricos (useMediaQuery, usePrefersReducedMotion...)
   lib/            Utilitários e libs sob demanda (loadGsap.ts, gsap.ts, motion.ts, cn.ts)
   styles/         globals.css com os tokens do Tailwind (@theme)
@@ -166,6 +166,9 @@ Meça em um celular médio (Moto G Power) com 4G lento:
   e `fetchpriority="high"` só na imagem do LCP.
 - Vídeos curtos, sem áudio, em `muted playsinline`, com `poster`, ≤ 2 MB, e sem autoplay em
   economia de dados.
+- Capítulos depois do Hero usam `content-visibility: auto` (o layout da página inteira
+  custava ~160 ms). Saltos de rolagem passam por `scrollToId` (`lib/scroll.ts`), que mede os
+  capítulos até o destino antes (`lib/chapterLayout.ts`). Relatório: `docs/desempenho.md`.
 - Fontes auto-hospedadas em `public/fonts` (woff2, com subset latin), com
   `font-display: swap` e preload apenas da fonte de display. Google Fonts via CDN não é usado.
 
@@ -184,9 +187,12 @@ Meça em um celular médio (Moto G Power) com 4G lento:
 
 ## SEO
 
-- Metadados, Open Graph e JSON-LD (`Person`) ficam no `index.html`. Ao definir o domínio,
-  atualize `canonical`, `og:url`, `og:image`, o `robots.txt` e `site.url` em `content/site.ts`.
-- A imagem OG fica em `public/og/` (1200×630, JPG ≤ 300 kB), criada no estilo do site.
+- Metadados (title, description, Open Graph, Twitter Cards, JSON-LD `Person`) são gerados do
+  conteúdo por `scripts/vite-plugin-seo.ts`. Não escreva meta tags no `index.html`.
+- `canonical`, `og:url`, `og:image`, `sitemap.xml` e a linha `Sitemap:` do `robots.txt` só
+  existem com `profile.url` preenchido. Nunca use domínio provisório.
+- Imagem OG (`public/og/og-image.jpg`, 1200×630) e ícones são gerados por
+  `node scripts/make-assets.mjs` (rode de novo se nome, cargo ou cidade mudarem).
 - Se surgirem páginas internas (estudos de caso), avalie pré-renderização (SSG) antes de lançar.
 
 ## Skills instaladas (escopo do projeto, `.claude/skills/`)

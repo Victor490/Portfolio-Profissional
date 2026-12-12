@@ -5,7 +5,7 @@
   inset: 0 0 -1.5rem;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgb(8 8 8 / 0.97), rgb(8 8 8 / 0.88) 62%, transparent);
+  background: linear-gradient(to bottom, var(--color-obsidian) 68%, transparent);
 }
 
 /* Header: aparece logo depois do nome começar a ser exposto (sem bloquear) */

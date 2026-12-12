@@ -1,0 +1,101 @@
+# Onde alterar cada informação
+
+Todo o texto do site fica em `src/content/`, um arquivo por assunto. Nenhum componente tem
+texto fixo. Depois de editar, rode `npm run dev` para ver a mudança e `npm run check` para
+validar.
+
+Regra geral: **campo vazio não aparece.** Um link com `''`, uma lista vazia ou uma imagem
+`undefined` simplesmente somem do site, sem deixar botão quebrado ou espaço vazio.
+
+| O que mudar                                   | Arquivo                       | Campo                                                |
+| --------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
+| Nome, cargo, cidade, descrição (SEO)          | `src/content/profile.ts`      | `name`, `role`, `location`, `description`            |
+| Frase do Hero                                 | `src/content/profile.ts`      | `hero.statement`                                     |
+| Domínio do site                               | `src/content/profile.ts`      | `url` (ex.: `'https://victorgabriel.com.br'`)        |
+| Retrato principal                             | `src/content/profile.ts`      | `portrait.src`                                       |
+| Capítulo 02: texto, manifesto, ficha, frentes | `src/content/presentation.ts` | todos                                                |
+| Segunda foto (capítulo 02)                    | `src/content/presentation.ts` | `portrait.src`                                       |
+| Experiências profissionais                    | `src/content/trajectory.ts`   | `experiences`                                        |
+| Frase final da trajetória                     | `src/content/trajectory.ts`   | `closing`                                            |
+| Projetos                                      | `src/content/projects.ts`     | um objeto por projeto                                |
+| Rote Solution e serviços                      | `src/content/business.ts`     | `statement`, `intro`, `services`, `url`, `role`      |
+| Competências                                  | `src/content/capabilities.ts` | `items` de cada área                                 |
+| Contato e currículo                           | `src/content/contact.ts`      | `email`, `linkedin`, `github`, `instagram`, `resume` |
+| Pendências de publicação                      | `src/content/pending.ts`      | remova o item ao confirmar                           |
+| Nomes e ordem dos capítulos                   | `src/content/chapters.ts`     | `chapters`                                           |
+
+## Receitas
+
+### Adicionar uma experiência
+
+Em `src/content/trajectory.ts`, acrescente um objeto à lista `experiences`, na ordem
+cronológica. O projetor do desktop, o trilho de etapas e a versão do celular se ajustam
+sozinhos.
+
+```ts
+{
+  id: 'empresa-x',                       // sem espaços nem acentos; vira a âncora #exp-empresa-x
+  company: 'Empresa X',
+  area: 'Desenvolvimento de sistemas',
+  roles: [{ title: 'Desenvolvedor', period: 'jan. 2025 — atual' }],
+  period: { display: '2025', detail: 'Desde janeiro de 2025' }, // display: até ~6 caracteres
+  summary: 'Uma ou duas frases sobre o que você fez.',
+  challenge: 'Opcional: o grande desafio, em uma frase.',
+  responsibilities: ['…'],
+  skills: ['…'],
+  technologies: ['…'],
+},
+```
+
+### Adicionar ou completar um projeto
+
+Em `src/content/projects.ts`. O mínimo é `slug`, `title`, `kind`, `summary` e `stack`.
+
+- `context`, `problem`, `solution`, `role` e `results` preenchem o **estudo de caso**. Sem
+  nenhum deles, o botão "Ver estudo de caso" não aparece.
+- `status`: `'no-ar'`, `'em-desenvolvimento'` ou `'uso-interno'`.
+- `links.live` e `links.repo`: só URLs verificadas.
+- `confidential: true` esconde imagens e links e mostra "Projeto sob confidencialidade".
+- `results`: só números comprovados e autorizados.
+
+**Imagens.** Um projeto sem `cover` aparece como linha do índice editorial (o título em
+grande). Ao receber uma captura real, ele passa sozinho para a galeria com capa:
+
+1. Salve a captura em `public/projects/<slug>/capa.jpg` (16:10, ≥ 1600×1000). Se puder,
+   gere também `capa.avif` e `capa.webp`.
+2. No projeto:
+   ```ts
+   cover: {
+     src: { avif: '/projects/<slug>/capa.avif', fallback: '/projects/<slug>/capa.jpg' },
+     width: 1600, height: 1000,
+     alt: 'O que a imagem mostra, em uma frase',
+   },
+   gallery: [ /* mais capturas, no mesmo formato (aparecem no estudo de caso) */ ],
+   ```
+
+Nunca use mockups como se fossem o produto real, nem capturas com dados de clientes.
+
+### Fotos
+
+Coloque os arquivos em `public/portrait/` e preencha `portrait.src` (o próprio arquivo
+explica o formato). Retrato do Hero: vertical, ≥ 1600×2000. Segunda foto: 4:5,
+≥ 1200×1500. `focus` ajusta o enquadramento (porcentagem x/y) e `treatment` o tratamento
+(`'mono'`, `'warm-mono'` ou `'color'`).
+
+### Contato e currículo
+
+Em `src/content/contact.ts`, preencha só o que existir. O PDF do currículo vai em
+`public/cv/` (ex.: `resume: '/cv/victor-gabriel.pdf'`). Cada canal preenchido vira uma
+linha no capítulo 07. Os perfis (LinkedIn, GitHub, Instagram) também entram no `sameAs`
+do JSON-LD.
+
+## Depois de mudar nome, cargo ou cidade
+
+A imagem de compartilhamento (`public/og/og-image.jpg`) e os ícones são gerados a partir
+do conteúdo. Gere de novo com:
+
+```bash
+node scripts/make-assets.mjs
+```
+
+Os metadados (título, descrição, Open Graph, JSON-LD) se atualizam sozinhos no build.

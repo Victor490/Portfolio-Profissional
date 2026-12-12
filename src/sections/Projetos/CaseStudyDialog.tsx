@@ -69,7 +69,10 @@ export function CaseStudyDialog({ project, open, onClose, onClosed }: Props) {
                 <p className="mt-4 text-caption text-silver">{STATUS_LABEL[project.status]}</p>
               )}
 
-              <ProjectCover project={project} className="mt-10" />
+              {/* Só com captura real: no estudo de caso, um placeholder não acrescenta nada */}
+              {project.cover && !project.confidential && (
+                <ProjectCover project={project} className="mt-10" />
+              )}
 
               <dl className="mt-12 flex flex-col">
                 {caseSections(project).map((s) => (
