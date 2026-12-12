@@ -17,7 +17,7 @@ export const profile = {
 
   hero: {
     // Frase da primeira tela (edite aqui). Sugerida pelo Victor em 12/12/2026.
-    statement: 'Automatizo rotinas contábeis e fiscais e modernizo sistemas legados.',
+    statement: 'Automatizo as rotinas repetitivas da sua empresa e modernizo sua presença digital.',
     cta: { label: 'Falar comigo', target: 'contato' },
   },
 
