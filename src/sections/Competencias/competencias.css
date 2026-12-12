@@ -32,8 +32,15 @@
   transition:
     text-decoration-color var(--dur-micro) ease-out,
     font-stretch var(--dur-ui) var(--ease-expo);
-  /* Alvo de toque confortável sem mudar o desenho */
+  /* Alvo de toque confortável sem mudar o desenho: a área sensível (::after)
+     passa de 44 px de altura, invadindo só o espaço entre as linhas */
   padding-block: 0.15rem;
+  position: relative;
+}
+.cap-item::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - 2.75rem) / 2)) -0.3rem;
 }
 @media (hover: hover) {
   .cap-item:hover {
