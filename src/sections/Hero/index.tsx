@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 import { site } from '@/content/site'
+import { DotGrid } from '@/components/motion/DotGrid'
+import { ScrambleText } from '@/components/motion/ScrambleText'
 import { HeroName } from './HeroName'
 import { Portrait } from './Portrait'
 import { ScrollCue } from './ScrollCue'
@@ -26,6 +28,9 @@ export function Hero() {
       aria-label="Início"
       className="hero relative isolate h-svh min-h-[40rem] overflow-hidden lg:min-h-[45rem]"
     >
+      {/* Grade de pontos atrás do retrato: aparece na área livre (esquerda / base) */}
+      <DotGrid className="hero-fade absolute inset-0" />
+
       <Portrait
         portrait={site.portrait}
         className="absolute inset-x-0 top-0 h-[74%] md:inset-y-0 md:left-[42%] md:h-auto lg:left-[47%]"
@@ -43,7 +48,10 @@ export function Hero() {
             data-hero-statement
             className="hero-fade mt-5 flex max-w-[34ch] flex-col gap-2 md:mt-8 lg:absolute lg:bottom-[0.4cqw] lg:left-[60cqw] lg:mt-0 lg:max-w-[min(25rem,36cqw)]"
           >
-            <p className="text-lead text-paper">{site.hero.statement}</p>
+            <p className="text-lead text-paper">
+              {/* Decodifica junto com o fade-in da frase (950 ms, hero.css) */}
+              <ScrambleText text={site.hero.statement} notBefore={950} duration={1.4} />
+            </p>
             <p className="text-caption text-silver">
               <span lang="en" className="block text-paper/90">
                 {site.role}

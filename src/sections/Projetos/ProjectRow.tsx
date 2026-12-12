@@ -1,5 +1,7 @@
 import type { Project } from '@/types/content'
+import { Odometer } from '@/components/motion/Odometer'
 import { hasCaseStudy, STATUS_LABEL } from './projectDetails'
+import { StackTags } from './StackTags'
 
 type Props = {
   project: Project
@@ -21,6 +23,7 @@ export function ProjectRow({ project, index, total, onOpen }: Props) {
   return (
     <article
       data-project
+      data-slug={project.slug}
       data-row
       aria-labelledby={titleId}
       className="project-row group relative grid-page gap-y-5 py-10 md:py-14"
@@ -28,8 +31,8 @@ export function ProjectRow({ project, index, total, onOpen }: Props) {
       <span aria-hidden="true" data-project-rule className="project-rule" />
 
       <p className="col-span-4 flex gap-4 text-caption text-silver tabular-nums md:col-span-8 lg:col-span-2">
-        <span>
-          {number}
+        <span className="inline-flex">
+          <Odometer value={number} />
           <span aria-hidden="true" className="text-line">
             /{String(total).padStart(2, '0')}
           </span>
@@ -62,12 +65,7 @@ export function ProjectRow({ project, index, total, onOpen }: Props) {
         {project.confidential && (
           <p className="text-caption text-paper">Projeto sob confidencialidade</p>
         )}
-        {project.stack.length > 0 && (
-          <p className="text-caption text-silver">
-            <span className="sr-only">Tecnologias: </span>
-            {project.stack.join(', ')}
-          </p>
-        )}
+        <StackTags items={project.stack} className="mt-1" />
       </div>
 
       {caseStudy && (

@@ -1,3 +1,4 @@
+import { CobolToJava } from '@/components/motion/CobolToJava'
 import { cn } from '@/lib/cn'
 import type { Experience } from '@/types/content'
 
@@ -75,6 +76,8 @@ export function ExperienceScene({ experience: exp, index, active }: Props) {
           </p>
         </div>
       )}
+
+      {exp.showcase && <CobolToJava showcase={exp.showcase} className="mt-12" />}
 
       {details.length > 0 && (
         <dl className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">

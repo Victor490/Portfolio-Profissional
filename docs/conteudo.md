@@ -75,6 +75,27 @@ grande). Ao receber uma captura real, ele passa sozinho para a galeria com capa:
 
 Nunca use mockups como se fossem o produto real, nem capturas com dados de clientes.
 
+**Preview que segue o cursor (desktop).** Ao passar o mouse sobre o título de um projeto,
+aparece um cartão. Sem imagem, ele é tipográfico (`~/projetos/<slug>` + categoria). Para
+mostrar uma captura, salve-a em `public/projects/<slug>/preview.jpg` (16:10, cerca de
+640×400) e preencha no projeto:
+
+```ts
+preview: {
+  src: { fallback: '/projects/<slug>/preview.jpg' },
+  width: 640, height: 400,
+  alt: '',
+},
+```
+
+Projetos com `confidential: true` nunca mostram a imagem, mesmo se ela for preenchida.
+
+### Exemplo de código da trajetória (COBOL → Java)
+
+Fica em `showcase`, na experiência do Banrisul (`src/content/trajectory.ts`). É um exemplo
+genérico escrito para o site, e a legenda diz isso. Se trocar o código, mantenha a regra:
+nada de código, nomes de sistemas ou regras de negócio reais.
+
 ### Fotos
 
 Coloque os arquivos em `public/portrait/` e preencha `portrait.src` (o próprio arquivo
@@ -83,6 +104,9 @@ explica o formato). Retrato do Hero: vertical, ≥ 1600×2000. Segunda foto: 4:5
 (`'mono'`, `'warm-mono'` ou `'color'`).
 
 ### Contato e currículo
+
+A linha de terminal acima da frase (`terminal.prompt` e `terminal.command`) é decorativa.
+Com o e-mail preenchido, o comando ganha `--email` sozinho.
 
 Em `src/content/contact.ts`, preencha só o que existir. O PDF do currículo vai em
 `public/cv/` (ex.: `resume: '/cv/victor-gabriel.pdf'`). Cada canal preenchido vira uma

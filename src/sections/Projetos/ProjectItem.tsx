@@ -1,8 +1,10 @@
 import type { Project } from '@/types/content'
+import { Odometer } from '@/components/motion/Odometer'
 import { cn } from '@/lib/cn'
 import { ProjectCover } from './ProjectCover'
 import { ProjectRow } from './ProjectRow'
 import { hasCaseStudy, STATUS_LABEL } from './projectDetails'
+import { StackTags } from './StackTags'
 
 type Props = {
   project: Project
@@ -28,6 +30,7 @@ export function ProjectItem({ project, index, total, onOpen }: Props) {
   return (
     <article
       data-project
+      data-slug={project.slug}
       aria-labelledby={titleId}
       className="grid-page items-end gap-y-8 py-[clamp(2.5rem,7vh,5rem)]"
     >
@@ -58,8 +61,8 @@ export function ProjectItem({ project, index, total, onOpen }: Props) {
         )}
       >
         <p className="flex gap-4 text-caption text-silver tabular-nums">
-          <span>
-            {number}
+          <span className="inline-flex">
+            <Odometer value={number} />
             <span aria-hidden="true" className="text-line">
               /{String(total).padStart(2, '0')}
             </span>
@@ -82,12 +85,7 @@ export function ProjectItem({ project, index, total, onOpen }: Props) {
           </p>
         )}
 
-        {project.stack.length > 0 && (
-          <p className="mt-5 text-caption text-silver">
-            <span className="sr-only">Tecnologias: </span>
-            {project.stack.join(', ')}
-          </p>
-        )}
+        <StackTags items={project.stack} className="mt-5" />
 
         {(caseStudy || project.links?.live) && (
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">

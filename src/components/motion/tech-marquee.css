@@ -1,0 +1,30 @@
+.marquee {
+  border-block: 1px solid var(--color-line);
+  padding-block: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  font-size: var(--text-statement);
+  line-height: 1;
+  letter-spacing: var(--text-statement--letter-spacing);
+  font-weight: 800;
+  font-stretch: 112%;
+  color: var(--color-paper);
+  white-space: nowrap;
+}
+/* Separador: barra fina, cor de linha (não compete com o texto) */
+.marquee-item::after {
+  content: '/';
+  margin-inline: 0.45em;
+  font-weight: 200;
+  font-stretch: 62%;
+  color: var(--color-line);
+}
+/* Itens alternados mais leves: ritmo de leitura, como o nome no hero */
+.marquee-item:nth-child(even) {
+  font-weight: 300;
+  font-stretch: 72%;
+  color: var(--color-silver);
+}

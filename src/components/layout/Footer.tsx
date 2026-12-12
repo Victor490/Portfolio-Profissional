@@ -1,4 +1,5 @@
 import { site } from '@/content/site'
+import { Magnetic } from '@/components/motion/Magnetic'
 import { scrollToId } from '@/lib/scroll'
 import './footer.css'
 
@@ -23,16 +24,18 @@ export function Footer() {
           © {YEAR} {site.name.first} {site.name.last}
         </p>
         <p>{site.location}</p>
-        <a
-          href="#inicio"
-          onClick={(event) => {
-            event.preventDefault()
-            scrollToId('inicio')
-          }}
-          className="text-link self-start text-caption md:self-auto"
-        >
-          Voltar ao início
-        </a>
+        <Magnetic className="self-start md:self-auto">
+          <a
+            href="#inicio"
+            onClick={(event) => {
+              event.preventDefault()
+              scrollToId('inicio')
+            }}
+            className="text-link text-caption"
+          >
+            Voltar ao início
+          </a>
+        </Magnetic>
       </div>
     </footer>
   )

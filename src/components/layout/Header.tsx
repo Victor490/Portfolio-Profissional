@@ -1,18 +1,21 @@
 import { useCallback, useRef, useState } from 'react'
 import { site } from '@/content/site'
+import { ScrambleText } from '@/components/motion/ScrambleText'
 import { Monogram } from '@/components/ui/Monogram'
 import { useActiveChapter } from '@/hooks/useActiveChapter'
 import { TIME_PLACEHOLDER, useLocalTime } from '@/hooks/useLocalTime'
 import { scrollToId } from '@/lib/scroll'
 import { MenuButton } from './MenuButton'
 import { MenuDialog } from './MenuDialog'
+import { ScrollProgress } from './ScrollProgress'
 import './header.css'
 
 const MENU_ID = 'indice'
 
 /**
- * Header fixo e discreto: monograma, capítulo atual (≥ md), hora local (≥ lg) e índice.
- * O capítulo atual troca com uma máscara lateral — a mesma linguagem do nome.
+ * Header fixo e discreto: monograma, capítulo atual (≥ md), hora local (≥ lg), índice e
+ * a linha de progresso de leitura na base. O número do capítulo se decodifica ao trocar
+ * (ScrambleText); o título troca com uma máscara lateral, a mesma linguagem do nome.
  */
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -43,7 +46,13 @@ export function Header() {
           {active && (
             <p className="mr-auto hidden items-baseline gap-3 text-[0.875rem] md:flex">
               <span className="sr-only">Capítulo atual: </span>
-              <span className="text-silver">{active.number}</span>
+              <ScrambleText
+                text={active.number}
+                chars="0123456789"
+                duration={0.6}
+                animateOnMount={false}
+                className="text-silver tabular-nums"
+              />
               <span key={active.id} className="chapter-indicator-title">
                 {active.title}
               </span>
@@ -67,6 +76,7 @@ export function Header() {
             />
           </div>
         </div>
+        <ScrollProgress />
       </header>
 
       <MenuDialog

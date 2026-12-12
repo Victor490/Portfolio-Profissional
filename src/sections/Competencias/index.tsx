@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { site } from '@/content/site'
 import { ChapterOpening } from '@/components/layout/ChapterOpening'
+import { TechMarquee } from '@/components/motion/TechMarquee'
 import { cn } from '@/lib/cn'
 import { CapabilityTile } from './CapabilityTile'
 import { useCompetenciasMotion } from './useCompetenciasMotion'
@@ -14,6 +15,21 @@ const LAYOUT = [
   'lg:col-span-5',
   'lg:col-span-7',
 ]
+
+/* Toda a stack, sem repetição: primeiro as áreas técnicas, depois o que aparece na
+   trajetória e nos projetos. Derivada do conteúdo, nada escrito à mão aqui. */
+const TECH_AREAS = new Set(['engenharia', 'dados', 'automacao'])
+const STACK = Array.from(
+  new Map(
+    [
+      ...site.capabilities
+        .filter((a) => TECH_AREAS.has(a.id))
+        .flatMap((a) => a.items.map((i) => i.name)),
+      ...site.trajectory.experiences.flatMap((e) => e.technologies),
+      ...site.projects.flatMap((p) => p.stack),
+    ].map((name) => [name.toLowerCase(), name] as const),
+  ).values(),
+)
 
 /**
  * Capítulo 06 — Competências. Bento por área (não por linguagem), sem níveis nem
@@ -43,6 +59,8 @@ export function Competencias() {
           foi usada.
         </p>
       </div>
+
+      <TechMarquee items={STACK} className="mt-16 md:mt-24" />
 
       <div className="mt-16 grid grid-cols-1 gap-3 px-margin md:mt-24 md:grid-cols-2 lg:grid-cols-12 lg:gap-4">
         {site.capabilities.map((area, i) => (

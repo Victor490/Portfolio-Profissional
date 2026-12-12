@@ -36,6 +36,25 @@ O LCP é o nome no Hero (texto, com a fonte pré-carregada). Não há imagem no 
 | Site completo (7 capítulos)    | 150 ms | Uma tarefa de 205 ms, 162 ms dela em **Layout** da página inteira                                                                                                     |
 | Com `content-visibility: auto` | 13 ms  | Capítulos fora da tela não fazem layout; cada um é medido uma vez em tempo ocioso (`src/lib/chapterLayout.ts`), e saltos longos medem antes de rolar                  |
 
+## Camada de movimento "tech" (12/12/2026)
+
+Scramble no hero e no header, frase que acende, grafo de commits, COBOL→Java, odômetro,
+tags digitadas, preview no cursor, marquee, terminal, links magnéticos, grão e grade de pontos.
+
+Medido no mesmo dia e na mesma máquina, alternando o commit anterior e o novo (o computador
+estava mais lento que nas medições acima, então compare os pares, não com a tabela):
+
+| Versão                    | LCP / FCP   | TBT      | CLS   | Transferido | JS inicial (gzip) |
+| ------------------------- | ----------- | -------- | ----- | ----------- | ----------------- |
+| Antes (7765735)           | 1,54 s      | 45–59 ms | 0,000 | 228 kB      | 86,6 kB           |
+| Com a camada de movimento | 1,63–1,66 s | 60–73 ms | 0,000 | 241 kB      | 91,1 kB           |
+
+Custo: cerca de +100 ms no LCP e +15–20 ms no TBT, dentro do orçamento (LCP < 2 s).
+SplitText (3,4 kB) e ScrambleText (3,7 kB) são chunks separados. Registrá-los dentro do
+chunk do GSAP deixava a avaliação dele bem mais longa. O scramble do hero desenha sobre uma
+cópia invisível do texto final; sem isso, a troca de caracteres mudava a quebra de linha
+(CLS 0,019).
+
 ## Para manter
 
 - `npm run build` mostra o tamanho de cada arquivo: o `index-*.js` deve continuar ≤ 150 kB gzip.

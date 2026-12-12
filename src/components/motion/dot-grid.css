@@ -1,0 +1,30 @@
+/* Grade de pontos: a máscara define os pontos; o fundo define o brilho de cada um. */
+.dot-grid {
+  --dot-gap: 1.75rem;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--color-paper) 11%, transparent);
+  mask-image: radial-gradient(circle at center, #000 0 1px, transparent 1.5px);
+  mask-size: var(--dot-gap) var(--dot-gap);
+  mask-position: center top;
+}
+
+/* Foco de luz: 26 rem de diâmetro, centrado no ponteiro (x/y via GSAP) */
+.dot-grid-glow {
+  position: absolute;
+  top: -13rem;
+  left: -13rem;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-paper) 70%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out-soft);
+  will-change: transform;
+}
+.dot-grid[data-lit] .dot-grid-glow {
+  opacity: 1;
+}

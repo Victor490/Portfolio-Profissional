@@ -5,6 +5,9 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
+// SplitText e ScrambleText NÃO entram aqui: cada um é um chunk próprio, carregado só
+// por quem usa (loadSplitText / loadScrambleText em loadGsap.ts). Juntos, deixavam a
+// avaliação deste chunk ~50 ms mais longa no celular.
 gsap.registerPlugin(ScrollTrigger)
 gsap.defaults({ ease: 'expo.out', duration: 0.9 })
 

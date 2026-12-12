@@ -113,7 +113,12 @@ Buscar:
 - Paleta restrita: uma base, um contraste e **um** acento usado com parcimônia.
 - Detalhes autorais com função: linhas finas, legendas factuais, micro-interações no cursor e no
   toque. Numeração só onde o conteúdo é de fato uma sequência (capítulos, trajetória). Evite
-  rótulos em caixa alta, fonte mono para metadados e uma palavra colorida no título.
+  rótulos em caixa alta e uma palavra colorida no título.
+- **Camada "tech" (pedida pelo Victor em 12/12/2026).** A fonte mono (`--font-mono`, a do
+  sistema, sem download) é usada só onde o conteúdo é código ou imita uma ferramenta:
+  bloco COBOL→Java, linha de terminal no contato, hashes do grafo de commits, tags de
+  stack e o caminho no preview de projeto. Não a espalhe por legendas comuns. Grão e
+  grade de pontos são estáticos ou movidos só por `transform`.
 - Hierarquia clara: cada tela tem um único ponto focal.
 
 Os tokens ficam em `src/styles/globals.css` (`@theme`). Nunca use valores mágicos nos
@@ -140,11 +145,18 @@ A assinatura tipográfica é o eixo de largura da Archivo (`wdth-*`, `--wdth`): 
     componente `motion.*` completo é proibido.
   - Lenis: o provider já carrega apenas com `(pointer: fine)` e sem movimento reduzido.
   - A animação de abertura do hero é feita em CSS (keyframes), para não depender de JS no LCP.
-  - SplitText e outros plugins GSAP são importados dinamicamente dentro do `setup`.
+  - SplitText e ScrambleText ficam em chunks próprios (`loadSplitText`, `loadScrambleText`
+    em `lib/loadGsap.ts`). Para SplitText num hook, use `useDeferredGsap(…, { splitText: true })`.
+    Não registre plugins em `lib/gsap.ts`: isso alonga a avaliação do chunk no celular.
+  - Componentes de movimento reutilizáveis ficam em `components/motion/` (ScrambleText,
+    ScrollLitText, CobolToJava, TechMarquee, TerminalPrompt, Magnetic, Odometer, DotGrid).
 - O conteúdo nunca nasce invisível esperando o JS. O estado inicial do CSS é o estado final; a
   animação parte dele (`gsap.from`), e sem JS tudo continua legível.
-- No máximo **uma** seção fixada (pin) na página (a trajetória, só no desktop). SplitText só em
-  títulos curtos, sempre com `revert()`. Stagger ≤ 60 ms e ≤ 8 itens.
+- Fixações (sempre `position: sticky`, nunca `pin` do ScrollTrigger): o período da trajetória
+  e, dentro da cena do Banrisul, a janela COBOL→Java. As duas só no desktop; não crie outras.
+- SplitText sempre com `revert()` (no fim da animação, quando o elemento muda de largura no
+  hover). Hoje: palavras do manifesto, linhas dos títulos de projeto, letras das tags.
+  Stagger ≤ 60 ms e ≤ 8 itens, exceto onde o efeito é digitar ou acender texto.
 - Anime apenas `transform` e `opacity`. Animar `top/left/width/height`, `filter: blur` grande ou
   `box-shadow` em loop é proibido.
 - **`prefers-reduced-motion` é obrigatório.** Nesse modo o conteúdo aparece direto (sem

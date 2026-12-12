@@ -52,6 +52,41 @@ export const trajectory = {
       ],
       skills: ['Modernização de legados', 'Integração contínua', 'Metodologias ágeis'],
       technologies: ['Java', 'COBOL', 'C#', 'JavaScript', 'Oracle', 'IBM DB2', 'Jenkins'],
+      // Exemplo genérico escrito para o site (soma com desconto). Não vem de nenhum
+      // sistema do banco: a legenda deixa isso explícito.
+      showcase: {
+        caption:
+          'Exemplo ilustrativo, escrito para este site. Não é código de nenhum sistema real.',
+        from: {
+          language: 'COBOL',
+          syntax: 'cobol',
+          lines: [
+            'CALCULAR-TOTAL.',
+            '    MOVE ZERO TO WS-TOTAL',
+            '    PERFORM VARYING WS-I FROM 1 BY 1',
+            '            UNTIL WS-I > WS-QTD',
+            '        ADD WS-VALOR(WS-I) TO WS-TOTAL',
+            '    END-PERFORM',
+            '    IF WS-TOTAL > WS-LIMITE',
+            '        MULTIPLY WS-FATOR BY WS-TOTAL',
+            '    END-IF.',
+          ],
+        },
+        to: {
+          language: 'Java',
+          syntax: 'java',
+          lines: [
+            'BigDecimal calcularTotal(List<BigDecimal> valores) {',
+            '    BigDecimal total = valores.stream()',
+            '        .reduce(BigDecimal.ZERO, BigDecimal::add);',
+            '    if (total.compareTo(limite) > 0) {',
+            '        total = total.multiply(fator);',
+            '    }',
+            '    return total;',
+            '}',
+          ],
+        },
+      },
     },
     {
       id: 'rote-solution',

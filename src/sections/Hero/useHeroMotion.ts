@@ -4,8 +4,9 @@ import { useDeferredGsap } from '@/hooks/useDeferredGsap'
 /**
  * Resposta do hero ao scroll e ao ponteiro (GSAP carregado sob demanda).
  *
- * - Scroll (todas as telas): a cena "apaga" — o retrato desce devagar e escurece
- *   junto com o texto (camadas de opacidade, não `filter`, para manter 60 fps) e o indicador some.
+ * - Scroll (todas as telas): a cena "apaga" — o retrato desce devagar, se aproxima e
+ *   escurece junto com o texto (camadas de opacidade, não `filter`, para manter 60 fps);
+ *   "Victor" e "Gabriel" sobem em velocidades diferentes e o indicador some.
  * - Desktop com ponteiro preciso: o nome converge — "Victor" condensa (125 → 92) e
  *   "Gabriel" expande (62 → 92) até virarem um bloco só; o retrato segue o ponteiro
  *   alguns pixels, e a luz se move no sentido oposto.
@@ -33,6 +34,12 @@ export function useHeroMotion(scope: RefObject<HTMLElement | null>): void {
       .fromTo(q('[data-portrait-parallax]'), { yPercent: 0 }, { yPercent: 9, ...still }, 0)
       .fromTo(q('[data-portrait-dimmer]'), { opacity: 0 }, { opacity: 0.78, ...still }, 0)
       .fromTo(q('[data-scroll-cue]'), { opacity: 1 }, { opacity: 0, duration: 0.15, ...still }, 0)
+      // Parallax do nome: "Victor" sai mais rápido que "Gabriel" (só transform)
+      .fromTo(q('[data-name-first]'), { yPercent: 0 }, { yPercent: -70, ...still }, 0)
+      .fromTo(q('[data-name-last]'), { yPercent: 0 }, { yPercent: -22, ...still }, 0)
+      // A foto escurece e se aproxima levemente (no lugar de blur, que repintaria a cada quadro)
+      .fromTo(q('[data-portrait-zoom]'), { scale: 1 }, { scale: 1.06, ...still }, 0)
+      .fromTo(q('[data-dot-grid]'), { opacity: 1 }, { opacity: 0, duration: 0.5, ...still }, 0)
 
     // A cena inteira apaga: o texto acompanha a foto e some até a metade da saída,
     // antes de passar por baixo do header

@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { site } from '@/content/site'
 import { ChapterOpening } from '@/components/layout/ChapterOpening'
+import { Magnetic } from '@/components/motion/Magnetic'
+import { TerminalPrompt } from '@/components/motion/TerminalPrompt'
 import './contato.css'
 
 type Channel = { label: string; value: string; href: string; external: boolean; download?: boolean }
 
 /**
- * Capítulo 07 — Contato. Sem animação de entrada: o contato está disponível de
- * imediato. Só aparecem canais configurados em content/contact.ts.
+ * Capítulo 07 — Contato. A frase e os canais não têm animação de entrada: o contato
+ * está disponível de imediato. Acima da frase, uma linha de terminal é digitada
+ * (decorativa). E-mail e botão de copiar são magnéticos no desktop.
+ * Só aparecem canais configurados em content/contact.ts.
  */
 export function Contato() {
   const chapter = site.chapters[6]
@@ -70,7 +74,13 @@ export function Contato() {
     >
       <ChapterOpening chapter={chapter} titleId={titleId} />
 
-      <p className="contact-statement mt-chapter px-margin">
+      <TerminalPrompt
+        prompt={contact.terminal.prompt}
+        command={contact.email ? `${contact.terminal.command} --email` : contact.terminal.command}
+        className="mt-chapter px-margin"
+      />
+
+      <p className="contact-statement mt-6 px-margin md:mt-8">
         <span className="contact-lead block">{site.contact.statement.lead}</span>
         <span className="contact-key block">{site.contact.statement.key}</span>
       </p>
@@ -80,12 +90,19 @@ export function Contato() {
           <div className="col-span-4 md:col-span-8 lg:col-span-9 lg:col-start-4">
             {contact.email && (
               <div className="flex flex-col gap-3 border-t border-line py-8 md:flex-row md:items-baseline md:justify-between">
-                <a href={`mailto:${contact.email}`} className="contact-email text-title text-paper">
-                  {contact.email}
-                </a>
-                <button type="button" onClick={copyEmail} className="text-link self-start">
-                  {copied ? 'E-mail copiado' : 'Copiar e-mail'}
-                </button>
+                <Magnetic strength={0.18} className="self-start">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="contact-email text-title text-paper"
+                  >
+                    {contact.email}
+                  </a>
+                </Magnetic>
+                <Magnetic className="self-start">
+                  <button type="button" onClick={copyEmail} className="text-link">
+                    {copied ? 'E-mail copiado' : 'Copiar e-mail'}
+                  </button>
+                </Magnetic>
                 <span className="sr-only" aria-live="polite">
                   {copied ? 'E-mail copiado para a área de transferência' : ''}
                 </span>

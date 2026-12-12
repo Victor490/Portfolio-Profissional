@@ -1,0 +1,23 @@
+.terminal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 0.8rem + 0.35vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--color-paper);
+}
+.terminal-prompt {
+  color: var(--color-silver);
+}
+/* Bloco do cursor, na cor do acento; pisca em degraus, como num terminal */
+.terminal-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: -0.45em;
+  align-self: center;
+  background: var(--color-tungsten);
+  animation: caret-blink 1.05s steps(1) infinite;
+}

@@ -3,6 +3,7 @@ import { site } from '@/content/site'
 import { ChapterOpening } from '@/components/layout/ChapterOpening'
 import { CaseStudyDialog } from './CaseStudyDialog'
 import { ProjectItem } from './ProjectItem'
+import { ProjectPreview } from './ProjectPreview'
 import { caseHash, hasCaseStudy } from './projectDetails'
 import { useProjetosMotion } from './useProjetosMotion'
 import './projetos.css'
@@ -19,6 +20,7 @@ export function Projetos() {
   const [openSlug, setOpenSlug] = useState<string | null>(null)
   const [shownSlug, setShownSlug] = useState<string | null>(null)
   const returnTo = useRef<HTMLElement | null>(null)
+  const listRef = useRef<HTMLOListElement>(null)
   useProjetosMotion(ref)
 
   const open = useCallback((slug: string, opener?: HTMLElement) => {
@@ -66,13 +68,15 @@ export function Projetos() {
     >
       <ChapterOpening chapter={chapter} titleId={titleId} />
 
-      <ol className="project-list mt-chapter flex flex-col">
+      <ol ref={listRef} className="project-list mt-chapter flex flex-col">
         {projects.map((project, i) => (
           <li key={project.slug}>
             <ProjectItem project={project} index={i} total={projects.length} onOpen={open} />
           </li>
         ))}
       </ol>
+
+      <ProjectPreview projects={projects} listRef={listRef} />
 
       <CaseStudyDialog
         project={projects.find((p) => p.slug === shownSlug)}

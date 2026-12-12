@@ -1,0 +1,13 @@
+.odo-cell {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+}
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d) * -1lh));
+}
+.odo-strip > span {
+  height: 1lh;
+}

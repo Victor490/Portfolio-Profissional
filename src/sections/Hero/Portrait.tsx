@@ -22,12 +22,14 @@ export function Portrait({ portrait, className }: Props) {
   return (
     <div className={cn('hero-portrait-frame overflow-hidden bg-graphite', className)}>
       <div data-portrait-parallax className="absolute -inset-6 will-change-transform">
-        <PortraitMedia
-          portrait={portrait}
-          priority
-          className="hero-portrait-media absolute inset-0"
-          devLabelClassName="top-28 left-[calc(var(--spacing-margin)+1.5rem)]"
-        />
+        <div data-portrait-zoom className="absolute inset-0">
+          <PortraitMedia
+            portrait={portrait}
+            priority
+            className="hero-portrait-media absolute inset-0"
+            devLabelClassName="top-28 left-[calc(var(--spacing-margin)+1.5rem)]"
+          />
+        </div>
       </div>
 
       {/* Luz tungstênio lateral: entra depois da exposição */}

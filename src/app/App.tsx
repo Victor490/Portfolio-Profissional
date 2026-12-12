@@ -1,6 +1,5 @@
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { Apresentacao } from '@/sections/Apresentacao'
 import { Competencias } from '@/sections/Competencias'
 import { Contato } from '@/sections/Contato'
@@ -20,7 +19,6 @@ export function App() {
   useEffect(() => warmChapterLayout(), [])
   return (
     <SmoothScrollProvider>
-      <ScrollProgress />
       <Header />
       <main id="conteudo">
         <Hero />
@@ -32,6 +30,8 @@ export function App() {
         <Contato />
       </main>
       <Footer />
+      {/* Grão sutil por cima de tudo (exceto dos diálogos, que ficam na camada superior) */}
+      <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-50" />
     </SmoothScrollProvider>
   )
 }

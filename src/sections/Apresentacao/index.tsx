@@ -38,7 +38,7 @@ export function Apresentacao() {
       <Manifesto
         quiet={presentation.manifesto.quiet}
         loud={presentation.manifesto.loud}
-        className="mt-[clamp(8rem,40svh,26rem)]"
+        className="mt-[clamp(3.5rem,12svh,8rem)]"
       />
 
       <div className="mt-chapter grid-page gap-y-12">

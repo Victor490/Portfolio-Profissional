@@ -6,6 +6,7 @@ import type { Contact } from '@/types/content'
  */
 export const contact = {
   statement: { lead: 'Grandes soluções começam com uma', key: 'conversa.' },
+  terminal: { prompt: 'victor@portoalegre:~$', command: 'contato' },
   email: '',
   linkedin: '',
   github: '',

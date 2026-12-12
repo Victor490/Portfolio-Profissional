@@ -1,7 +1,9 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { loadGsap, type GsapModule } from '@/lib/loadGsap'
+import { loadGsap, loadSplitText, type GsapModule, type SplitTextClass } from '@/lib/loadGsap'
 
-type Setup = (mod: GsapModule, scope: HTMLElement) => void | (() => void)
+/** O módulo do GSAP, mais o SplitText quando a opção `splitText` foi pedida */
+type Loaded = GsapModule & { SplitText?: SplitTextClass }
+type Setup = (mod: Loaded, scope: HTMLElement) => void | (() => void)
 
 type Options = {
   /** Dependências que recriam a animação quando mudam */
@@ -12,6 +14,8 @@ type Options = {
    * inteira de uma vez logo após carregar (tarefa longa → TBT).
    */
   lazy?: boolean
+  /** Carrega também o SplitText (chunk próprio) e o entrega em `mod.SplitText` */
+  splitText?: boolean
 }
 
 /**
@@ -35,7 +39,7 @@ function yieldToMain(): Promise<void> {
 export function useDeferredGsap(
   scope: RefObject<HTMLElement | null>,
   setup: Setup,
-  { deps = [], lazy = false }: Options = {},
+  { deps = [], lazy = false, splitText = false }: Options = {},
 ): void {
   const setupRef = useRef(setup)
   useEffect(() => {
@@ -55,9 +59,10 @@ export function useDeferredGsap(
       void loadGsap()
         // Cede a thread entre avaliar o GSAP e configurar as animações:
         // duas tarefas curtas em vez de uma longa (TBT)
-        .then(async (mod) => {
+        .then(async (mod): Promise<Loaded> => {
+          const SplitText = splitText ? await loadSplitText() : undefined
           await yieldToMain()
-          return mod
+          return { ...mod, SplitText }
         })
         .then((mod) => {
           if (disposed) return
@@ -87,5 +92,5 @@ export function useDeferredGsap(
       revert?.()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- deps controladas pelo chamador
-  }, [scope, lazy, ...deps])
+  }, [scope, lazy, splitText, ...deps])
 }

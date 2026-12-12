@@ -45,20 +45,80 @@
   animation: fade-in var(--dur-reveal) var(--ease-out-soft) both;
 }
 
-.projector-progress {
-  height: calc(100% - 0.5rem);
+/* ---------- Grafo de commits (índice) ---------- */
+
+/* Trilho e linha passam pelo centro dos nós */
+.commit-track,
+.commit-line {
+  position: absolute;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  left: 0.3125rem;
+  width: 1px;
+}
+.commit-track {
+  background: var(--color-line);
+}
+.commit-line {
+  background: var(--color-paper);
+  transform-origin: top;
+  /* Sem JS: preenche por etapa. Com GSAP, o scroll assume (scrub) */
   transform: scaleY(var(--progress));
   transition: transform var(--dur-reveal) var(--ease-expo);
 }
+.commit-line[data-scrubbed] {
+  transition: none;
+}
 
-/* Etapa ativa: o único tungstênio da seção */
-.rail-link[aria-current='step'] .rail-company::after {
-  content: '';
-  display: inline-block;
-  width: 0.4em;
-  height: 0.4em;
-  margin-left: 0.5em;
+.commit-node {
+  position: absolute;
+  top: 1.15rem;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--color-silver);
+  border-radius: 50%;
+  background: var(--color-obsidian);
+  transition:
+    background-color var(--dur-ui) var(--ease-out-soft),
+    border-color var(--dur-ui) var(--ease-out-soft),
+    box-shadow 700ms var(--ease-out-soft);
+}
+.commit[data-state='past'] .commit-node {
+  border-color: var(--color-paper);
+  background: var(--color-paper);
+}
+/* Commit atual: o único tungstênio da seção, com um halo que acende */
+.commit[data-state='active'] .commit-node {
+  border-color: var(--color-tungsten);
   background: var(--color-tungsten);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-tungsten) 18%, transparent);
+}
+
+.commit {
+  color: var(--color-silver);
+  transition: color var(--dur-ui) var(--ease-out-soft);
+}
+.commit[data-state='active'] {
+  color: var(--color-paper);
+}
+@media (hover: hover) {
+  .commit:hover {
+    color: var(--color-paper);
+  }
+}
+
+.commit-meta {
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-silver);
+}
+.commit-hash {
+  color: var(--color-paper);
+}
+.commit[data-state='active'] .commit-hash {
+  color: var(--color-tungsten);
 }
 
 /* ---------- Cenas ---------- */

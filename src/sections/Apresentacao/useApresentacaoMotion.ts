@@ -3,8 +3,7 @@ import { useDeferredGsap } from '@/hooks/useDeferredGsap'
 
 /**
  * Movimento do capítulo 02 (nada sobe de baixo para cima):
- * - Manifesto: cada frase exposta por máscara; depois a luz migra com o scroll
- *   (a primeira frase se apaga para prata, a segunda acende para papel).
+ * - Manifesto: acende palavra por palavra com o scroll (componente ScrollLitText).
  * - Foto: cortina abrindo de cima, mídia assentando (1.12 → 1), exposição e
  *   parallax interno lento; a luz tungstênio sobe enquanto a foto chega ao centro.
  * - Ficha: as linhas finas se desenham da esquerda.
@@ -16,28 +15,7 @@ export function useApresentacaoMotion(ref: RefObject<HTMLElement | null>) {
     ref,
     ({ gsap, ScrollTrigger }, el) => {
       const q = gsap.utils.selector(el)
-      const root = getComputedStyle(document.documentElement)
-      const paper = root.getPropertyValue('--color-paper').trim()
-      const silver = root.getPropertyValue('--color-silver').trim()
-
-      // Manifesto
-      const manifesto = q('[data-manifesto]')[0]
-      const [quiet, loud] = q('[data-manifesto-line]')
-      if (manifesto && quiet && loud) {
-        gsap.from([quiet, loud], {
-          clipPath: 'inset(-15% 100% -20% 0)',
-          duration: 1.3,
-          stagger: 0.22,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: manifesto, start: 'top 78%', once: true },
-        })
-        gsap
-          .timeline({
-            scrollTrigger: { trigger: manifesto, start: 'top 80%', end: 'center 45%', scrub: 0.6 },
-          })
-          .fromTo(quiet, { color: paper }, { color: silver, ease: 'none' }, 0)
-          .fromTo(loud, { color: silver }, { color: paper, ease: 'none' }, 0.15)
-      }
+      // O manifesto acende sozinho (ScrollLitText)
 
       // Foto
       const frame = q('[data-photo-frame]')[0]

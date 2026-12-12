@@ -109,6 +109,23 @@ export type ExperienceRole = {
   period?: string
 }
 
+/** Trecho de código de exemplo (nunca código de cliente ou de sistema real). */
+export type CodeSample = {
+  /** Nome exibido (ex.: 'COBOL', 'Java') */
+  language: string
+  /** Usado no realce de sintaxe */
+  syntax: 'cobol' | 'java'
+  lines: string[]
+}
+
+/** Antes → depois, transformado com o scroll (capítulo 03) */
+export type CodeShowcase = {
+  /** Legenda obrigatória: deixa claro que é um exemplo ilustrativo */
+  caption: string
+  from: CodeSample
+  to: CodeSample
+}
+
 export type Experience = {
   /** Âncora da cena (#exp-<id>) */
   id: string
@@ -129,6 +146,8 @@ export type Experience = {
   responsibilities: string[]
   skills: string[]
   technologies: string[]
+  /** Exemplo de código ilustrando o desafio (opcional) */
+  showcase?: CodeShowcase
 }
 
 export type Trajectory = {
@@ -165,6 +184,11 @@ export type Project = {
   stack: string[]
   links?: { live?: string; repo?: string }
   cover?: Shot
+  /**
+   * Imagem que segue o cursor ao passar sobre o título (só desktop). Sem ela, o
+   * preview é tipográfico. Ignorada em projetos confidenciais.
+   */
+  preview?: Shot
   gallery?: Shot[]
   /**
    * Projeto sob confidencialidade: nunca exibe imagens, links, nomes de clientes
@@ -219,6 +243,11 @@ export type CapabilityArea = {
 
 export type Contact = {
   statement: { lead: string; key: string }
+  /**
+   * Linha de terminal acima da frase (decorativa). Com e-mail preenchido, o site
+   * acrescenta `--email` ao comando.
+   */
+  terminal: { prompt: string; command: string }
   /** Endereço de e-mail profissional. Vazio = não exibe. */
   email: string
   /** URLs completas. Vazio = não exibe. */
