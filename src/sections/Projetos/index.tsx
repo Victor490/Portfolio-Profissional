@@ -1,59 +1,39 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { site } from '@/content/site'
 import { ChapterOpening } from '@/components/layout/ChapterOpening'
-import { CaseStudyDialog } from './CaseStudyDialog'
-import { ProjectItem } from './ProjectItem'
+import { FeaturedProject } from './FeaturedProject'
+import { OtherProjects } from './OtherProjects'
 import { ProjectPreview } from './ProjectPreview'
-import { caseHash, hasCaseStudy } from './projectDetails'
 import { useProjetosMotion } from './useProjetosMotion'
 import './projetos.css'
 
 /**
  * Capítulo 04 — Projetos selecionados.
- * Galeria editorial alternada; cada projeto com estudo de caso abre um painel
- * (link direto: #projeto-<slug>).
+ *
+ * Os projetos prioritários (`featured`) em destaque, cada um com objetivo, tecnologias,
+ * status e detalhes técnicos expansíveis; os demais numa lista compacta.
+ * Link direto para um projeto (/#projeto-<slug>) abre os detalhes dele.
  */
 export function Projetos() {
   const ref = useRef<HTMLElement>(null)
-  const chapter = site.chapters[3]
-  const { projects } = site
-  const [openSlug, setOpenSlug] = useState<string | null>(null)
-  const [shownSlug, setShownSlug] = useState<string | null>(null)
-  const returnTo = useRef<HTMLElement | null>(null)
   const listRef = useRef<HTMLOListElement>(null)
+  const chapter = site.chapters[3]
+  const featured = site.projects.filter((p) => p.featured)
+  const others = site.projects.filter((p) => !p.featured)
   useProjetosMotion(ref)
 
-  const open = useCallback((slug: string, opener?: HTMLElement) => {
-    // O Safari não foca botões no clique: o botão de origem vem explícito
-    returnTo.current = opener ?? (document.activeElement as HTMLElement | null)
-    setShownSlug(slug)
-    setOpenSlug(slug)
-    history.replaceState(null, '', `#${caseHash(slug)}`)
-  }, [])
-
-  const close = useCallback(() => setOpenSlug(null), [])
-
-  const closed = useCallback(() => {
-    history.replaceState(null, '', '#projetos')
-    returnTo.current?.focus()
-    return true
-  }, [])
-
-  // Link direto para um estudo de caso
+  // Link direto: abre os detalhes do projeto (a rolagem é feita por useInitialHash)
   useEffect(() => {
-    const fromHash = () => {
-      const slug = location.hash.replace(/^#projeto-/, '')
-      if (slug === location.hash) return
-      const project = projects.find((p) => p.slug === slug)
-      if (project && hasCaseStudy(project)) {
-        setShownSlug(slug)
-        setOpenSlug(slug)
-      }
+    const open = () => {
+      const id = decodeURIComponent(location.hash.slice(1))
+      if (!id.startsWith('projeto-')) return
+      const details = document.getElementById(`${id}-detalhes`)
+      if (details instanceof HTMLDetailsElement) details.open = true
     }
-    fromHash()
-    window.addEventListener('hashchange', fromHash)
-    return () => window.removeEventListener('hashchange', fromHash)
-  }, [projects])
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [])
 
   if (!chapter) return null
   const titleId = `${chapter.id}-titulo`
@@ -68,22 +48,23 @@ export function Projetos() {
     >
       <ChapterOpening chapter={chapter} titleId={titleId} />
 
-      <ol ref={listRef} className="project-list mt-chapter flex flex-col">
-        {projects.map((project, i) => (
+      <div className="mt-10 grid-page md:mt-14">
+        <p className="col-span-4 text-lead text-silver md:col-span-6 md:col-start-3 lg:col-span-5 lg:col-start-3">
+          {site.projectsCopy.lead}
+        </p>
+      </div>
+
+      <ol ref={listRef} className="project-list mt-16 flex flex-col md:mt-24">
+        {featured.map((project, i) => (
           <li key={project.slug}>
-            <ProjectItem project={project} index={i} total={projects.length} onOpen={open} />
+            <FeaturedProject project={project} index={i} total={featured.length} />
           </li>
         ))}
       </ol>
 
-      <ProjectPreview projects={projects} listRef={listRef} />
+      <OtherProjects title={site.projectsCopy.others} projects={others} />
 
-      <CaseStudyDialog
-        project={projects.find((p) => p.slug === shownSlug)}
-        open={openSlug !== null}
-        onClose={close}
-        onClosed={closed}
-      />
+      <ProjectPreview projects={site.projects} listRef={listRef} />
     </section>
   )
 }

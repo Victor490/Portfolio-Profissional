@@ -154,7 +154,7 @@ export type Trajectory = {
 /* ------------------------------------------------------------------ */
 
 /** `undefined` = status não confirmado (não é exibido). */
-export type ProjectStatus = 'no-ar' | 'em-desenvolvimento' | 'uso-interno'
+export type ProjectStatus = 'concluido' | 'em-desenvolvimento' | 'em-validacao'
 
 export type Project = {
   slug: string
@@ -165,6 +165,13 @@ export type Project = {
   status?: ProjectStatus
   /** Uma frase: o que é */
   summary: string
+  /** Objetivo empresarial, numa frase */
+  objective?: string
+  /**
+   * Projeto prioritário: aparece em destaque, com objetivo e detalhes técnicos.
+   * Os demais entram na lista compacta "Outros projetos".
+   */
+  featured?: boolean
   context?: string
   problem?: string
   solution?: string
@@ -174,13 +181,11 @@ export type Project = {
   results?: string[]
   stack: string[]
   links?: { live?: string; repo?: string }
-  cover?: Shot
   /**
    * Imagem que segue o cursor ao passar sobre o título (só desktop). Sem ela, o
    * preview é tipográfico. Ignorada em projetos confidenciais.
    */
   preview?: Shot
-  gallery?: Shot[]
   /**
    * Projeto sob confidencialidade: nunca exibe imagens, links, nomes de clientes
    * ou sistemas; só a natureza do trabalho.
@@ -189,47 +194,34 @@ export type Project = {
 }
 
 /* ------------------------------------------------------------------ */
-/* 05 · Empreendedorismo                                               */
+/* Rote Solution                                                       */
 /* ------------------------------------------------------------------ */
-
-export type Service = { title: string; text: string }
 
 export type Business = {
   name: string
-  /** Frase de abertura da cena */
-  statement: string
-  /** Papel do Victor na empresa. Vazio = não exibe (a confirmar). */
-  role?: string
-  intro: string
-  services: Service[]
-  /** Site oficial. Vazio = o link "Conhecer a empresa" não aparece. */
+  /** Site oficial. Vazio = não aparece no contato. */
   url: string
-  photo?: Portrait
 }
 
 /* ------------------------------------------------------------------ */
-/* 06 · Competências                                                   */
+/* 05 · Stack tecnológica                                             */
 /* ------------------------------------------------------------------ */
 
-export type Capability = {
-  name: string
-  /**
-   * Onde a competência aparece na trajetória ou nos projetos (nomes exibidos).
-   * Vazio = item não interativo.
-   */
-  usedIn?: string[]
-}
-
-export type CapabilityArea = {
+export type StackCategory = {
   id: string
+  /** Nome da categoria (em inglês, como no mercado) */
   title: string
-  /** Como a área aparece na prática, numa frase factual */
-  practice: string
-  items: Capability[]
+  items: string[]
+}
+
+export type Stack = {
+  /** Frase curta abaixo do título do capítulo */
+  lead: string
+  categories: StackCategory[]
 }
 
 /* ------------------------------------------------------------------ */
-/* 07 · Contato                                                        */
+/* 06 · Contato                                                        */
 /* ------------------------------------------------------------------ */
 
 export type Contact = {

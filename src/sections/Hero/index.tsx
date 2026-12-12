@@ -25,7 +25,7 @@ export function Hero() {
       ref={ref}
       id="inicio"
       data-chapter
-      aria-label="Início"
+      aria-label={site.chapters[0]?.title}
       className="hero relative isolate h-svh min-h-[40rem] overflow-hidden lg:min-h-[45rem]"
     >
       {/* Grade de pontos atrás do retrato: aparece na área livre (esquerda / base) */}

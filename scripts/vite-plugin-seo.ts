@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite'
-import { capabilities } from '../src/content/capabilities.ts'
+import { stack } from '../src/content/stack.ts'
 import { contact } from '../src/content/contact.ts'
 import { profile } from '../src/content/profile.ts'
 
@@ -61,7 +61,7 @@ export function seoMeta() {
       addressRegion: profile.location.split(',')[1]?.trim(),
       addressCountry: 'BR',
     },
-    knowsAbout: capabilities.flatMap((area) => area.items.map((item) => item.name)),
+    knowsAbout: [...new Set(stack.categories.flatMap((c) => c.items))],
     ...(url && { url: `${url}/`, image: `${url}${OG_IMAGE}` }),
     ...(sameAs.length > 0 && { sameAs }),
   }

@@ -7,22 +7,22 @@ validar.
 Regra geral: **campo vazio não aparece.** Um link com `''`, uma lista vazia ou uma imagem
 `undefined` simplesmente somem do site, sem deixar botão quebrado ou espaço vazio.
 
-| O que mudar                                   | Arquivo                       | Campo                                                |
-| --------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
-| Nome, cargo, cidade, descrição (SEO)          | `src/content/profile.ts`      | `name`, `role`, `location`, `description`            |
-| Frase do Hero                                 | `src/content/profile.ts`      | `hero.statement`                                     |
-| Domínio do site                               | `src/content/profile.ts`      | `url` (ex.: `'https://victorgabriel.com.br'`)        |
-| Retrato principal                             | `src/content/profile.ts`      | `portrait.src`                                       |
-| Capítulo 02: texto, manifesto, ficha, frentes | `src/content/presentation.ts` | todos                                                |
-| Segunda foto (capítulo 02)                    | `src/content/presentation.ts` | `portrait.src`                                       |
-| Experiências profissionais                    | `src/content/trajectory.ts`   | `experiences`                                        |
-| Frase final da trajetória                     | `src/content/trajectory.ts`   | `closing`                                            |
-| Projetos                                      | `src/content/projects.ts`     | um objeto por projeto                                |
-| Rote Solution e serviços                      | `src/content/business.ts`     | `statement`, `intro`, `services`, `url`, `role`      |
-| Competências                                  | `src/content/capabilities.ts` | `items` de cada área                                 |
-| Contato e currículo                           | `src/content/contact.ts`      | `email`, `linkedin`, `github`, `instagram`, `resume` |
-| Pendências de publicação                      | `src/content/pending.ts`      | remova o item ao confirmar                           |
-| Nomes e ordem dos capítulos                   | `src/content/chapters.ts`     | `chapters`                                           |
+| O que mudar                               | Arquivo                       | Campo                                                |
+| ----------------------------------------- | ----------------------------- | ---------------------------------------------------- |
+| Nome, cargo, cidade, descrição (SEO)      | `src/content/profile.ts`      | `name`, `role`, `location`, `description`            |
+| Frase do Hero                             | `src/content/profile.ts`      | `hero.statement`                                     |
+| Domínio do site                           | `src/content/profile.ts`      | `url` (ex.: `'https://victorgabriel.com.br'`)        |
+| Retrato principal                         | `src/content/profile.ts`      | `portrait.src`                                       |
+| Capítulo 02 (Sobre mim): texto, manifesto | `src/content/presentation.ts` | todos                                                |
+| Segunda foto (capítulo 02)                | `src/content/presentation.ts` | `portrait.src`                                       |
+| Experiências profissionais                | `src/content/trajectory.ts`   | `experiences`                                        |
+| Frase final da trajetória                 | `src/content/trajectory.ts`   | `closing`                                            |
+| Projetos (e textos do capítulo 04)        | `src/content/projects.ts`     | um objeto por projeto; `projectsCopy`                |
+| Site da Rote Solution                     | `src/content/business.ts`     | `url`                                                |
+| Stack tecnológica (6 áreas)               | `src/content/stack.ts`        | `lead`, `categories`                                 |
+| Contato e currículo                       | `src/content/contact.ts`      | `email`, `linkedin`, `github`, `instagram`, `resume` |
+| Pendências de publicação                  | `src/content/pending.ts`      | remova o item ao confirmar                           |
+| Nomes e ordem dos capítulos               | `src/content/chapters.ts`     | `chapters`                                           |
 
 ## Receitas
 
@@ -50,28 +50,19 @@ sozinhos.
 ### Adicionar ou completar um projeto
 
 Em `src/content/projects.ts`. O mínimo é `slug`, `title`, `kind`, `summary` e `stack`.
+A ordem do arquivo é a ordem do site.
 
-- `context`, `problem`, `solution`, `role` e `results` preenchem o **estudo de caso**. Sem
-  nenhum deles, o botão "Ver estudo de caso" não aparece.
-- `status`: `'no-ar'`, `'em-desenvolvimento'` ou `'uso-interno'`.
+- `featured: true` põe o projeto entre os **projetos selecionados** (título grande, objetivo,
+  tecnologias e detalhes técnicos). Os demais aparecem em "Outros projetos", numa lista curta.
+- `objective`: o objetivo empresarial, em uma frase.
+- `context`, `problem`, `solution`, `role` e `results` preenchem os **detalhes técnicos**
+  (expansíveis, fechados por padrão). Sem nenhum deles, o botão não aparece.
+  Link direto que já abre os detalhes: `/#projeto-<slug>`.
+- `status`: `'concluido'`, `'em-desenvolvimento'` ou `'em-validacao'`. Sem status confirmado,
+  nada aparece (há um item em `pending.ts`).
 - `links.live` e `links.repo`: só URLs verificadas.
-- `confidential: true` esconde imagens e links e mostra "Projeto sob confidencialidade".
+- `confidential: true` esconde imagens e links.
 - `results`: só números comprovados e autorizados.
-
-**Imagens.** Um projeto sem `cover` aparece como linha do índice editorial (o título em
-grande). Ao receber uma captura real, ele passa sozinho para a galeria com capa:
-
-1. Salve a captura em `public/projects/<slug>/capa.jpg` (16:10, ≥ 1600×1000). Se puder,
-   gere também `capa.avif` e `capa.webp`.
-2. No projeto:
-   ```ts
-   cover: {
-     src: { avif: '/projects/<slug>/capa.avif', fallback: '/projects/<slug>/capa.jpg' },
-     width: 1600, height: 1000,
-     alt: 'O que a imagem mostra, em uma frase',
-   },
-   gallery: [ /* mais capturas, no mesmo formato (aparecem no estudo de caso) */ ],
-   ```
 
 Nunca use mockups como se fossem o produto real, nem capturas com dados de clientes.
 
@@ -89,6 +80,12 @@ preview: {
 ```
 
 Projetos com `confidential: true` nunca mostram a imagem, mesmo se ela for preenchida.
+
+### Stack tecnológica
+
+Em `src/content/stack.ts`: `categories` é a lista de áreas, cada uma com `title` (em inglês,
+como no currículo) e `items`. A faixa animada é montada sozinha a partir delas, sem
+repetições. Não há níveis nem porcentagens, de propósito.
 
 ### Destaques da trajetória
 
@@ -114,7 +111,7 @@ Com o e-mail preenchido, o comando ganha `--email` sozinho.
 
 Em `src/content/contact.ts`, preencha só o que existir. O PDF do currículo vai em
 `public/cv/` (ex.: `resume: '/cv/victor-gabriel.pdf'`). Cada canal preenchido vira uma
-linha no capítulo 07. Os perfis (LinkedIn, GitHub, Instagram) também entram no `sameAs`
+linha no capítulo 06. Os perfis (LinkedIn, GitHub, Instagram) também entram no `sameAs`
 do JSON-LD.
 
 ## Depois de mudar nome, cargo ou cidade

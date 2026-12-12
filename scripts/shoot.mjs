@@ -29,14 +29,7 @@ const targets = [
   { name: 'desktop', browser: chromium, ctx: { viewport: { width: 1440, height: 900 } } },
 ].filter((t) => only.includes(t.name))
 
-const chapters = [
-  'apresentacao',
-  'trajetoria',
-  'projetos',
-  'empreendedorismo',
-  'competencias',
-  'contato',
-]
+const chapters = ['sobre', 'trajetoria', 'projetos', 'stack', 'contato']
 const wait = (page, ms) => page.waitForTimeout(ms)
 
 async function scrollToSelector(page, selector, block = 'start', shift = 0) {
@@ -81,10 +74,9 @@ for (const t of targets) {
     ['03e-trajetoria-fim', '[data-closing]', 'center', 0],
     ['04b-projeto-1', '[data-project]', 'center', 0],
     ['04c-projeto-2', 'li:nth-child(2) > [data-project]', 'center', 0],
-    ['05b-empresa-nome', '.business-name', 'center', 0],
-    ['05c-servicos', '[data-service]', 'start', -0.2],
-    ['06b-bento', '[data-tile]', 'start', -0.1],
-    ['07b-contato', '.contact-statement', 'center', 0],
+    ['04e-outros-projetos', '[data-other-projects]', 'start', -0.1],
+    ['05b-stack-areas', '[data-stack-row]', 'start', -0.1],
+    ['06b-contato', '.contact-statement', 'center', 0],
     ['08-rodape', 'footer', 'start', 0],
   ]
   for (const [name, sel, block, shift] of scenes) {
@@ -93,25 +85,14 @@ for (const t of targets) {
     await page.screenshot({ path: join(out, `${t.name}-${name}.png`) })
   }
 
-  // Interação no bento: seleciona a primeira competência interativa
-  await scrollToSelector(page, '[data-tile]', 'start', -0.1)
-  await wait(page, 800)
-  const cap = page.locator('.cap-item').first()
-  if (await cap.count()) {
-    await cap.click()
-    await wait(page, 400)
-    await page.screenshot({ path: join(out, `${t.name}-06c-bento-selecao.png`) })
-  }
-
-  // Estudo de caso
-  const caseBtn = page.getByRole('button', { name: 'Ver estudo de caso' }).first()
-  if (await caseBtn.count()) {
-    await caseBtn.scrollIntoViewIfNeeded()
-    await caseBtn.click()
-    await wait(page, 1200)
-    await page.screenshot({ path: join(out, `${t.name}-04d-estudo-de-caso.png`) })
-    await page.keyboard.press('Escape')
-    await wait(page, 800)
+  // Detalhes técnicos do primeiro projeto, abertos
+  const toggle = page.locator('.project-details-toggle').first()
+  if (await toggle.count()) {
+    await scrollToSelector(page, '.project-details', 'center', 0)
+    await toggle.click()
+    await wait(page, 900)
+    await page.screenshot({ path: join(out, `${t.name}-04d-detalhes-tecnicos.png`) })
+    await toggle.click()
   }
 
   // Textos além da margem direita, em toda a página
@@ -122,12 +103,12 @@ for (const t of targets) {
       'main h1, main h2, main h3, main h4, main p, main a, main button, main li, main dd, footer p',
     )) {
       if (el.closest('[aria-hidden="true"]')) continue
-      // Texto cortado de propósito por um contêiner (ex.: capa) não é estouro
+      // Texto cortado de propósito por um contêiner não é estouro
       let clipped = false
       for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
         if (/(hidden|clip)/.test(getComputedStyle(a).overflowX)) clipped = true
       }
-      if (clipped || el.querySelector('[data-cover]')) continue
+      if (clipped) continue
       const r = document.createRange()
       r.selectNodeContents(el)
       const right = r.getBoundingClientRect().right
@@ -176,7 +157,7 @@ for (const t of targets) {
   await rp.evaluate(() => document.fonts.ready)
   await wait(rp, 400)
   await rp.screenshot({ path: join(out, `${t.name}-reduzido-01-inicio.png`) })
-  for (const id of ['trajetoria', 'projetos', 'competencias']) {
+  for (const id of ['trajetoria', 'projetos', 'stack']) {
     await scrollToSelector(rp, `#${id}`, 'start', 0.6)
     await wait(rp, 400)
     await rp.screenshot({ path: join(out, `${t.name}-reduzido-${id}.png`) })

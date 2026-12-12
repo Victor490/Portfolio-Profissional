@@ -14,7 +14,7 @@ type Channel = { label: string; value: string; href: string; external: boolean; 
  * Só aparecem canais configurados em content/contact.ts.
  */
 export function Contato() {
-  const chapter = site.chapters[6]
+  const chapter = site.chapters[5]
   const { contact, business } = site
   const [copied, setCopied] = useState(false)
 

@@ -1,11 +1,11 @@
 import { business } from './business'
-import { capabilities } from './capabilities'
 import { chapters } from './chapters'
 import { contact } from './contact'
 import { pending } from './pending'
 import { presentation } from './presentation'
 import { profile } from './profile'
-import { projects } from './projects'
+import { projects, projectsCopy } from './projects'
+import { stack } from './stack'
 import { trajectory } from './trajectory'
 
 /**
@@ -17,8 +17,9 @@ export const site = {
   presentation,
   trajectory,
   projects,
+  projectsCopy,
   business,
-  capabilities,
+  stack,
   contact,
   chapters,
   pending,

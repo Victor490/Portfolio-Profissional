@@ -1,58 +1,57 @@
+import type { Project } from '../../src/types/content.ts'
 import { openPage } from './helpers.ts'
 import { expect, test } from '@playwright/test'
 import { chapters } from '../../src/content/chapters.ts'
 import { projects } from '../../src/content/projects.ts'
-import { hasCaseStudy } from '../../src/sections/Projetos/projectDetails.ts'
+import { stack } from '../../src/content/stack.ts'
+import { hasDetails } from '../../src/sections/Projetos/projectDetails.ts'
 
-const withCase = projects.filter(hasCaseStudy)
+const featured = projects.filter((p) => p.featured)
+const withDetails = featured.filter(hasDetails)
 
-test('estudo de caso: abre, atualiza o endereço, fecha com Esc e devolve o foco', async ({
-  page,
-}) => {
-  test.skip(withCase.length === 0, 'nenhum projeto com estudo de caso')
-  const project = withCase[0]!
+test('projetos prioritários aparecem em destaque, na ordem do conteúdo', async ({ page }) => {
   await openPage(page, '/#projetos')
-  const opener = page
-    .locator(`article[aria-labelledby="projeto-${project.slug}-titulo"]`)
-    .getByRole('button', { name: 'Ver estudo de caso' })
-  await opener.click()
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible()
-  await expect(dialog.getByRole('heading', { name: project.title })).toBeVisible()
-  await expect(page).toHaveURL(new RegExp(`#projeto-${project.slug}$`))
-
-  await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden()
-  await expect(page).toHaveURL(/#projetos$/)
-  await expect(opener).toBeFocused()
+  const titles = page.locator('#projetos article[data-project] h3')
+  await expect(titles).toHaveText(featured.map((p) => p.title))
 })
 
-test('estudo de caso: link direto abre o projeto', async ({ page }) => {
-  test.skip(withCase.length === 0, 'nenhum projeto com estudo de caso')
-  const project = withCase.at(-1)!
+test('detalhes técnicos: fechados por padrão, abrem pelo teclado', async ({ page }) => {
+  test.skip(withDetails.length === 0, 'nenhum projeto com detalhes técnicos')
+  const project = withDetails[0]!
+  await openPage(page, '/#projetos')
+  const details = page.locator(`#projeto-${project.slug}-detalhes`)
+  await expect(details).not.toHaveAttribute('open', '')
+  const toggle = details.locator('summary')
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  await expect(details).toHaveAttribute('open', '')
+  await expect(details.locator('dl')).toBeVisible()
+})
+
+test('link direto para um projeto abre os detalhes dele', async ({ page }) => {
+  test.skip(withDetails.length === 0, 'nenhum projeto com detalhes técnicos')
+  const project = withDetails.at(-1)!
   await openPage(page, `/#projeto-${project.slug}`)
-  await expect(page.getByRole('dialog').getByRole('heading', { name: project.title })).toBeVisible()
+  await expect(page.locator(`#projeto-${project.slug}-detalhes`)).toHaveAttribute('open', '')
+  await expect(page.locator(`#projeto-${project.slug}-titulo`)).toBeInViewport()
 })
 
 test('projetos confidenciais não exibem imagem nem link', async ({ page }) => {
   await openPage(page, '/#projetos')
-  for (const project of projects.filter((p) => p.confidential)) {
-    const item = page.locator(`article[aria-labelledby="projeto-${project.slug}-titulo"]`)
+  for (const project of (projects as Project[]).filter((p) => p.confidential)) {
+    const item = page.locator(`#projeto-${project.slug}`)
     await expect(item.locator('img')).toHaveCount(0)
     await expect(item.getByRole('link')).toHaveCount(0)
   }
 })
 
-test('competências: tocar num item mostra onde ele foi usado', async ({ page }) => {
-  await openPage(page, '/#competencias')
-  const item = page.locator('#competencias button[aria-pressed]').first()
-  const name = (await item.textContent())!.trim()
-  await item.click()
-  await expect(item).toHaveAttribute('aria-pressed', 'true')
-  const footer = page.locator(`[id="${await item.getAttribute('aria-describedby')}"]`)
-  await expect(footer).toContainText(`${name} na prática`)
-  await item.click()
-  await expect(item).toHaveAttribute('aria-pressed', 'false')
+test('stack: seis áreas, sem barras de nível', async ({ page }) => {
+  await openPage(page, '/#stack')
+  const areas = page.locator('#stack h3')
+  await expect(areas).toHaveText(stack.categories.map((c) => c.title))
+  await expect(
+    page.locator('#stack [role="progressbar"], #stack progress, #stack meter'),
+  ).toHaveCount(0)
 })
 
 test('sem estouro horizontal em nenhum capítulo', async ({ page }) => {

@@ -1,0 +1,42 @@
+/* Capítulo 05 — Stack tecnológica */
+
+.stack-rule {
+  position: absolute;
+  inset-inline: var(--spacing-margin);
+  top: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: 0 50%;
+}
+.stack-row:last-child::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--spacing-margin);
+  bottom: 0;
+  height: 1px;
+  background: var(--color-line);
+}
+
+/* As tecnologias como texto corrido em tipo grande; a barra fina separa sem pontuar */
+.stack-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 0.6em;
+  font-size: var(--text-title);
+  line-height: 1.1;
+  font-weight: 700;
+  font-stretch: 92%;
+  letter-spacing: -0.02em;
+  color: var(--color-paper);
+}
+.stack-items > li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+.stack-items > li:not(:last-child)::after {
+  content: '/';
+  font-weight: 200;
+  font-stretch: 62%;
+  color: var(--color-line);
+}

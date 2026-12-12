@@ -1,13 +1,13 @@
 import type { Project, ProjectStatus } from '@/types/content'
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
-  'no-ar': 'No ar',
+  concluido: 'Concluído',
   'em-desenvolvimento': 'Em desenvolvimento',
-  'uso-interno': 'Uso interno',
+  'em-validacao': 'Em validação',
 }
 
-/** Seções do estudo de caso que têm conteúdo (campo vazio não aparece). */
-export function caseSections(p: Project): { term: string; text?: string; list?: string[] }[] {
+/** Partes dos detalhes técnicos que têm conteúdo (campo vazio não aparece). */
+export function technicalSections(p: Project): { term: string; text?: string; list?: string[] }[] {
   return [
     { term: 'Contexto', text: p.context },
     { term: 'Problema', text: p.problem },
@@ -17,9 +17,10 @@ export function caseSections(p: Project): { term: string; text?: string; list?: 
   ].filter((s) => (s.text && s.text.length > 0) || (s.list && s.list.length > 0))
 }
 
-/** Há algo além do resumo para mostrar num estudo de caso? */
-export function hasCaseStudy(p: Project): boolean {
-  return caseSections(p).length > 0 || (p.gallery?.length ?? 0) > 0
+/** Há detalhes técnicos para expandir? */
+export function hasDetails(p: Project): boolean {
+  return technicalSections(p).length > 0
 }
 
-export const caseHash = (slug: string) => `projeto-${slug}`
+/** Âncora do projeto (link direto: /#projeto-<slug>, abre os detalhes) */
+export const projectAnchor = (slug: string) => `projeto-${slug}`

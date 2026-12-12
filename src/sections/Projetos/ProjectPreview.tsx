@@ -43,7 +43,7 @@ export function ProjectPreview({ projects, listRef }: Props) {
       let current: string | null = null
 
       const onMove = (event: PointerEvent) => {
-        // O botão da linha cobre o artigo inteiro: o título é testado pela geometria
+        // O preview acompanha só o título: testado pela geometria
         const item = (event.target as Element).closest<HTMLElement>('[data-project]')
         const title = item?.querySelector('[data-project-title]')
         const r = title?.getBoundingClientRect()

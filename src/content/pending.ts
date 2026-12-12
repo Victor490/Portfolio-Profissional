@@ -30,7 +30,7 @@ export const pending = [
   },
   {
     field: 'projects.status',
-    note: 'Confirmar status de cada projeto (no ar, em desenvolvimento, uso interno). Hoje só Flowers Clínica e a automação OFX aparecem como "em desenvolvimento", conforme os READMEs.',
+    note: 'Informar o status de cada projeto (concluído, em desenvolvimento ou em validação). Hoje só a automação RPA e a Flowers Clínica têm selo ("em desenvolvimento", conforme os READMEs).',
   },
   {
     field: 'projects.links',
@@ -46,7 +46,11 @@ export const pending = [
   },
   {
     field: 'projects.prospeccao',
-    note: 'O código encontrado faz prospecção por mapa e API; não há agentes de IA nele. Confirmar onde os agentes de IA entram antes de citá-los.',
+    note: 'Agentes de IA: o código levantado faz a prospecção por mapa, sem agentes. Descrever o que os agentes fazem e com quais tecnologias (hoje: "AI Agents" e "LLMs", genéricos).',
+  },
+  {
+    field: 'projects.fiscais',
+    note: 'Automações fiscais e contábeis: informar tecnologias, o que automatizam e detalhes técnicos (não havia repositório para levantar).',
   },
   {
     field: 'projects.results',
@@ -57,14 +61,10 @@ export const pending = [
     note: 'Enviar capturas reais e autorizadas (16:10) de cada projeto. Existem capturas em RoteSolution/design-preview e no anúncio do Rote Financeiro Pro: confirme se podem ser usadas.',
   },
 
-  // Empreendedorismo
+  // Rote Solution
   {
     field: 'business.url',
     note: 'Confirmar o site oficial da Rote Solution (o repositório indica https://rotesolution.com.br/).',
-  },
-  {
-    field: 'business.role',
-    note: 'Confirmar seu papel na Rote Solution para exibir no capítulo 05.',
   },
 
   // Contato

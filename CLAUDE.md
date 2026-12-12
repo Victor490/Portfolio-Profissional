@@ -9,7 +9,7 @@ acontece num celular, pelo navegador interno do app, muitas vezes em 4G. Tudo de
 - Direção artística **aprovada**: A — Monólito (Archivo variável + acento Tungstênio `#F2B544`).
   Referência: `docs/direcao-artistica.md` e https://claude.ai/artifact/F2EbaT3a6c6WNQQpcBE4HR
 - **Autonomia de desenvolvimento (desde 12/12/2026).** O Victor delegou a construção completa do
-  portfólio (capítulos 01 a 07, SEO, testes e refinamento visual). Não há mais aprovação por
+  portfólio (capítulos 01 a 06, SEO, testes e refinamento visual). Não há mais aprovação por
   capítulo: decisões de design dentro da identidade Monólito, refatorações, testes e commits locais
   podem ser feitos sem perguntar. A aprovação final é dele, depois de ver o site completo.
 - Continua proibido sem autorização explícita: publicar (Vercel ou qualquer serviço externo),
@@ -152,6 +152,10 @@ A assinatura tipográfica é o eixo de largura da Archivo (`wdth-*`, `--wdth`): 
     ScrollLitText, TechShift, TechMarquee, TerminalPrompt, Magnetic, Odometer, DotGrid).
 - O conteúdo nunca nasce invisível esperando o JS. O estado inicial do CSS é o estado final; a
   animação parte dele (`gsap.from`), e sem JS tudo continua legível.
+- Capítulos (desde 12/12/2026): 01 Introdução, 02 Sobre mim, 03 Trajetória profissional,
+  04 Projetos selecionados, 05 Stack tecnológica, 06 Contato. Projetos prioritários têm
+  `featured`; detalhes técnicos em `<details>` nativo; status: concluído, em desenvolvimento,
+  em validação (o marcador muda de forma, não só de cor). Stack sem barras de nível.
 - Fixações (sempre `position: sticky`, nunca `pin` do ScrollTrigger): o período da trajetória
   e, dentro da cena do Banrisul, o COBOL → Java tipográfico (TechShift). As duas só no desktop; não crie outras.
 - SplitText sempre com `revert()` (no fim da animação, quando o elemento muda de largura no

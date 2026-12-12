@@ -59,8 +59,8 @@ test('"Voltar ao início" leva ao topo', async ({ page }) => {
 })
 
 test('link direto para um capítulo abre na posição certa', async ({ page }) => {
-  await openPage(page, '/#competencias')
-  await expectAtTop(page, 'competencias')
+  await openPage(page, '/#stack')
+  await expectAtTop(page, 'stack')
 })
 
 test('rolagem rápida, para baixo e para cima, mantém o capítulo atual coerente', async ({

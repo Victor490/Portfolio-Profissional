@@ -5,7 +5,7 @@ import { profile } from '../../src/content/profile.ts'
 
 // Os testes rodam sem os tipos do DOM: o código de página vai como string em evaluate().
 
-test('os sete capítulos existem, na ordem, com o título do conteúdo', async ({ page }) => {
+test('os seis capítulos existem, na ordem, com o título do conteúdo', async ({ page }) => {
   await openPage(page, '/')
   const ids = await page.evaluate<string[]>(
     `[...document.querySelectorAll('main section[data-chapter], main > section')].map(s => s.id).filter(Boolean)`,

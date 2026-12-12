@@ -17,8 +17,8 @@ test('sem erros de console', async ({ page }) => {
 
 test('capítulo 02 tem título, manifesto, ficha e três frentes', async ({ page }) => {
   await page.goto('/')
-  const chapter = page.locator('section#apresentacao')
-  await expect(chapter.getByRole('heading', { level: 2, name: 'Apresentação' })).toBeVisible()
+  const chapter = page.locator('section#sobre')
+  await expect(chapter.getByRole('heading', { level: 2, name: 'Sobre mim' })).toBeVisible()
   await expect(chapter.locator('[data-manifesto]')).toContainText('problema da empresa')
   await expect(chapter.locator('dl > div')).toHaveCount(4)
   await expect(chapter.getByRole('heading', { level: 3 })).toHaveCount(3)

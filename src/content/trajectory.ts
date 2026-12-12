@@ -35,7 +35,7 @@ export const trajectory = {
     {
       id: 'banrisul',
       company: 'Banrisul',
-      area: 'Desenvolvimento de sistemas',
+      area: 'Engenharia de software bancário',
       roles: [
         { title: 'Estágio em desenvolvimento', period: 'mar. 2022 — mar. 2024' },
         // Início e fim do vínculo terceirizado não informados.
@@ -58,7 +58,7 @@ export const trajectory = {
     {
       id: 'rote-solution',
       company: 'Rote Solution',
-      area: 'Empreendedorismo',
+      area: 'Atuação empresarial',
       // Papel na empresa (fundador? sócio?) não informado.
       roles: [],
       period: { display: 'Hoje' },
