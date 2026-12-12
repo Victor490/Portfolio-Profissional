@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { settleLayoutUntil } from '@/lib/chapterLayout'
 
 /**
  * Link direto (ex.: /#competencias). A página é montada pelo React, então a âncora não
@@ -16,6 +17,7 @@ export function useInitialHash() {
     const jump = () => {
       const target = document.getElementById(id)
       if (cancelled || !target) return
+      settleLayoutUntil(target)
       const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
       window.scrollTo({
         top: target.getBoundingClientRect().top + window.scrollY - offset,

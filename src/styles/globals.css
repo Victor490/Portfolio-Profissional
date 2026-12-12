@@ -114,6 +114,14 @@
 }
 
 @layer base {
+  /* Desempenho: capítulos depois do Hero só fazem layout e pintura quando chegam perto
+     da tela (o layout da página inteira custava ~160 ms no celular). `auto` guarda a
+     altura real depois da primeira renderização. */
+  main > section:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 100svh;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;

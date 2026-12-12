@@ -1,4 +1,5 @@
 import type Lenis from 'lenis'
+import { settleLayoutUntil } from './chapterLayout'
 
 /**
  * Controle global do scroll. O Lenis só existe em desktop (ponteiro preciso);
@@ -23,6 +24,7 @@ export function unlockScroll(): void {
 export function scrollToId(id: string): void {
   const target = document.getElementById(id)
   if (!target) return
+  settleLayoutUntil(target)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (lenis && !reduced) {
     lenis.scrollTo(target, { duration: 1.4 })

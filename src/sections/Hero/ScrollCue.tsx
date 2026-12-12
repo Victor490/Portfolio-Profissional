@@ -20,7 +20,7 @@ export function ScrollCue({ targetId, className }: Props) {
         scrollToId(targetId)
       }}
       className={cn(
-        'group inline-flex min-h-11 min-w-11 items-center justify-center gap-3 text-caption md:justify-start text-silver transition-colors duration-(--dur-micro) hover:text-paper',
+        'group inline-flex min-h-11 min-w-11 items-center justify-center gap-3 text-caption text-silver transition-colors duration-(--dur-micro) hover:text-paper md:justify-start',
         className,
       )}
     >

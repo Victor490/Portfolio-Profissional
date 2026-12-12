@@ -38,7 +38,7 @@
 /* Já passou: recolhe para a esquerda, estreito */
 .period-big[data-state='past'] {
   --wdth: 62;
-  clip-path: inset(-12% -4% -12% 100%);
+  clip-path: inset(-12% 0 -12% 100%);
 }
 
 .projector-detail {

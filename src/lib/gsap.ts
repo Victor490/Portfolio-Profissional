@@ -14,4 +14,19 @@ if (typeof document !== 'undefined' && 'fonts' in document && document.fonts.sta
   void document.fonts.ready.then(() => ScrollTrigger.refresh())
 }
 
+// Os capítulos fora da tela usam content-visibility: auto (altura estimada até serem
+// renderizados). Quando a altura real da página muda, as posições de início e fim dos
+// gatilhos são recalculadas (com debounce, para não refazer a cada quadro).
+if (typeof ResizeObserver !== 'undefined' && typeof document !== 'undefined') {
+  let height = document.documentElement.scrollHeight
+  let timer: ReturnType<typeof setTimeout> | undefined
+  new ResizeObserver(() => {
+    const next = document.documentElement.scrollHeight
+    if (Math.abs(next - height) < 2) return
+    height = next
+    clearTimeout(timer)
+    timer = setTimeout(() => ScrollTrigger.refresh(), 200)
+  }).observe(document.body)
+}
+
 export { gsap, ScrollTrigger }
